@@ -1107,6 +1107,10 @@ details li {
   color: var(--danger);
   font-weight: 700;
 }
+/* Only the preview's funnel log lives here; hide the wrapper when it is off. */
+.information-details:not(:has(details:not([hidden]))) {
+  display: none;
+}
 .information-details {
   margin-bottom: 40px;
 }

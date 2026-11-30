@@ -377,11 +377,8 @@ function renderContact() {
   const consentText = node(
     "span",
     {},
-    "Autorizo a Revian e o UMC a usar meus dados e respostas para o contato. ",
+    "Autorizo a Revian e o UMC a usar meus dados e respostas para o contato.",
   );
-  const more = node("a", { href: "#privacidade" }, "Saiba mais");
-  more.addEventListener("click", openPrivacy);
-  consentText.append(more);
   consent.append(check, consentText);
   form.append(consent);
   const submit = node(
@@ -556,17 +553,12 @@ function renderSuccess(isPreview) {
   state.requestId = null;
   focusHeading();
 }
-function openPrivacy() {
-  document.querySelector("#privacidade").open = true;
-}
 back.addEventListener("click", () => {
   if (state.step > 0 && !state.submitting) {
     state.step--;
     renderQuestion();
   }
 });
-for (const link of document.querySelectorAll('a[href="#privacidade"]'))
-  link.addEventListener("click", openPrivacy);
 if (preview) {
   document.querySelector("#preview-bar").hidden = false;
   document.querySelector("#quiz-preview").hidden = false;
