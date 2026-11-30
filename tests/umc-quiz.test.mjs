@@ -56,13 +56,16 @@ test("reported warning signs stop ordinary intake and direct to urgent care", ()
   assert.equal(canSubmit(answers, CONFIG), false);
   assert.match(guidance(answers), /urgência/);
 });
-test("uncertainty can continue in preview; live flows require approval of this quiz version", () => {
+test("uncertainty can continue; live flows require approval of this quiz version", () => {
   const answers = { ...complete, urgency: "unsure" };
   assert.equal(validAnswers(answers), true);
-  assert.equal(canSubmit(answers, CONFIG), true);
+  assert.equal(canSubmit(answers, { mode: "preview" }), true);
   for (const urgency of ["no", "unsure"]) {
     const current = { ...complete, urgency };
-    assert.equal(canSubmit(current, { ...CONFIG, mode: "live" }), false);
+    assert.equal(
+      canSubmit(current, { mode: "live", clinicalApproval: null }),
+      false,
+    );
     assert.equal(canSubmit(current, approved("umc-quiz-v2")), false);
     assert.equal(canSubmit(current, approved()), true);
   }
@@ -127,11 +130,41 @@ test("contact requires Brazilian WhatsApp, city and explicit boolean consent", (
     assert.match(validateContact({ ...contact, consent }), /autorização/);
   assert.match(validateContact({ ...contact, city: "" }), /cidade/);
 });
-test("preview is fail-closed and assets contain no internal recipient or persistent storage", async () => {
-  assert.equal(CONFIG.mode, "preview");
-  assert.equal(CONFIG.endpoint, "");
+test("operator launch approval is explicit, current and never a clinical review", () => {
+  const operator = (overrides = {}) => ({
+    mode: "live",
+    clinicalApproval: null,
+    operatorApproval: {
+      version: QUIZ_VERSION,
+      approvedBy: "Revian (operação)",
+      date: "2026-11-30",
+      clinicalReview: "pending",
+      ...overrides,
+    },
+  });
+  assert.equal(canSubmit(complete, operator()), true);
+  assert.equal(canSubmit(complete, operator({ version: "umc-quiz-v2" })), false);
+  assert.equal(canSubmit(complete, operator({ approvedBy: "" })), false);
+  assert.equal(canSubmit(complete, operator({ clinicalReview: "done" })), false);
+  assert.equal(
+    canSubmit({ ...complete, urgency: "yes" }, operator()),
+    false,
+  );
+});
+test("config is either fail-closed preview or a live Apps Script intake; no recipient or storage in assets", async () => {
+  if (CONFIG.mode === "preview") assert.equal(CONFIG.endpoint, "");
+  else {
+    assert.equal(CONFIG.mode, "live");
+    assert.match(
+      CONFIG.endpoint,
+      /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/,
+    );
+    assert.equal(canSubmit(complete, CONFIG), true);
+    // A clinical reviewer is only recorded once UMC actually approves.
+    if (CONFIG.clinicalApproval === null)
+      assert.equal(CONFIG.operatorApproval.clinicalReview, "pending");
+  }
   assert.equal(CONFIG.analyticsEndpoint, "");
-  assert.equal(CONFIG.clinicalApproval, null);
   for (const name of [
     "index.html",
     "script.js",

@@ -1,15 +1,22 @@
-# Contrato do formulário UMC — revisão 2
+# Contrato do formulário UMC — revisão 3
 
-A prévia usa `mode: "preview"` e não transmite solicitações nem eventos. As respostas
-existem apenas na memória da página e são apagadas ao reiniciar, recarregar ou
-concluir. O resultado identifica a demonstração, sem confirmar uma entrega fictícia.
+Desde 30/11/2026 a página está em `mode: "live"`. Para pausar o envio, volte a
+`mode: "preview"` em `tavi-umc/config.js`: a prévia não transmite solicitações nem
+eventos e mostra a demonstração.
 
 ## Recepção e encaminhamento
 
-O site é estático e não possui backend de envio. O receptor HTTPS e o coletor de
-métricas ainda não foram provisionados. O destinatário definido pelo usuário fica
-somente na configuração privada do receptor, nunca em assets, URLs ou documentação
-pública. A Revian encaminha a solicitação; isso não confirma recebimento pelo UMC.
+O receptor é um Google Apps Script publicado como app da Web pela conta Revian
+(código em `receiver/umc-intake/`, instruções no README desse diretório). Cada
+solicitação vai para uma planilha privada dessa conta; o e-mail de aviso não leva
+nome, telefone nem respostas. O destinatário e o ID da planilha ficam somente nas
+Propriedades do script, nunca em assets, URLs ou documentação pública. A URL `/exec`
+é pública por natureza. Não há coletor de métricas: `analyticsEndpoint` exige a
+mesma origem, que o GitHub Pages não oferece.
+
+O lançamento foi decidido pela Revian (operação) em 30/11/2026 com a revisão clínica
+do UMC pendente (`operatorApproval` em `config.js`). Quando o UMC aprovar, registre
+`clinicalApproval` com revisor, CRM e data reais. A Revian encaminha a solicitação; isso não confirma recebimento pelo UMC.
 
 Mensagem pública: **Suas respostas serão encaminhadas para avaliação pela equipe
 do UMC em até 1 dia útil.** Prazo de encaminhamento autorizado pelo usuário em
@@ -35,7 +42,7 @@ WhatsApp nem como número de origem dos retornos.
   },
   "contact": { "name": "Pessoa de Teste", "phone": "34999990000", "city": "Cidade de Teste" },
   "consent": true,
-  "consentVersion": "umc-contact-v2",
+  "consentVersion": "umc-contact-v3",
   "attribution": { "utm_source": "google", "utm_medium": "cpc", "utm_campaign": "umc_nov26" },
   "website": ""
 }

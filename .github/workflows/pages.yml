@@ -1,0 +1,60 @@
+# Publishes revian.com.br from an explicit allowlist of public files.
+# The repository is public; docs, review screenshots, tests and the intake
+# receiver source are never copied into the site.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test
+        run: npm test
+      - name: Assemble public files (allowlist)
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp CNAME .nojekyll index.html favicon.ico favicon.svg logo.svg robots.txt sitemap.xml _site/
+          cp -R lp _site/lp
+          mkdir _site/tavi-umc
+          rsync -a \
+            --exclude 'DESIGN.md' \
+            --exclude '.impeccable' \
+            --exclude '*.json' \
+            tavi-umc/ _site/tavi-umc/
+          # Guard: nothing internal may leave the allowlist.
+          if find _site \( -name '*.md' -o -name '*.json' -o -name '.impeccable' \) | grep -q .; then
+            echo "Internal file in _site" >&2
+            exit 1
+          fi
+          find _site -type f | sort
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

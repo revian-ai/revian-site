@@ -377,7 +377,7 @@ function renderContact() {
   const consentText = node(
     "span",
     {},
-    "Autorizo o UMC a usar meus dados e respostas para entrar em contato. ",
+    "Autorizo a Revian e o UMC a usar meus dados e respostas para o contato. ",
   );
   const more = node("a", { href: "#privacidade" }, "Saiba mais");
   more.addEventListener("click", openPrivacy);
@@ -454,9 +454,12 @@ async function submitContact(form, button, revise) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
+    // text/plain keeps this a simple CORS request (no preflight), which the
+    // Apps Script receiver requires; the body is still JSON.
     const response = await fetch(endpoint.href, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      redirect: "follow",
       credentials: "omit",
       referrerPolicy: "no-referrer",
       signal: controller.signal,

@@ -76,14 +76,27 @@ export function validAnswers(answers) {
 export function validCoverage(value) {
   return value === "" || COVERAGE_OPTIONS.some(([option]) => option === value);
 }
+// Live intake needs a recorded decision for this quiz version: either the
+// clinical review by UMC, or Revian's operator decision to launch while that
+// review is pending (never attributed to a physician).
+export function liveApproved(config) {
+  const clinical = config.clinicalApproval;
+  const operator = config.operatorApproval;
+  return (
+    (clinical?.version === QUIZ_VERSION &&
+      Boolean(clinical.reviewer) &&
+      Boolean(clinical.date)) ||
+    (operator?.version === QUIZ_VERSION &&
+      Boolean(operator.approvedBy) &&
+      Boolean(operator.date) &&
+      operator.clinicalReview === "pending")
+  );
+}
 export function canSubmit(answers, config) {
   return (
     validAnswers(answers) &&
     (config.mode === "preview" ||
-      (config.mode === "live" &&
-        config.clinicalApproval?.version === QUIZ_VERSION &&
-        Boolean(config.clinicalApproval?.reviewer) &&
-        Boolean(config.clinicalApproval?.date)))
+      (config.mode === "live" && liveApproved(config)))
   );
 }
 const REPORTED_SYMPTOMS = ["breath", "chest_pain", "dizziness", "several"];
