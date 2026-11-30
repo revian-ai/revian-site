@@ -53,3 +53,52 @@ Nenhum e-mail foi enviado, receptor provisionado ou dado real coletado. A respos
 de rede do futuro receptor ainda não foi validada. Não houve push, PR, deploy,
 indexação real ou validação de posição no Google. A aprovação clínica/institucional
 e a ativação do receptor permanecem etapas para publicação, fora desta prévia.
+
+## Revisão 2 — conversão, orientação e medição
+
+Registro de 30/11/2026. Antes: `2dfaf52`. Depois: commit da revisão 2 que contém
+este registro (identificado pelo histórico Git). As imagens anteriores desta
+revisão representam a primeira página UMC, não a homepage Revian.
+
+- `npm test`: 16 testes aprovados, incluindo sintomas combináveis/exclusivos,
+  urgência, continuação de dúvida em prévia, bloqueio do modo live sem aprovação
+  clínica, orientação por histórico, ausência de exclusão por idade/convênio,
+  consentimento booleano, contrato de eventos sem respostas/contatos e filtragem
+  de códigos UTM. FAQPage corresponde exatamente às sete perguntas visíveis.
+- Navegador CUA: primeiro toque no hero abre a segunda pergunta; teclado Enter
+  funciona nas ações; “não sei” mostra o aviso, permite continuar e chega à
+  conclusão demonstrativa com dados fictícios; “sim” sobre urgência termina no
+  SAMU. Sintomas múltiplos não coexistem com “nenhum”.
+- Caminhos verificados: familiar, 65–74 anos, convênio e estenose; solicitante,
+  menos de 65 anos, particular e recomendação de cateterismo/angioplastia.
+  Ambos chegam à orientação correspondente. Erro de nome vazio e consentimento
+  são validados antes de concluir.
+- Na prévia, o registro de eventos mostrou início, visualização/conclusão de
+  cada etapa, formulário exibido e `demo_completed`; sem respostas ou contato.
+  Não houve evento `submitted`, requisição de coleta ou envio real.
+- Sem rolagem horizontal em 320, 375, 390, 555, 768, 800, 1024 e 1440 px.
+  Na verificação 390×844, os botões da primeira pergunta terminavam em ~502 px.
+  Em 800×600 com `#inicio`, H1 em y=139 px, cabeçalho terminando em y=101 px.
+- Nenhum erro de console observado. Identificação nominal, especialidade/RQE e
+  revisão clínica não foram inventadas. Limitações de publicação no pacote UMC.
+- Imagem de compartilhamento 1200×630; variantes WebP 480/800/1440 px. O desktop
+  usa uma variante maior para preservar nitidez no recorte vertical. A variante
+  de 480 px tem ~18 KB, contra ~310 KB do JPEG anterior. Não foi executada uma
+  medição de Core Web Vitals em produção ou teste de compartilhamento no WhatsApp.
+- Detector executado uma vez: sem achados no fallback regex, com parser ausente.
+  Isso não é certificação de contraste ou acessibilidade. Fontes institucionais
+  preservadas. Proveniência registrada em todos os nove assets raster da rota.
+
+Evidências em `.impeccable/review/revision-2/`:
+
+- `before-desktop.jpg` e `after-desktop.jpg`: 1440×1000, página completa inicial.
+- `before-mobile.jpg` e `after-mobile.jpg`: 390×844, página completa inicial.
+- `after-desktop-hero.jpg`, `after-mobile-hero.jpg`: primeira tela nas mesmas larguras.
+- `after-user-555.jpg`: largura real do painel, 555×852.
+- `anchor-800.jpg`: regressão de âncora em 800×600.
+- `mobile-uncertainty.jpg`, `mobile-emergency.jpg`, `mobile-contact.jpg` e
+  `mobile-success.jpg`: estados da jornada, sem dados de pessoas reais.
+
+A página continua sendo prévia local. Instrumentação implementada e validada não
+significa coleta ativa; receptor de solicitações e coletor próprio continuam vazios.
+Não houve publicação, indexação, ativação de anúncios ou e-mail nesta revisão.

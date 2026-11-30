@@ -1,30 +1,62 @@
 import { CONFIG } from "./config.js";
 import {
   QUESTIONS,
+  QUIZ_VERSION,
+  COVERAGE_OPTIONS,
   needsUrgentCare,
   validAnswers,
+  validCoverage,
+  canSubmit,
   guidance,
   normalizePhone,
   validateContact,
 } from "./quiz-model.js";
+import { campaignAttribution, createTracker } from "./analytics.js";
+
+const ICT_PHONE = { href: "tel:+553432565900", label: "(34) 3256-5900" };
+const ADVANCE_DELAY = 180;
 
 const app = document.querySelector("#quiz-app");
+const panel = document.querySelector("#quiz-panel");
 const content = document.querySelector("#quiz-content");
 const error = document.querySelector("#quiz-error");
-const actions = document.querySelector("#quiz-actions");
 const back = document.querySelector("#quiz-back");
-const next = document.querySelector("#quiz-next");
 const progress = document.querySelector("#quiz-progress");
 const stepLabel = document.querySelector("#step-label");
-const stepPercent = document.querySelector("#step-percent");
 const preview = CONFIG.mode === "preview";
+const emptyContact = () => ({
+  name: "",
+  phone: "",
+  city: "",
+  coverage: "",
+  consent: false,
+});
 const state = {
   step: 0,
   answers: {},
-  contact: { name: "", phone: "", city: "", consent: false },
+  contact: emptyContact(),
   submitting: false,
+  advancing: false,
   requestId: null,
+  started: false,
 };
+
+const attribution = campaignAttribution(window.location.search);
+const telemetryLog = document.querySelector("#telemetry-log");
+const track = createTracker({
+  mode: CONFIG.mode,
+  endpoint: CONFIG.analyticsEndpoint,
+  origin: location.origin,
+  send: (url, options) => fetch(url, options),
+  onEvent: (event) => {
+    const item = document.createElement("li");
+    item.textContent =
+      event.event + (event.step ? ` · etapa ${event.step}` : "");
+    telemetryLog.append(item);
+    if (telemetryLog.children.length > 50)
+      telemetryLog.firstElementChild.remove();
+  },
+});
 
 function node(tag, attributes = {}, text = "") {
   const item = document.createElement(tag);
@@ -37,91 +69,150 @@ function showError(message) {
   error.textContent = message;
   error.hidden = !message;
 }
-function focusHeading() {
+function startQuiz() {
+  if (state.started) return;
+  state.started = true;
+  track("quiz_started");
+  track("question_viewed", state.step + 1);
+}
+function phoneOption() {
+  const p = node("p", { class: "phone-option" }, "Prefere ligar? ");
+  p.append(node("a", { href: ICT_PHONE.href }, `${ICT_PHONE.label} · ICT/UMC`));
+  return p;
+}
+function uncertaintyWarning(compact = false) {
+  const box = node("aside", { class: "uncertainty-warning", role: "note" });
+  if (compact) {
+    box.append(
+      node("strong", {}, "Sinal de alerta agora? "),
+      node("a", { href: "tel:192" }, "Ligue 192"),
+      " — não espere este contato.",
+    );
+    return box;
+  }
+  box.append(
+    node("strong", {}, "Na dúvida sobre sinais de alerta, não espere."),
+    node(
+      "p",
+      {},
+      "Dor no peito agora, falta de ar forte ou desmaio pedem atendimento imediato. Este formulário não avalia urgências.",
+    ),
+    node("a", { href: "tel:192" }, "Ligar para o SAMU 192"),
+  );
+  return box;
+}
+// Keep the panel in view after each step without jumping when it already is.
+// `align` pins the panel under the header so a long step (contact) fits.
+function focusHeading(align = false) {
   const title = content.querySelector("legend, h3");
   if (title) {
     title.tabIndex = -1;
     title.focus({ preventScroll: true });
   }
-  if (window.matchMedia("(max-width: 800px)").matches)
-    document
-      .querySelector("#quiz-panel")
-      .scrollIntoView({ block: "start", behavior: "instant" });
+  const top = panel.getBoundingClientRect().top;
+  const header = document.querySelector(".site-header").offsetHeight;
+  if (align || top < header || top > window.innerHeight * 0.6)
+    window.scrollTo({
+      top: window.scrollY + top - header - 12,
+      behavior: "instant",
+    });
 }
 function resetContent() {
   showError("");
+  panel.classList.remove("is-compact");
   content.replaceChildren();
   content.classList.remove("quiz-content-enter");
   requestAnimationFrame(() => content.classList.add("quiz-content-enter"));
 }
 function setProgress(label, value) {
   stepLabel.textContent = label;
+  progress.max = QUESTIONS.length + 1;
   progress.value = value;
-  stepPercent.textContent = `${value * 20}%`;
+}
+function questionTitle(question) {
+  if (state.answers.person !== "family") return question.title;
+  if (question.id === "symptoms")
+    return "Ao caminhar ou subir uma escada, seu familiar sente algum destes sinais?";
+  if (question.id === "urgency")
+    return "Agora, neste momento, seu familiar tem dor no peito, falta de ar forte ou desmaio?";
+  return question.title;
 }
 function renderQuestion(focus = true) {
   resetContent();
-  actions.hidden = false;
+  state.advancing = false;
   const question = QUESTIONS[state.step];
-  setProgress(`Pergunta ${state.step + 1} de 5`, state.step + 1);
-  back.disabled = state.step === 0;
-  next.textContent = state.step === 4 ? "Ver meu próximo passo" : "Continuar";
-  const fieldset = node("fieldset", { class: "quiz-fieldset" });
-  fieldset.append(node("legend", {}, question.title));
-  fieldset.append(
-    node("p", { class: "question-hint", id: "question-hint" }, question.hint),
+  setProgress(
+    `Pergunta ${state.step + 1} de ${QUESTIONS.length}`,
+    state.step + 1,
   );
+  if (state.started) track("question_viewed", state.step + 1);
+  back.hidden = state.step === 0;
+  const fieldset = node("fieldset", { class: "quiz-fieldset" });
+  fieldset.append(node("legend", {}, questionTitle(question)));
   const options = node("div", { class: "quiz-options" });
   for (const [value, label] of question.options) {
-    const option = node("label", { class: "quiz-option" });
-    const input = node("input", {
-      type: "radio",
-      name: question.id,
-      value,
-      "aria-describedby": "question-hint",
-    });
-    input.checked = state.answers[question.id] === value;
-    input.addEventListener("change", () => {
-      state.answers[question.id] = value;
-      state.requestId = null;
-      showError("");
-    });
-    option.append(input, node("span", {}, label));
+    const option = node(
+      "button",
+      {
+        type: "button",
+        class: "quiz-option",
+        "aria-pressed": String(state.answers[question.id] === value),
+      },
+      label,
+    );
+    option.addEventListener("click", () => answer(question, value, option));
     options.append(option);
   }
   fieldset.append(options);
   content.append(fieldset);
   if (focus) focusHeading();
 }
+function answer(question, value, option) {
+  if (state.advancing || state.submitting) return;
+  state.advancing = true;
+  startQuiz();
+  state.answers[question.id] = value;
+  state.requestId = null;
+  for (const item of content.querySelectorAll(".quiz-option"))
+    item.setAttribute("aria-pressed", String(item === option));
+  track("question_completed", state.step + 1);
+  setTimeout(advance, ADVANCE_DELAY);
+}
+function advance() {
+  if (state.step === 1 && needsUrgentCare(state.answers))
+    return renderEmergency();
+  if (state.step === 1 && state.answers.urgency === "unsure")
+    return renderUncertainty();
+  if (state.step === QUESTIONS.length - 1) return renderContact();
+  state.step++;
+  renderQuestion();
+}
 function restart() {
   state.step = 0;
+  state.started = false;
   state.answers = {};
-  state.contact = { name: "", phone: "", city: "", consent: false };
+  state.contact = emptyContact();
   state.requestId = null;
   renderQuestion();
 }
 function renderEmergency() {
+  track("emergency_exit");
   resetContent();
-  actions.hidden = true;
+  back.hidden = true;
   setProgress("Sua segurança vem primeiro", 2);
   const result = node("div", { class: "quiz-result emergency-result" });
-  result.append(node("h3", {}, "Procure atendimento de urgência."));
   result.append(
+    node("h3", {}, "Procure atendimento de urgência agora."),
     node(
       "p",
       {},
-      "Os sinais que você informou, ou a dúvida sobre eles, precisam de orientação imediata. Não espere o retorno deste formulário.",
+      "Ligue para o SAMU 192 ou vá a uma emergência. Não espere o retorno deste formulário: ele não avalia a gravidade da situação.",
     ),
-  );
-  result.append(
     node(
-      "p",
-      {},
-      "Ligue para o SAMU pelo 192 ou procure uma emergência. Este questionário não consegue avaliar a gravidade da situação.",
+      "a",
+      { class: "button button-cta", href: "tel:192" },
+      "Ligar para o SAMU 192",
     ),
-  );
-  result.append(
-    node("a", { class: "button", href: "tel:192" }, "Ligar para o SAMU 192"),
   );
   const edit = node(
     "button",
@@ -136,7 +227,41 @@ function renderEmergency() {
   content.append(result);
   focusHeading();
 }
-function inputField(form, id, label, attrs, hint = "") {
+function renderUncertainty() {
+  resetContent();
+  back.hidden = true;
+  setProgress("Antes de continuar", 2);
+  content.append(
+    node("h3", {}, "Tudo bem não ter certeza."),
+    uncertaintyWarning(),
+    node(
+      "p",
+      { class: "contact-context" },
+      "Se não for uma urgência agora, continue: a equipe do UMC entra em contato para orientar.",
+    ),
+  );
+  const proceed = node(
+    "button",
+    { type: "button", class: "button button-cta" },
+    "Não é urgência agora. Continuar",
+  );
+  proceed.addEventListener("click", () => {
+    state.step = 2;
+    renderQuestion();
+  });
+  const edit = node(
+    "button",
+    { type: "button", class: "back-button" },
+    "Revisar resposta",
+  );
+  edit.addEventListener("click", () => {
+    state.step = 1;
+    renderQuestion();
+  });
+  content.append(proceed, edit);
+  focusHeading();
+}
+function inputField(form, id, label, attrs) {
   const field = node("label", { class: "field", for: id });
   field.append(node("span", { id: `${id}-label` }, label));
   const input = node("input", {
@@ -152,13 +277,26 @@ function inputField(form, id, label, attrs, hint = "") {
     showError("");
   });
   field.append(input);
-  if (hint) {
-    const small = node("small", { id: `${id}-hint` }, hint);
-    field.append(small);
-    input.setAttribute("aria-describedby", small.id);
-  }
   form.append(field);
   return input;
+}
+function coverageField(form) {
+  const group = node("fieldset", { class: "chip-group" });
+  group.append(node("legend", {}, "Atendimento (opcional)"));
+  const chips = node("div", { class: "chips" });
+  for (const [value, label] of COVERAGE_OPTIONS) {
+    const chip = node("label", { class: "chip" });
+    const input = node("input", { type: "radio", name: "coverage", value });
+    input.checked = state.contact.coverage === value;
+    input.addEventListener("change", () => {
+      state.contact.coverage = value;
+      state.requestId = null;
+    });
+    chip.append(input, node("span", {}, label));
+    chips.append(chip);
+  }
+  group.append(chips);
+  form.append(group);
 }
 function renderContact() {
   if (!validAnswers(state.answers)) {
@@ -167,42 +305,39 @@ function renderContact() {
     return;
   }
   resetContent();
-  actions.hidden = true;
-  setProgress("Agora, como podemos falar com você?", 5);
+  back.hidden = true;
+  setProgress("Último passo", QUESTIONS.length + 1);
+  track("contact_form_shown");
+  // Keep this step short so the submit button is visible without scrolling;
+  // the personalized result is shown after sending.
+  panel.classList.add("is-compact");
   content.append(
     node(
       "h3",
       { class: "contact-heading" },
-      "Seu próximo passo é conversar com a equipe.",
+      "Pronto! Para onde a equipe do UMC envia sua orientação?",
     ),
   );
-  content.append(
-    node("p", { class: "contact-context" }, guidance(state.answers)),
-  );
+  if (state.answers.urgency === "unsure")
+    content.append(uncertaintyWarning(true));
   const form = node("form", { class: "contact-form" });
   form.noValidate = true;
   inputField(
     form,
     "name",
     state.answers.person === "family"
-      ? "Seu nome (de quem está respondendo)"
+      ? "Seu nome (quem está respondendo)"
       : "Seu nome",
     { type: "text", autocomplete: "name", maxlength: "100", required: "" },
   );
-  const phone = inputField(
-    form,
-    "phone",
-    "Seu WhatsApp com DDD",
-    {
-      type: "tel",
-      inputmode: "tel",
-      autocomplete: "tel",
-      maxlength: "22",
-      placeholder: "(34) 99999-0000",
-      required: "",
-    },
-    "Use o número pelo qual você quer receber o contato.",
-  );
+  const phone = inputField(form, "phone", "WhatsApp com DDD", {
+    type: "tel",
+    inputmode: "tel",
+    autocomplete: "tel",
+    maxlength: "22",
+    placeholder: "(34) 99999-0000",
+    required: "",
+  });
   phone.addEventListener("blur", () => {
     const d = normalizePhone(phone.value);
     if (d.length === 11) {
@@ -210,14 +345,13 @@ function renderContact() {
       state.contact.phone = phone.value;
     }
   });
-  if (state.answers.location === "uberlandia" && !state.contact.city)
-    state.contact.city = "Uberlândia";
-  inputField(form, "city", "Sua cidade", {
+  inputField(form, "city", "Cidade", {
     type: "text",
     autocomplete: "address-level2",
     maxlength: "100",
     required: "",
   });
+  coverageField(form);
   const bot = node("div", { class: "bot-field", "aria-hidden": "true" });
   bot.append(
     node("input", {
@@ -240,37 +374,40 @@ function renderContact() {
     state.requestId = null;
     showError("");
   });
-  consent.append(
-    check,
-    node(
-      "span",
-      {},
-      "Autorizo o uso dos meus dados de contato e das respostas para encaminhamento e avaliação pela equipe do UMC.",
-    ),
+  const consentText = node(
+    "span",
+    {},
+    "Autorizo o UMC a usar meus dados e respostas para entrar em contato. ",
   );
+  const more = node("a", { href: "#privacidade" }, "Saiba mais");
+  more.addEventListener("click", openPrivacy);
+  consentText.append(more);
+  consent.append(check, consentText);
   form.append(consent);
   const submit = node(
     "button",
-    { class: "button contact-submit", type: "submit" },
-    preview ? "Concluir demonstração" : "Solicitar contato da equipe UMC",
+    { class: "button button-cta contact-submit", type: "submit" },
+    preview ? "Concluir demonstração" : "Quero que a equipe do UMC me chame",
   );
-  form.append(submit);
+  const after = node("div", { class: "contact-after" });
+  after.append(phoneOption());
   const revise = node(
     "button",
     { type: "button", class: "back-button" },
-    "Revisar minhas respostas",
+    "Revisar respostas",
   );
   revise.addEventListener("click", () => {
-    state.step = 4;
+    state.step = QUESTIONS.length - 1;
     renderQuestion();
   });
-  form.append(revise);
+  after.append(revise);
+  form.append(submit, after);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     submitContact(form, submit, revise);
   });
   content.append(form);
-  focusHeading();
+  focusHeading(submit.getBoundingClientRect().bottom > window.innerHeight);
 }
 async function submitContact(form, button, revise) {
   if (state.submitting) return;
@@ -280,11 +417,18 @@ async function submitContact(form, button, revise) {
     showError(invalid);
     return;
   }
-  if (!validAnswers(state.answers)) {
-    showError("Revise suas respostas antes de continuar.");
+  if (!validCoverage(state.contact.coverage)) {
+    showError("Revise a opção de atendimento.");
+    return;
+  }
+  if (!canSubmit(state.answers, CONFIG)) {
+    showError(
+      `O formulário está indisponível. Para orientação, ligue para o ICT/UMC: ${ICT_PHONE.label}.`,
+    );
     return;
   }
   if (preview) {
+    track("demo_completed");
     renderSuccess(true);
     return;
   }
@@ -294,15 +438,19 @@ async function submitContact(form, button, revise) {
     if (endpoint.protocol !== "https:") throw new Error();
   } catch {
     showError(
-      "O formulário está temporariamente indisponível. Entre em contato com o ICT pelo telefone (34) 3256-5900.",
+      `O formulário está temporariamente indisponível. Ligue para o ICT/UMC: ${ICT_PHONE.label}.`,
     );
     return;
   }
+  track("submission_attempted");
   state.requestId ||= crypto.randomUUID();
+  const website = new FormData(form).get("website") || "";
   state.submitting = true;
+  const label = button.textContent;
+  for (const input of form.querySelectorAll("input")) input.disabled = true;
   button.disabled = true;
   revise.disabled = true;
-  button.textContent = "Enviando solicitação…";
+  button.textContent = "Enviando…";
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
@@ -310,10 +458,16 @@ async function submitContact(form, button, revise) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "omit",
+      referrerPolicy: "no-referrer",
       signal: controller.signal,
       body: JSON.stringify({
         requestId: state.requestId,
-        answers: state.answers,
+        answers: {
+          ...state.answers,
+          ...(state.contact.coverage
+            ? { coverage: state.contact.coverage }
+            : {}),
+        },
         contact: {
           name: state.contact.name.trim(),
           phone: normalizePhone(state.contact.phone),
@@ -321,124 +475,126 @@ async function submitContact(form, button, revise) {
         },
         consent: state.contact.consent,
         consentVersion: CONFIG.consentVersion,
-        website: new FormData(form).get("website") || "",
+        quizVersion: QUIZ_VERSION,
+        attribution,
+        website,
       }),
     });
     const result = await response.json();
     if (!response.ok || result.status !== "accepted")
       throw new Error("not_accepted");
+    track("submitted");
     renderSuccess(false);
   } catch {
+    track("submission_failed");
     showError(
-      "Não foi possível confirmar o recebimento. Suas respostas continuam aqui. Você pode tentar novamente ou falar com o ICT pelo (34) 3256-5900.",
+      `Não foi possível confirmar o envio. Suas respostas continuam aqui: tente de novo ou ligue para o ICT/UMC: ${ICT_PHONE.label}.`,
     );
   } finally {
     clearTimeout(timer);
     state.submitting = false;
+    for (const input of form.querySelectorAll("input")) input.disabled = false;
     button.disabled = false;
     revise.disabled = false;
-    button.textContent = "Solicitar contato da equipe UMC";
+    button.textContent = label;
   }
 }
 function renderSuccess(isPreview) {
+  const urgencyUnsure = state.answers.urgency === "unsure";
+  const personalResult = guidance(state.answers);
   resetContent();
-  actions.hidden = true;
-  setProgress(isPreview ? "Demonstração concluída" : "Solicitação recebida", 5);
-  const result = node("div", { class: "quiz-result" });
+  back.hidden = true;
+  setProgress(
+    isPreview ? "Demonstração concluída" : "Solicitação recebida",
+    QUESTIONS.length + 1,
+  );
+  const result = node("div", { class: "quiz-result success-result" });
   result.append(
     node(
       "h3",
       {},
       isPreview
         ? "Pronto. Este é o final da demonstração."
-        : "Obrigado. Recebemos sua solicitação.",
+        : "Recebemos! A equipe do UMC vai falar com você.",
     ),
-  );
-  result.append(
     node(
       "p",
       {},
       isPreview
-        ? "Nenhum dado foi enviado. Na versão ativa, suas respostas serão encaminhadas para avaliação pela equipe do UMC."
-        : "Suas respostas serão encaminhadas para avaliação pela equipe do UMC. O contato será feito pelo WhatsApp informado para orientar os próximos passos.",
+        ? "Nenhum dado foi enviado. Na versão ativa, a solicitação segue para a equipe do UMC em até 1 dia útil."
+        : "Sua solicitação segue para a equipe do UMC em até 1 dia útil. O contato será pelo WhatsApp informado.",
     ),
   );
-  result.append(
-    node(
-      "p",
-      {},
-      "O envio não confirma consulta nem indicação de um procedimento. Se houver sinais de urgência, procure atendimento imediato.",
-    ),
+  const context = node("div", { class: "contact-context" });
+  context.append(
+    node("strong", {}, "Pelo que você contou:"),
+    node("p", {}, personalResult),
   );
+  result.append(context);
+  const ready = node("ul", { class: "callback-checklist" });
+  for (const text of [
+    "Deixe o WhatsApp por perto.",
+    "Separe exames e pedidos médicos, se tiver.",
+    "O envio não confirma consulta nem indicação de procedimento.",
+  ])
+    ready.append(node("li", {}, text));
+  result.append(ready, phoneOption());
+  if (urgencyUnsure) result.append(uncertaintyWarning());
   const reset = node(
     "button",
     { type: "button", class: "back-button" },
-    "Voltar ao início do questionário",
+    "Voltar ao início",
   );
   reset.addEventListener("click", restart);
   result.append(reset);
   content.append(result);
   state.answers = {};
-  state.contact = { name: "", phone: "", city: "", consent: false };
+  state.contact = emptyContact();
   state.requestId = null;
   focusHeading();
 }
+function openPrivacy() {
+  document.querySelector("#privacidade").open = true;
+}
 back.addEventListener("click", () => {
-  if (state.step > 0) {
+  if (state.step > 0 && !state.submitting) {
     state.step--;
     renderQuestion();
   }
 });
-next.addEventListener("click", () => {
-  if (!state.answers[QUESTIONS[state.step].id]) {
-    showError("Escolha uma opção para continuar.");
-    return;
-  }
-  if (state.step === 1 && needsUrgentCare(state.answers)) {
-    renderEmergency();
-    return;
-  }
-  if (state.step === 4) {
-    renderContact();
-    return;
-  }
-  state.step++;
-  renderQuestion();
-});
-for (const link of document.querySelectorAll("[data-interest]"))
-  link.addEventListener("click", () => {
-    if (state.step < 4 && !state.submitting) {
-      state.answers.interest = link.dataset.interest;
-      state.requestId = null;
-      if (state.step === 3) renderQuestion(false);
-    }
-  });
-document
-  .querySelector('a[href="#privacidade"]')
-  .addEventListener("click", () => {
-    document.querySelector("#privacidade").open = true;
-  });
+for (const link of document.querySelectorAll('a[href="#privacidade"]'))
+  link.addEventListener("click", openPrivacy);
 if (preview) {
   document.querySelector("#preview-bar").hidden = false;
   document.querySelector("#quiz-preview").hidden = false;
+  document.querySelector("#telemetry-preview").hidden = false;
   for (const item of document.querySelectorAll(".preview-only"))
     item.hidden = false;
 }
 const mobileCTA = document.querySelector("#mobile-cta");
 if ("IntersectionObserver" in window) {
-  const visibleSections = new Set();
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visibleSections.add(entry.target.id);
-        else visibleSections.delete(entry.target.id);
-      }
-      mobileCTA.classList.toggle("is-hidden", visibleSections.size > 0);
-    },
-    { rootMargin: "0px 0px 0px 0px", threshold: 0 },
-  );
-  observer.observe(document.querySelector("#inicio"));
-  observer.observe(document.querySelector("#orientacao"));
+  const visible = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    mobileCTA.classList.toggle("is-hidden", visible.size > 0);
+  });
+  // Hide the floating CTA while the quiz or any inline CTA is already on screen.
+  for (const target of document.querySelectorAll(
+    "#quiz-panel, main .button-cta",
+  ))
+    observer.observe(target);
 }
 app.hidden = false;
 renderQuestion(false);
+
+const header = document.querySelector(".site-header");
+if ("ResizeObserver" in window)
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty(
+      "--anchor-offset",
+      `${header.getBoundingClientRect().height + 16}px`,
+    );
+  }).observe(header);

@@ -35,3 +35,13 @@ _Evitar_: Paciente confirmado, candidato aprovado.
 Recepção da solicitação pela Revian para encaminhamento à equipe UMC, com
 autorização da pessoa solicitante.
 _Evitar_: Recebimento confirmado pelo UMC, atendimento médico iniciado.
+
+**Prazo de encaminhamento**:
+Até um dia útil para repassar a solicitação recebida à equipe UMC. Compromisso
+operacional do responsável da campanha, distinto do prazo de retorno do hospital.
+_Evitar_: Médico retorna em um dia útil.
+
+**Evento de funil**:
+Registro de uma etapa da interface, sem respostas, contatos, UTMs ou identificadores.
+Na prévia fica apenas na memória; na versão ativa exige coletor próprio configurado.
+_Evitar_: Conversão enviada a anúncios, diagnóstico, pontuação de risco.

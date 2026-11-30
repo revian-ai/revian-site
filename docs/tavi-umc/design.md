@@ -19,12 +19,12 @@ toda a página em cartões idênticos. A transição do quiz é a principal inte
 ## Estrutura
 
 1. Cabeçalho compacto com logo e navegação por âncoras.
-2. Hero com promessa de entendimento, CTA e fotografia do UMC.
-3. Explicação do problema da válvula e do tratamento por cateter.
-4. Diferença entre TAVI, cateterismo e angioplastia.
-5. Estrutura UMC/ICT, robótica como contexto institucional e médicos documentados.
-6. Quiz de orientação com cinco perguntas e saída de urgência.
-7. Dados de contato, consentimento, confirmação honesta e próximos passos.
+2. Hero com o problema percebido, primeira pergunta em dois botões, telefone e foto real.
+3. Quiz dentro do hero (revisão 3): cinco perguntas de toque único, orientação personalizada e contato ao final.
+4. Reconhecimento dos sintomas; explicação da válvula e do tratamento por cateter.
+5. Diferença entre TAVI, cateterismo e angioplastia em Uberlândia.
+6. Estrutura UMC/ICT, fatos institucionais e um retrato verificado de Roberto Botelho.
+7. Saída de urgência; dúvida permite continuar após alerta, com aprovação clínica pendente.
 8. Dúvidas frequentes, fontes institucionais e rodapé com assinatura Revian.
 
 ## Contratos de qualidade

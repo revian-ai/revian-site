@@ -2,5 +2,7 @@
 export const CONFIG = Object.freeze({
   mode: "preview",
   endpoint: "",
-  consentVersion: "umc-contact-v1",
+  consentVersion: "umc-contact-v2",
+  clinicalApproval: null,
+  analyticsEndpoint: "",
 });

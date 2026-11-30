@@ -21,7 +21,7 @@ orientation, never a diagnosis or treatment eligibility decision.
 ## Capabilities and Constraints
 
 Static HTML, CSS and JavaScript on GitHub Pages. Keep existing routes intact.
-Five brief questions, followed by the requester's own name and WhatsApp.
+Six brief questions starting in the hero, followed by the requester's own name, WhatsApp and city. Symptoms, reported medical history, age and coverage inform the team; they do not determine treatment.
 The first version uses an internal email recipient; no recipient address appears
 in public assets or visitor copy. A real receiving service is required to enable
 submission. Preview uses synthetic interactions without sending or storing data.
@@ -39,7 +39,7 @@ fabricated outcomes, testimonials, urgency or endorsements.
 
 Research and decisions: `docs/tavi-umc/discovery.md`. Asset sources:
 `docs/tavi-umc/assets.md`. No current procedure volume, success rate, individual
-callback guarantee or fixed response time has been established.
+callback guarantee has been established. Forwarding within one business day was authorized by the campaign owner; it is not a promise of UMC callback timing.
 
 ## Accessibility & Inclusion
 

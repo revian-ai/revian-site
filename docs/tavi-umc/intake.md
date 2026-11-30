@@ -1,68 +1,105 @@
-# Contrato do formulário UMC
+# Contrato do formulário UMC — revisão 2
 
-A prévia está em `mode: "preview"` no arquivo `tavi-umc/config.js`. Ela não faz
-requisições de envio, não usa cookies, analytics ou armazenamento persistente.
-O resultado é identificado como demonstração, sem confirmação fictícia de entrega.
+A prévia usa `mode: "preview"` e não transmite solicitações nem eventos. As respostas
+existem apenas na memória da página e são apagadas ao reiniciar, recarregar ou
+concluir. O resultado identifica a demonstração, sem confirmar uma entrega fictícia.
 
-## Receptor ainda não ativado
+## Recepção e encaminhamento
 
-O site é estático e não possui backend de envio de e-mail. O código do formulário
-está preparado para um receptor HTTPS, mas nenhum receptor foi provisionado ou
-conectado nesta etapa de prévia. Não trocar o modo antes de validar esse serviço.
-O destinatário definido pelo usuário deve existir apenas na configuração privada
-do receptor, nunca no HTML, no JavaScript, em URLs ou neste repositório público.
+O site é estático e não possui backend de envio. O receptor HTTPS e o coletor de
+métricas ainda não foram provisionados. O destinatário definido pelo usuário fica
+somente na configuração privada do receptor, nunca em assets, URLs ou documentação
+pública. A Revian encaminha a solicitação; isso não confirma recebimento pelo UMC.
 
-Mensagem pública aprovada: **Suas respostas serão encaminhadas para avaliação
-pela equipe do UMC.** Não informar o endereço interno de recebimento ao visitante.
+Mensagem pública: **Suas respostas serão encaminhadas para avaliação pela equipe
+do UMC em até 1 dia útil.** Prazo de encaminhamento autorizado pelo usuário em
+30/11/2026, pois ele fará o repasse. Não é prazo de contato da equipe ou do médico.
+O ICT/UMC `(34) 3256-5900` é um telefone para ligação; não foi confirmado como
+WhatsApp nem como número de origem dos retornos.
 
-## Requisição
+## Contrato da solicitação
 
-`POST` para o endpoint configurado, `Content-Type: application/json`, sem cookies.
+`POST` para o endpoint HTTPS configurado, sem cookies ou referrer:
 
 ```json
 {
-  "requestId": "UUID reutilizado em nova tentativa da mesma solicitação",
+  "requestId": "UUID estável para nova tentativa da mesma solicitação",
+  "quizVersion": "umc-quiz-v3",
   "answers": {
     "person": "self | family",
-    "urgency": "no",
-    "history": "recommended | investigating | information",
-    "interest": "tavi | cateterismo | angioplastia | unsure",
-    "location": "uberlandia | region | other"
+    "urgency": "no | unsure",
+    "symptoms": "breath | chest_pain | dizziness | several | none",
+    "history": "stenosis | murmur | coronary | no",
+    "age": "under65 | 65to74 | 75plus | unsure",
+    "coverage": "insurance | private | unsure (opcional; ausente se não escolhido)"
   },
-  "contact": {
-    "name": "Pessoa de Teste",
-    "phone": "34999990000",
-    "city": "Cidade de Teste"
-  },
+  "contact": { "name": "Pessoa de Teste", "phone": "34999990000", "city": "Cidade de Teste" },
   "consent": true,
-  "consentVersion": "umc-contact-v1",
+  "consentVersion": "umc-contact-v2",
+  "attribution": { "utm_source": "google", "utm_medium": "cpc", "utm_campaign": "umc_nov26" },
   "website": ""
 }
 ```
 
-O receptor precisa validar novamente o payload, impor limites de tamanho e de
-frequência, aceitar somente as origens configuradas, rejeitar o honeypot preenchido
-e não registrar dados pessoais em logs. A validação do navegador não é uma barreira
-de segurança. Para sinais de urgência, não aceitar a solicitação pelo fluxo comum.
+Na v3 todas as perguntas são de escolha única (um toque avança). `symptoms` é uma
+string; `several` indica mais de um sinal e `none` agrupa “nenhum ou não sei”.
+`coverage` saiu do quiz e é opcional na etapa de contato. Enumerações e rótulos completos estão
+em `quiz-model.js`. São relatos do visitante, sem comprovação clínica. Idade e
+forma de atendimento não excluem uma pessoa nem indicam um procedimento.
 
-Usar destinatário fixo e conteúdo de e-mail escapado, sem valores do usuário em
-cabeçalhos. A entrega precisa ser idempotente por `requestId`, inclusive em caso
-de timeout, com registro durável que permita recuperar o resultado sem reenvio.
+`urgency=yes` encerra a captação comum, com ligação ao SAMU. `unsure` mostra aviso
+imediato e permite continuar explicitamente; o alerta reaparece no formulário e
+na conclusão. **Esse novo comportamento requer aprovação clínica do UMC.** Todo
+envio em modo `live` exige `clinicalApproval` com versão `umc-quiz-v3`, responsável
+e data reais. O receptor também deve verificar a versão aprovada e rejeitar
+`urgency=yes`; a proteção no cliente não substitui validação no servidor.
 
-## Resposta
+O receptor valida todo o payload, consentimento, enums, tamanho, frequência,
+origens e honeypot; não registra respostas nem dados pessoais em logs. Usar
+receptor fixo, conteúdo escapado e nunca dados do visitante em cabeçalhos de e-mail.
+A entrega deve ser idempotente por `requestId` e ter registro durável para recuperar
+o resultado após timeout sem duplicar o encaminhamento. Sem retry automático.
 
-Somente retornar `2xx` com `{"status":"accepted"}` depois de registrar de forma
-durável a solicitação para encaminhamento. Isso confirma recebimento da solicitação,
-não leitura do e-mail, recebimento pelo UMC ou atendimento realizado.
+Somente responder `2xx` com `{"status":"accepted"}` depois de registrar de forma
+durável a solicitação. Erros e timeout preservam os dados no formulário e mostram
+o telefone institucional. A prévia termina com `demo_completed`, nunca `submitted`.
 
-Erros, respostas inválidas e timeout mantêm as respostas no navegador e mostram
-uma opção de nova tentativa e o telefone institucional. Não há retry automático.
+## Atribuição de campanha e medição
+
+`attribution` aceita somente `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`
+e `utm_term`. Cada valor precisa ser um código de até 64 caracteres alfanuméricos,
+hífen ou sublinhado; URLs, e-mails, texto livre e sequências semelhantes a telefones
+são descartados. Isso não é um detector de dados pessoais: a operação deve usar
+códigos de campanha, sem nomes, contatos ou condições de pessoas. O servidor
+precisa validar novamente. Nenhuma URL completa, referrer, gclid ou fbclid é retida.
+
+`analytics.js` aceita apenas os eventos:
+
+- `quiz_started`, `question_viewed`, `question_completed`;
+- `emergency_exit`, `contact_form_shown`;
+- `submission_attempted`, `submitted`, `submission_failed`;
+- `demo_completed` (somente na prévia).
+
+Payload: `{"event":"question_completed","version":1,"step":3}`. Somente eventos
+de pergunta têm `step`, ordinal de 1 a 6. Não há respostas, categoria do resultado,
+contato, idade, convênio, UTMs, identificador de sessão ou visitante. As contagens
+são agregadas; não deduplicam pessoas e revisitas contam novas visualizações.
+
+A prévia mostra um registro de eventos dentro de um detalhe de revisão no rodapé.
+A coleta real exige endpoint HTTPS na mesma origem, configurado explicitamente
+em `analyticsEndpoint`; a integração ignora falhas, sem interromper o formulário.
+O futuro coletor deve agregar contagens, descartar IP/headers/identificadores e
+não compartilhar esses eventos com plataformas de anúncios. Não instalar pixels,
+SDKs publicitários, gravação de sessão ou captura automática de formulário/URL.
+Até eventos de navegação em uma campanha de saúde podem revelar interesse sensível.
 
 ## Ativação futura
 
-1. Provisionar receptor separado dos serviços clínicos e alertas do Lakehouse.
-2. Configurar destinatário, transporte de e-mail, proteção de dados e operação de
-   encaminhamento ao UMC. Confirmar prazo de retenção e canal de direitos do titular.
-3. Validar envio e recebimento com dados sintéticos, além de repetição e falhas.
-4. Preencher `endpoint` com HTTPS e mudar `mode` para `live`.
-5. Rever a página com o UMC e publicar após aprovação da prévia.
+1. Receber a validação clínica e os dados profissionais de `umc-validation.md`.
+2. Provisionar receptor, transporte de e-mail e coletor próprio, separados dos
+   serviços clínicos e dos alertas do Lakehouse.
+3. Confirmar retenção, acesso, canal para direitos dos titulares e operação do
+   encaminhamento em até 1 dia útil.
+4. Testar entrega/recebimento, idempotência, falhas e eventos com dados sintéticos.
+5. Configurar endpoints e aprovação verdadeira. Só então trocar o modo e publicar
+   após revisão da prévia. Não atribuir revisão médica sem autorização do revisor.

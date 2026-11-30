@@ -3,13 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#006872" />
-    <title>
-      TAVI em Uberlândia | Cardiologia UMC: entenda e dê o próximo passo
-    </title>
+    <title>TAVI em Uberlândia | Cateterismo e angioplastia | UMC</title>
     <meta
       name="description"
-      content="Entenda o que é TAVI, suas diferenças para cateterismo e angioplastia coronária, e solicite orientação da equipe do UMC em Uberlândia."
+      content="Falta de ar e cansaço ao esforço podem ser a válvula do coração. Conheça o TAVI, cateterismo e angioplastia no UMC em Uberlândia e responda o questionário de 1 minuto."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://revian.com.br/tavi-umc/" />
@@ -17,19 +16,19 @@
     <meta property="og:locale" content="pt_BR" />
     <meta
       property="og:title"
-      content="TAVI em Uberlândia | Um próximo passo com a equipe UMC"
+      content="TAVI em Uberlândia: a válvula do coração tratada sem abrir o peito"
     />
     <meta
       property="og:description"
-      content="Informação simples sobre TAVI, cateterismo e angioplastia. Entenda as opções e solicite orientação da equipe UMC."
+      content="Cansaço e falta de ar ao esforço nem sempre são coisa da idade. Responda em 1 minuto e receba o contato da equipe de cardiologia do UMC."
     />
     <meta property="og:url" content="https://revian.com.br/tavi-umc/" />
     <meta
       property="og:image"
-      content="https://revian.com.br/tavi-umc/assets/hospital.jpg"
+      content="https://revian.com.br/tavi-umc/assets/share-umc.jpg"
     />
-    <meta property="og:image:width" content="1440" />
-    <meta property="og:image:height" content="490" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
       content="Fachada do complexo Hospital UMC em Uberlândia"
@@ -48,30 +47,126 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "MedicalWebPage",
-        "@id": "https://revian.com.br/tavi-umc/#page",
-        "url": "https://revian.com.br/tavi-umc/",
-        "name": "TAVI em Uberlândia: informação e orientação com a equipe UMC",
-        "description": "Informação educativa sobre TAVI, cateterismo e angioplastia coronária, com solicitação de contato.",
-        "inLanguage": "pt-BR",
-        "specialty": "https://schema.org/Cardiovascular",
-        "audience": {
-          "@type": "MedicalAudience",
-          "audienceType": "Pacientes e familiares"
-        },
-        "about": [
+        "@graph": [
           {
-            "@type": "MedicalProcedure",
-            "name": "Implante transcateter de válvula aórtica (TAVI)"
+            "@type": "MedicalWebPage",
+            "@id": "https://revian.com.br/tavi-umc/#page",
+            "url": "https://revian.com.br/tavi-umc/",
+            "name": "TAVI em Uberlândia | Cateterismo e angioplastia | UMC",
+            "description": "Informação sobre TAVI, cateterismo e angioplastia coronária no Hospital UMC, em Uberlândia, com questionário de contato.",
+            "inLanguage": "pt-BR",
+            "specialty": "https://schema.org/Cardiovascular",
+            "audience": {
+              "@type": "MedicalAudience",
+              "audienceType": "Pacientes e familiares"
+            },
+            "about": [
+              {
+                "@type": "MedicalProcedure",
+                "name": "Implante transcateter de válvula aórtica (TAVI)"
+              },
+              {
+                "@type": "MedicalProcedure",
+                "name": "Cateterismo cardíaco"
+              },
+              {
+                "@type": "MedicalProcedure",
+                "name": "Angioplastia coronária"
+              }
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "Revian",
+              "url": "https://revian.com.br/"
+            },
+            "mentions": [
+              {
+                "@id": "https://www.umcenter.com.br/#hospital"
+              },
+              {
+                "@id": "https://revian.com.br/tavi-umc/#roberto-botelho"
+              }
+            ]
           },
-          { "@type": "MedicalProcedure", "name": "Cateterismo cardíaco" },
-          { "@type": "MedicalProcedure", "name": "Angioplastia coronária" }
-        ],
-        "publisher": {
-          "@type": "Organization",
-          "name": "Revian",
-          "url": "https://revian.com.br/"
-        }
+          {
+            "@type": "Hospital",
+            "@id": "https://www.umcenter.com.br/#hospital",
+            "name": "Hospital UMC",
+            "url": "https://www.umcenter.com.br/unidade-hospitalar/",
+            "telephone": "+55-34-3256-5900",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rua Rafael Marino Neto, 600",
+              "addressLocality": "Uberlândia",
+              "addressRegion": "MG",
+              "postalCode": "38411-186",
+              "addressCountry": "BR"
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "CNES",
+              "value": "7433867"
+            }
+          },
+          {
+            "@type": "Physician",
+            "@id": "https://revian.com.br/tavi-umc/#roberto-botelho",
+            "name": "Roberto Vieira Botelho",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "CRM-MG",
+              "value": "22120"
+            },
+            "image": "https://revian.com.br/tavi-umc/assets/roberto-botelho.webp",
+            "sameAs": "https://ijcscardiol.org/pt-br/editor/roberto-vieira-botelho/"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://revian.com.br/tavi-umc/#duvidas",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Quem pode fazer TAVI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Pessoas com estenose aórtica importante, avaliadas pela equipe médica. A decisão considera exames, idade, saúde geral e a anatomia da válvula e dos vasos."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O TAVI abre o peito?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. A nova válvula chega ao coração por um cateter, geralmente por uma artéria da virilha. Em alguns casos, a cirurgia convencional ainda é a indicação, e a equipe compara as alternativas com você."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Preciso de encaminhamento para entrar em contato?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. Você pode pedir orientação sem encaminhamento. Se já tiver exames ou pedido médico, separe para a conversa com a equipe."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O UMC atende convênio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A equipe informa os convênios aceitos e os valores do atendimento particular. O envio do questionário não confirma cobertura nem agendamento."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O que acontece depois que eu envio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sua solicitação segue para a equipe do UMC em até 1 dia útil, e o retorno depende da equipe, pelo WhatsApp informado. O questionário não serve para urgências: nesse caso, ligue 192."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
@@ -92,355 +187,83 @@
           /><span>Cardiologia<br /><strong>Uberlândia, MG</strong></span></a
         >
         <nav aria-label="Navegação principal">
-          <a href="#entenda">Entenda o TAVI</a
-          ><a href="#hospital">Conheça o UMC</a
-          ><a href="#duvidas">Dúvidas frequentes</a>
+          <a href="#sinais">Sinais</a><a href="#tavi">O que é TAVI</a
+          ><a href="#especialista">Dr. Roberto Botelho</a
+          ><a href="#duvidas">Dúvidas</a>
         </nav>
-        <a class="button button-small" href="#orientacao">Quero orientação</a>
+        <a class="button button-cta button-small" href="#orientacao"
+          >Responder em 1 min</a
+        >
       </div>
     </header>
     <main id="conteudo">
       <section class="hero" id="inicio" aria-labelledby="hero-title">
         <div class="container hero-grid">
           <div class="hero-copy">
+            <p class="eyebrow">Hospital UMC · Instituto do Coração do Triângulo</p>
             <h1 id="hero-title">
-              TAVI em Uberlândia.<br /><span
-                >Mais clareza para cuidar do coração.</span
-              >
+              TAVI em Uberlândia:
+              <span>a válvula do coração tratada sem abrir o peito.</span>
             </h1>
-            <p>
-              Você ouviu falar em TAVI e quer entender melhor? Conheça o
-              tratamento da válvula do coração por cateter e dê o próximo passo
-              com a equipe UMC.
+            <p class="hero-lead">
+              Falta de ar, cansaço ou tontura ao subir uma escada nem sempre são
+              “coisa da idade”. Podem ser uma válvula estreitada, e hoje existe
+              tratamento por cateter para casos selecionados.
             </p>
-            <a class="button" href="#orientacao"
-              >Quero orientação da equipe UMC</a
-            >
-            <p class="microcopy">
-              Para você ou um familiar. Apenas 5 perguntas rápidas.
-            </p>
-            <a class="text-link" href="#entenda"
-              >Primeiro, quero entender o procedimento</a
-            >
+            <ul class="hero-benefits">
+              <li>5 perguntas, menos de 1 minuto</li>
+              <li>A equipe de cardiologia do UMC chama você no WhatsApp</li>
+              <li>Para você ou para seu pai, sua mãe ou um familiar</li>
+            </ul>
+            <a class="authority-chip" href="#especialista">
+              <img
+                src="./assets/roberto-botelho.webp"
+                width="480"
+                height="600"
+                alt=""
+              />
+              <span
+                ><strong>Dr. Roberto Botelho</strong>Cardiologista
+                intervencionista · fundador do UMC</span
+              >
+            </a>
           </div>
-          <figure class="hero-photo">
-            <img
-              src="./assets/hospital.jpg"
-              width="1440"
-              height="490"
-              alt="Entrada do complexo Hospital UMC, com suas torres e jardins em Uberlândia"
-              fetchpriority="high"
-            />
-            <figcaption>
-              <span>Um próximo passo, com acolhimento.</span
-              ><strong>Hospital UMC · Uberlândia</strong>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="container trust-strip">
-          <p>Informação que aproxima você do cuidado.</p>
-          <span>Cardiologia e hemodinâmica</span
-          ><span>Estrutura hospitalar integrada</span
-          ><span>Equipe especializada</span>
-        </div>
-      </section>
 
-      <section
-        class="section container explain-grid"
-        id="entenda"
-        aria-labelledby="tavi-title"
-      >
-        <div>
-          <h2 id="tavi-title">
-            O que é TAVI?<br /><span>Vamos por partes.</span>
-          </h2>
-          <p class="section-lead">
-            Uma forma de tratar a válvula aórtica por meio de um cateter, um
-            tubo fino que chega ao coração pelos vasos sanguíneos.
-          </p>
-          <a class="text-link" href="#orientacao"
-            >Conversar sobre o meu próximo passo</a
-          >
-        </div>
-        <div class="explain-body">
-          <div class="explain-item">
-            <h3>Uma válvula que precisa abrir bem</h3>
-            <p>
-              A válvula aórtica funciona como uma porta: ela se abre para o
-              sangue sair do coração. Quando fica muito estreita, o coração
-              precisa fazer mais esforço. Esse estreitamento se chama
-              <strong>estenose aórtica</strong>.
-            </p>
-          </div>
-          <div class="explain-item">
-            <h3>Uma nova válvula, levada por cateter</h3>
-            <p>
-              No TAVI, uma prótese é posicionada dentro da válvula doente. O
-              acesso costuma ser por uma artéria na virilha. É uma alternativa à
-              cirurgia convencional em casos selecionados pela equipe médica.
-            </p>
-          </div>
-          <div class="explain-item">
-            <h3>A escolha começa com uma avaliação</h3>
-            <p>
-              A indicação depende dos exames, da anatomia e das condições de
-              saúde de cada pessoa. Um cardiologista e a equipe responsável
-              avaliam qual tratamento faz sentido para aquele caso.
-            </p>
-          </div>
-          <p class="clinical-note">
-            Cansaço, falta de ar e tontura podem ter diferentes causas. Só uma
-            avaliação profissional pode esclarecer o que está acontecendo.
-          </p>
-        </div>
-      </section>
-
-      <section
-        class="procedure-section section"
-        id="procedimentos"
-        aria-labelledby="procedures-title"
-      >
-        <div class="container">
-          <div class="section-heading">
-            <h2 id="procedures-title">
-              Nomes diferentes.<br />Cuidados diferentes.
-            </h2>
-            <p>
-              TAVI, cateterismo e angioplastia cuidam de problemas distintos.
-              Entender essa diferença ajuda você a conversar com o médico.
-            </p>
-          </div>
-          <div class="procedure-table">
-            <article class="procedure-row">
-              <div>
-                <h3>TAVI</h3>
-              </div>
-              <p>
-                <strong>Substitui a função da válvula aórtica doente.</strong>
-                Uma nova válvula é implantada por cateter, em pessoas com
-                indicação definida pela equipe médica.
-              </p>
-              <a href="#orientacao" class="text-link" data-interest="tavi"
-                >Quero entender o TAVI</a
-              >
-            </article>
-            <article class="procedure-row">
-              <div>
-                <h3>Cateterismo</h3>
-              </div>
-              <p>
-                <strong
-                  >Ajuda a identificar estreitamentos nas artérias do
-                  coração.</strong
-                >
-                No exame das coronárias, o médico usa cateter, contraste e
-                imagens para avaliar a circulação.
-              </p>
-              <a
-                href="#orientacao"
-                class="text-link"
-                data-interest="cateterismo"
-                >Quero entender o exame</a
-              >
-            </article>
-            <article class="procedure-row">
-              <div>
-                <h3>Angioplastia coronária</h3>
-              </div>
-              <p>
-                <strong>Trata uma artéria estreitada ou obstruída.</strong> Um
-                pequeno balão e, frequentemente, um stent ajudam a restabelecer
-                a passagem do sangue.
-              </p>
-              <a
-                href="#orientacao"
-                class="text-link"
-                data-interest="angioplastia"
-                >Quero entender o tratamento</a
-              >
-            </article>
-          </div>
-          <p class="section-footnote">
-            Nem todo cateterismo leva a uma angioplastia. A necessidade e o
-            momento de cada procedimento são definidos pelo médico.
-          </p>
-        </div>
-      </section>
-
-      <section
-        class="section container hospital-section"
-        id="hospital"
-        aria-labelledby="hospital-title"
-      >
-        <div class="hospital-grid">
-          <div>
-            <h2 id="hospital-title">
-              Seu cuidado encontra<br />estrutura no UMC.
-            </h2>
-            <p class="section-lead">
-              Em Uberlândia, o UMC reúne hospital, exames, hemodinâmica e o
-              Instituto do Coração do Triângulo em um mesmo complexo.
-            </p>
-            <div class="hospital-facts">
-              <div>
-                <h3>Cardiologia de alta complexidade</h3>
-                <p>
-                  O ICT integra o complexo UMC, com atuação em diagnóstico e
-                  tratamento cardiovascular.
-                </p>
-              </div>
-              <div>
-                <h3>Tecnologia a serviço do cuidado</h3>
-                <p>
-                  O hospital também atua em cirurgia cardíaca robótica. Essa
-                  experiência faz parte da estrutura institucional; cada
-                  procedimento tem sua própria técnica e indicação.
-                </p>
-              </div>
+          <div class="quiz-panel" id="quiz-panel" aria-labelledby="quiz-title">
+            <span class="quiz-anchor" id="orientacao"></span>
+            <div class="quiz-head">
+              <h2 id="quiz-title">Descubra o seu próximo passo</h2>
+              <p>Responda em 1 minuto. Sem compromisso.</p>
             </div>
-            <a
-              class="text-link"
-              href="https://www.umcenter.com.br/clinicas/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Conheça a estrutura no site do UMC</a
-            >
-          </div>
-          <figure class="reception-photo">
-            <img
-              src="./assets/reception.jpg"
-              width="608"
-              height="650"
-              loading="lazy"
-              alt="Equipe de recepção nas instalações do Hospital UMC"
-            />
-            <figcaption>Recepção do UMC · imagem institucional</figcaption>
-          </figure>
-        </div>
-        <div class="doctors-heading">
-          <h3>Experiência que tem nome.</h3>
-          <p>
-            Conheça profissionais apresentados pelo UMC em suas páginas
-            institucionais.
-          </p>
-        </div>
-        <div class="doctors-grid">
-          <article class="doctor doctor-featured">
-            <span class="doctor-monogram" aria-hidden="true">RB</span>
-            <div>
-              <h4>Dr. Roberto Vieira Botelho</h4>
-              <p>Cardiologia clínica e intervencionista</p>
-              <span class="doctor-credential">CRM-MG 22120</span
-              ><a
-                href="https://www.umcenter.com.br/novidades/por-que-e-tao-importante-passar-por-um-cardiologista-antes-de-algum-procedimento-cirurgico/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Conheça sua atuação no UMC</a
-              >
-            </div>
-          </article>
-          <article class="doctor">
-            <span class="doctor-monogram" aria-hidden="true">PC</span>
-            <div>
-              <h4>Dr. Paulo Cesar Santos</h4>
-              <p>Cirurgia cardiovascular e cardíaca robótica</p>
-              <a
-                href="https://www.umcenter.com.br/profissionais/paulo-cesar-santos/cirurgiao-cardiovascular/uberlandia/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Ver perfil no UMC</a
-              >
-            </div>
-          </article>
-          <article class="doctor">
-            <img
-              src="./assets/rodrigo-alves.jpg"
-              width="406"
-              height="406"
-              loading="lazy"
-              alt="Dr. Rodrigo Alves da Silva"
-            />
-            <div>
-              <h4>Dr. Rodrigo Alves da Silva</h4>
-              <p>Cardiologia intervencionista e hemodinâmica</p>
-              <a
-                href="https://www.umcenter.com.br/profissionais/rodrigo-alves-da-silva-/cardiologista-cardiologia-intervencionista-hemodinamica/uberlandia/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Ver perfil no UMC</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section
-        class="quiz-section section"
-        id="orientacao"
-        aria-labelledby="quiz-title"
-      >
-        <div class="container quiz-layout">
-          <div class="quiz-intro">
-            <h2 id="quiz-title">Vamos entender<br />o seu momento?</h2>
-            <p>
-              Responda algumas perguntas para ajudar a equipe a conhecer o
-              motivo do seu contato.
-            </p>
-            <p class="quiz-promise">
-              Suas respostas serão encaminhadas para avaliação pela equipe do
-              UMC.
-            </p>
-            <div class="next-steps">
-              <h3>Um passo de cada vez</h3>
-              <ol>
-                <li>Você conta o que está buscando.</li>
-                <li>A equipe recebe suas informações.</li>
-                <li>O UMC orienta os próximos passos.</li>
-              </ol>
-            </div>
-            <p class="quiz-disclaimer">
-              Este questionário não faz diagnóstico nem confirma a indicação de
-              um procedimento. O atendimento e os exames são definidos pela
-              equipe de saúde.
-            </p>
-          </div>
-          <div class="quiz-panel" id="quiz-panel">
             <noscript
-              ><h3>Solicite orientação da equipe</h3>
-              <p>
-                Ative o JavaScript para responder ao questionário. Você também
-                pode entrar em contato com o ICT pelo telefone
+              ><p>
+                Ative o JavaScript para responder ao questionário ou ligue para o
+                ICT/UMC:
                 <a href="tel:+553432565900">(34) 3256-5900</a>.
               </p>
               <p>
-                Em caso de dor no peito agora, falta de ar intensa ou desmaio,
-                procure atendimento de urgência ou ligue
+                Dor no peito agora, falta de ar intensa ou desmaio: ligue
                 <a href="tel:192">192</a>.
               </p></noscript
             >
             <div id="quiz-app" hidden>
               <div class="quiz-progress">
                 <span id="step-label">Pergunta 1 de 5</span
-                ><span id="step-percent" aria-hidden="true">20%</span>
+                ><button class="back-button" type="button" id="quiz-back" hidden>
+                  ← Voltar
+                </button>
               </div>
               <progress
                 id="quiz-progress"
                 value="1"
-                max="5"
+                max="6"
                 aria-label="Progresso do questionário"
               ></progress>
-              <div id="quiz-content"></div>
+              <div id="quiz-content" aria-live="polite"></div>
               <p class="form-error" id="quiz-error" role="alert" hidden></p>
-              <div class="quiz-actions" id="quiz-actions">
-                <button class="back-button" type="button" id="quiz-back">
-                  Voltar</button
-                ><button class="button" type="button" id="quiz-next">
-                  Continuar
-                </button>
-              </div>
               <p class="quiz-privacy">
-                Seus dados serão usados para encaminhar sua solicitação.
-                <a href="#privacidade">Entenda como.</a>
+                🔒 Seus dados vão só para a equipe do UMC.
+                <a href="#privacidade">Entenda</a>
               </p>
               <p class="preview-notice" id="quiz-preview" hidden>
                 Modo de demonstração. Use dados fictícios; nada será enviado.
@@ -450,81 +273,294 @@
         </div>
       </section>
 
-      <section
-        class="section container faq-section"
-        id="duvidas"
-        aria-labelledby="faq-title"
-      >
-        <div>
-          <h2 id="faq-title">Informação simples.<br />Decisões mais claras.</h2>
+      <section class="proof-strip" aria-label="Números do UMC">
+        <div class="container proof-grid">
+          <p><strong>Desde 1996</strong>Instituto do Coração do Triângulo</p>
+          <p><strong>130</strong>suítes e mais de 40 leitos de UTI</p>
+          <p><strong>+300</strong>cirurgias robóticas desde 2019</p>
           <p>
-            Algumas respostas para chegar à conversa com a equipe com mais
-            tranquilidade.
+            <strong>1ª</strong>cirurgia cardíaca robótica de Minas Gerais (2023)
           </p>
         </div>
+      </section>
+
+      <section class="section container problem" id="sinais" aria-labelledby="problem-title">
+        <div class="problem-copy">
+          <p class="eyebrow">O problema que muita gente confunde com idade</p>
+          <h2 id="problem-title">
+            Às vezes não é o cansaço. É uma porta que não abre.
+          </h2>
+          <p>
+            A válvula aórtica é a porta por onde o sangue sai do coração. Com os
+            anos, ela pode endurecer e estreitar: é a
+            <strong>estenose aórtica</strong>. O coração passa a fazer mais força,
+            e o corpo dá sinais.
+          </p>
+          <p class="question-line">Reconhece algum deles?</p>
+          <ul class="symptom-chips">
+            <li>Falta de ar ao caminhar</li>
+            <li>Cansaço fora do normal</li>
+            <li>Aperto no peito ao esforço</li>
+            <li>Tontura ou quase desmaio</li>
+          </ul>
+          <p class="warning-line">
+            Quando a estenose é importante e já dá sintomas, adiar a avaliação não
+            é uma boa escolha.
+          </p>
+          <a class="button button-cta" href="#orientacao"
+            >Quero saber se é o meu caso</a
+          >
+        </div>
+        <figure class="valve-figure" aria-label="Comparação entre válvula saudável e válvula estreitada">
+          <div>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="valve-ring" />
+              <path d="M60 60 L60 10 A50 50 0 0 1 103.3 85 Z" class="leaflet open" />
+              <path d="M60 60 L103.3 85 A50 50 0 0 1 16.7 85 Z" class="leaflet open" />
+              <path d="M60 60 L16.7 85 A50 50 0 0 1 60 10 Z" class="leaflet open" />
+              <circle cx="60" cy="60" r="34" class="valve-flow" />
+            </svg>
+            <figcaption><strong>Válvula saudável</strong>abre por completo</figcaption>
+          </div>
+          <div>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="valve-ring" />
+              <path d="M60 60 L60 10 A50 50 0 0 1 103.3 85 Z" class="leaflet stiff" />
+              <path d="M60 60 L103.3 85 A50 50 0 0 1 16.7 85 Z" class="leaflet stiff" />
+              <path d="M60 60 L16.7 85 A50 50 0 0 1 60 10 Z" class="leaflet stiff" />
+              <circle cx="60" cy="60" r="9" class="valve-flow narrow" />
+            </svg>
+            <figcaption>
+              <strong>Estenose aórtica</strong>a passagem fica estreita
+            </figcaption>
+          </div>
+        </figure>
+      </section>
+
+      <section class="solution" id="tavi" aria-labelledby="tavi-title">
+        <div class="container section">
+          <div class="section-heading">
+            <p class="eyebrow">A solução</p>
+            <h2 id="tavi-title">
+              TAVI: uma válvula nova, levada até o coração por um cateter.
+            </h2>
+            <p>
+              Sem abrir o peito. A prótese é posicionada dentro da válvula doente
+              e passa a fazer o trabalho dela.
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Avaliação</h3>
+              <p>
+                Cardiologista e exames de imagem mostram se a válvula é a causa e
+                qual tratamento é o indicado.
+              </p>
+            </li>
+            <li>
+              <h3>Implante por cateter</h3>
+              <p>
+                Por um pequeno acesso, geralmente na virilha, a nova válvula é
+                levada até o coração.
+              </p>
+            </li>
+            <li>
+              <h3>Recuperação</h3>
+              <p>
+                Costuma ser mais rápida do que na cirurgia de peito aberto. A
+                equipe explica o que esperar no seu caso.
+              </p>
+            </li>
+          </ol>
+          <div class="section-cta">
+            <a class="button button-cta" href="#orientacao"
+              >Responder o questionário de 1 minuto</a
+            >
+            <p>
+              A indicação é sempre individual. Em alguns casos, a cirurgia
+              convencional ou outro tratamento é o mais adequado.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="expert" id="especialista" aria-labelledby="expert-title">
+        <div class="container section expert-grid">
+          <figure class="expert-photo">
+            <img
+              src="./assets/roberto-botelho.webp"
+              width="480"
+              height="600"
+              loading="lazy"
+              alt="Dr. Roberto Vieira Botelho, cardiologista intervencionista"
+            />
+            <figcaption>
+              <strong>Dr. Roberto Vieira Botelho</strong>Cardiologista
+              intervencionista · CRM-MG 22120
+            </figcaption>
+          </figure>
+          <div class="expert-copy">
+            <p class="eyebrow">Quem está por trás</p>
+            <h2 id="expert-title">
+              A cardiologia de alta complexidade de Uberlândia tem nome e história.
+            </h2>
+            <p class="expert-lead">
+              Em 1996, o Dr. Roberto Botelho inaugurou o Instituto do Coração do
+              Triângulo, o primeiro centro dedicado à cardiologia de alta
+              complexidade do Triângulo Mineiro. Depois, fundou o UMC. Hoje, dirige
+              as áreas de cardiologia intervencionista e pesquisa clínica do
+              instituto.
+            </p>
+            <ul class="credentials">
+              <li>
+                <strong>Residência no Instituto Dante Pazzanese</strong>,
+                referência em cardiologia em São Paulo
+              </li>
+              <li><strong>Doutor em Ciências pela USP</strong></li>
+              <li>
+                <strong>Formação em pesquisa clínica em Harvard</strong>, nos EUA
+              </li>
+              <li>
+                <strong>Diretoria da Sociedade Brasileira de Hemodinâmica e
+                  Cardiologia Intervencionista</strong>
+                (2022–2023)
+              </li>
+              <li>
+                <strong>Coautor de estudos no JAMA e no JACC</strong> e da diretriz
+                brasileira de intervenção coronária
+              </li>
+            </ul>
+            <p class="team-line">
+              Ao lado de especialistas como o Dr. Rodrigo Alves da Silva
+              (cardiologia intervencionista e hemodinâmica) e o Dr. Paulo Cesar
+              Santos (cirurgia cardíaca robótica).
+            </p>
+            <a class="button button-cta" href="#orientacao"
+              >Quero ser avaliado pela equipe do UMC</a
+            >
+            <p class="profile-note">
+              A equipe do UMC define o profissional responsável por cada
+              avaliação.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container why" id="hospital" aria-labelledby="why-title">
+        <figure class="why-photo">
+          <img
+            src="./assets/hospital-800.webp"
+            srcset="
+              ./assets/hospital-480.webp   480w,
+              ./assets/hospital-800.webp   800w,
+              ./assets/hospital-1440.webp 1440w
+            "
+            sizes="(max-width: 800px) 100vw, 600px"
+            width="1440"
+            height="490"
+            loading="lazy"
+            alt="Entrada do complexo Hospital UMC, com suas torres e jardins em Uberlândia"
+          />
+        </figure>
+        <div>
+          <p class="eyebrow">Por que o UMC</p>
+          <h2 id="why-title">Tudo em um só lugar, perto da sua família.</h2>
+          <ul class="why-list">
+            <li>
+              <h3>Coração, exames e hospital no mesmo complexo</h3>
+              <p>
+                Hemodinâmica integrada, ressonância 3T e angiotomografia, sem
+                deslocamentos entre clínicas.
+              </p>
+            </li>
+            <li>
+              <h3>Pioneiro em cirurgia cardíaca robótica em Minas</h3>
+              <p>
+                As primeiras cirurgias cardíacas robóticas do estado foram feitas no
+                UMC, em 2023.
+              </p>
+            </li>
+            <li>
+              <h3>Sem precisar viajar para outra capital</h3>
+              <p>130 suítes, mais de 40 leitos de UTI e pronto atendimento 24h.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="procedures" id="procedimentos" aria-labelledby="procedures-title">
+        <div class="container section">
+          <div class="section-heading">
+            <h2 id="procedures-title">
+              Cateterismo e angioplastia coronária em Uberlândia
+            </h2>
+            <p>Quando o problema está nas artérias do coração, não na válvula.</p>
+          </div>
+          <div class="procedure-cards">
+            <article>
+              <h3>Cateterismo</h3>
+              <p>
+                Exame que mostra, por imagem, se as artérias do coração estão
+                estreitadas ou entupidas.
+              </p>
+              <a class="text-link" href="#orientacao"
+                >Quero orientação sobre cateterismo</a
+              >
+            </article>
+            <article>
+              <h3>Angioplastia coronária</h3>
+              <p>
+                Trata a artéria estreitada com um pequeno balão e, geralmente, um
+                stent, para o sangue voltar a passar.
+              </p>
+              <a class="text-link" href="#orientacao"
+                >Quero orientação sobre angioplastia</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container faq-section" id="duvidas" aria-labelledby="faq-title">
+        <h2 id="faq-title">Dúvidas frequentes</h2>
         <div class="faq-list">
           <details>
             <summary>Quem pode fazer TAVI?</summary>
             <p>
-              O TAVI pode ser considerado para pessoas com estenose aórtica
-              importante. A decisão considera exames, condições de saúde e
-              características da válvula e dos vasos. A equipe médica compara as
-              opções de tratamento para cada caso.
+              Pessoas com estenose aórtica importante, avaliadas pela equipe
+              médica. A decisão considera exames, idade, saúde geral e a anatomia
+              da válvula e dos vasos.
             </p>
           </details>
           <details>
-            <summary>TAVI é a mesma coisa que cirurgia robótica?</summary>
+            <summary>O TAVI abre o peito?</summary>
             <p>
-              São técnicas diferentes. O TAVI implanta uma válvula por cateter.
-              Na cirurgia robótica, o cirurgião utiliza um sistema robótico para
-              realizar a operação. A equipe avalia qual abordagem é apropriada
-              para cada pessoa.
+              Não. A nova válvula chega ao coração por um cateter, geralmente por
+              uma artéria da virilha. Em alguns casos, a cirurgia convencional ainda
+              é a indicação, e a equipe compara as alternativas com você.
             </p>
           </details>
           <details>
-            <summary>Como é a recuperação? Existem riscos?</summary>
+            <summary>Preciso de encaminhamento para entrar em contato?</summary>
             <p>
-              O tempo de internação e recuperação varia conforme o procedimento
-              e as condições de saúde. TAVI, cateterismo e angioplastia envolvem
-              riscos, que devem ser discutidos individualmente com a equipe. Não
-              é possível prever o resultado ou o tempo de recuperação pelo
-              questionário.
+              Não. Você pode pedir orientação sem encaminhamento. Se já tiver
+              exames ou pedido médico, separe para a conversa com a equipe.
             </p>
           </details>
           <details>
-            <summary>
-              Preciso ter um encaminhamento para entrar em contato?
-            </summary>
+            <summary>O UMC atende convênio?</summary>
             <p>
-              Você pode solicitar orientação mesmo sem encaminhamento. Se já
-              tiver uma recomendação médica ou algum exame, informe isso no
-              questionário. A equipe orientará o que será necessário na
-              avaliação.
-            </p>
-          </details>
-          <details>
-            <summary>Posso responder por um familiar?</summary>
-            <p>
-              Sim. Escolha essa opção no início e forneça seus próprios dados de
-              contato. Não é necessário enviar documentos, exames ou dados de
-              identificação do familiar por este formulário.
-            </p>
-          </details>
-          <details>
-            <summary>Como funcionam convênios e valores?</summary>
-            <p>
-              A equipe orientará sobre disponibilidade, convênios e valores
-              conforme o atendimento necessário. O envio do formulário não
-              confirma cobertura, agendamento nem cobrança.
+              A equipe informa os convênios aceitos e os valores do atendimento
+              particular. O envio do questionário não confirma cobertura nem
+              agendamento.
             </p>
           </details>
           <details>
             <summary>O que acontece depois que eu envio?</summary>
             <p>
-              Suas respostas serão encaminhadas para avaliação pela equipe do
-              UMC. O contato será feito pelos dados que você informar para
-              orientar os próximos passos. O formulário não deve ser utilizado
-              para situações de urgência.
+              Sua solicitação segue para a equipe do UMC em até 1 dia útil, e o
+              retorno depende da equipe, pelo WhatsApp informado. O questionário
+              não serve para urgências: nesse caso, ligue 192.
             </p>
           </details>
         </div>
@@ -533,37 +569,29 @@
       <section class="closing-section">
         <div class="container closing-inner">
           <div>
-            <h2>
-              Você não precisa entender<br />todos os termos para começar.
-            </h2>
-            <p>Conte o seu momento. A equipe UMC ajuda com o próximo passo.</p>
+            <h2>Não deixe o cansaço decidir o que você ainda pode fazer.</h2>
+            <p>
+              Responda em 1 minuto e receba o contato da equipe de cardiologia do
+              UMC.
+            </p>
           </div>
-          <a class="button button-light" href="#orientacao"
-            >Quero orientação da equipe UMC</a
-          >
+          <div class="closing-actions">
+            <a class="button button-cta" href="#orientacao"
+              >Responder agora</a
+            >
+            <p class="phone-option">
+              Prefere ligar?
+              <a href="tel:+553432565900">(34) 3256-5900 · ICT/UMC</a>
+            </p>
+          </div>
         </div>
       </section>
 
       <div class="container emergency-note">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M12 3 2 21h20L12 3Z"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M12 9v5m0 3v.1"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-        </svg>
         <p>
-          <strong>Precisa de ajuda agora?</strong> Dor no peito, falta de ar
-          intensa ou desmaio podem exigir atendimento imediato. Procure uma
-          emergência ou ligue <a href="tel:192">SAMU 192</a>. Não espere o
-          retorno deste formulário.
+          <strong>Dor no peito agora, falta de ar intensa ou desmaio?</strong>
+          Procure uma emergência ou ligue <a href="tel:192">SAMU 192</a>. Não
+          espere o retorno deste formulário.
         </p>
       </div>
 
@@ -583,8 +611,13 @@
             </p>
             <p>
               As respostas não são usadas para diagnóstico automático ou
-              publicidade personalizada. Você pode escolher não enviar o
-              formulário e entrar em contato diretamente com o
+              publicidade personalizada. Registramos somente etapas do
+              formulário para entender seu funcionamento, sem respostas ou dados
+              de contato nas métricas e sem enviá-las a plataformas de anúncios.
+              Códigos de campanha presentes no link podem acompanhar a
+              solicitação para identificar sua origem; não inclua dados pessoais
+              nesses códigos. Você pode escolher não enviar o formulário e
+              entrar em contato diretamente com o
               <a
                 href="https://www.umcenter.com.br/locais-de-atendimento/ict-instituto-do-coracao-do-triangulo/"
                 target="_blank"
@@ -605,33 +638,111 @@
           <summary>Fontes e informações sobre o conteúdo</summary>
           <div>
             <p>
-              Conteúdo educativo preparado com base nas referências abaixo. Ele
-              não substitui uma consulta ou orientação individual da equipe de
-              saúde.
+              Conteúdo informativo. Não substitui consulta ou orientação
+              individual da equipe de saúde. Fontes consultadas em 30 de novembro
+              de 2026.
+            </p>
+            <p class="preview-only" hidden>
+              Conteúdo e questionário aguardam validação clínica do UMC. A
+              apresentação de um profissional nesta página não significa que ele
+              revisou este material.
             </p>
             <ul>
               <li>
                 <a
-                  href="https://www.umcenter.com.br/clinicas/"
+                  href="https://medlineplus.gov/ency/article/000178.htm"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >UMC: clínicas e Instituto do Coração do Triângulo</a
+                  >MedlinePlus: estenose aórtica e sintomas</a
                 >
               </li>
               <li>
                 <a
-                  href="https://robotica.hospitalumc.com.br/"
+                  href="https://www.umcenter.com.br/sobre-nos/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Hospital UMC: cirurgia cardíaca robótica</a
+                  >UMC: sobre nós (ICT, suítes e leitos de UTI)</a
                 >
               </li>
               <li>
                 <a
-                  href="https://www.umcenter.com.br/novidades/o-que-e-angiografia-e-por-que-fazer-esse-exame/"
+                  href="https://umcenter.com.br/locais-de-atendimento/ict-instituto-do-coracao-do-triangulo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >UMC: o que é angiografia</a
+                  >UMC: Instituto do Coração do Triângulo e equipe</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.umcenter.com.br/destaques/cirurgia-robotica/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >UMC: cirurgias robóticas desde 2019</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://portalhospitaisbrasil.com.br/primeiras-cirurgias-cardiacas-roboticas-de-minas-gerais-sao-realizadas-pelo-hospital-umc/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Hospitais Brasil: primeiras cirurgias cardíacas robóticas de
+                  Minas Gerais</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.umcenter.com.br/unidade-hospitalar/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >UMC: estrutura da unidade hospitalar</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://cnes2.datasus.gov.br/cabecalho_reduzido.asp?VCod_Unidade=3170207433867"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >CNES: cadastro do Hospital UMC</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://ijcscardiol.org/pt-br/editor/roberto-vieira-botelho/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >SBC/IJCS: perfil de Roberto Vieira Botelho</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://revistacultnet.com.br/2019/11/21/alem-do-estetoscopio-dr-roberto-botelho/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Revista Cult: trajetória de Roberto Botelho</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://revistasoberana.com.br/2021/08/05/a-medicina-pelas-maos-de-roberto-botelho/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Revista Soberana: inauguração do ICT em 1996</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.saudebusiness.com/artigos/renovacao-de-posse-da-gestao-2022-2023-da-sbhci/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Saúde Business: diretoria SBHCI 2022–2023</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://pubmed.ncbi.nlm.nih.gov/?term=Botelho+R%5Bau%5D+AND+Uberlandia%5Bad%5D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >PubMed: publicações de R. Botelho (Uberlândia)</a
                 >
               </li>
               <li>
@@ -653,6 +764,15 @@
             </ul>
           </div>
         </details>
+        <details id="telemetry-preview" hidden>
+          <summary>Revisão da prévia: eventos do funil</summary>
+          <p>
+            Somente nesta demonstração. Nenhum evento é enviado. A coleta real
+            depende de um receptor próprio; respostas e contatos não entram
+            nestes eventos.
+          </p>
+          <ol id="telemetry-log" aria-label="Eventos de demonstração"></ol>
+        </details>
       </section>
     </main>
     <footer class="site-footer">
@@ -665,8 +785,10 @@
           ><img src="./assets/umc-logo.png" width="109" height="40" alt="UMC"
         /></a>
         <p>
-          Cardiologia em Uberlândia, Minas Gerais.<br />Informação e acolhimento
-          para o seu próximo passo.
+          Hospital UMC · Uberlândia, Minas Gerais.<br />Rua Rafael Marino Neto,
+          600 · CEP 38411-186<br /><a href="tel:+553432565900"
+            >ICT/UMC: (34) 3256-5900</a
+          >
         </p>
         <a class="revian-signature" href="https://revian.com.br/"
           >Uma experiência com
@@ -674,8 +796,8 @@
         /></a>
       </div>
     </footer>
-    <a class="mobile-cta button is-hidden" id="mobile-cta" href="#orientacao"
-      >Quero orientação da equipe UMC</a
+    <a class="mobile-cta button button-cta is-hidden" id="mobile-cta" href="#orientacao"
+      >Responder em 1 minuto</a
     >
   </body>
 </html>

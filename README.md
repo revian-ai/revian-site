@@ -63,14 +63,14 @@ local asset responses, and the unchanged homepage before publishing.
 content about catheterization and coronary angioplasty. Open
 `http://127.0.0.1:4178/tavi-umc/` after `npm run preview`.
 
-The questionnaire has five questions, an urgent-care exit, contact validation,
+The questionnaire starts in the hero and has six questions, an urgent-care exit, contact validation,
 explicit consent and a preview-only conclusion. **It currently sends no data.**
 `tavi-umc/config.js` is deliberately set to `mode: "preview"` and an empty endpoint.
 The future intake must use a server-side recipient; no internal address belongs
 in public assets. See [the intake contract](docs/tavi-umc/intake.md).
 
 SEO content is rendered in HTML, with title, description, canonical, social
-metadata, MedicalWebPage structured data, robots and sitemap. The existing `/lp/`
+metadata, MedicalWebPage/Hospital/Physician/FAQPage structured data, robots and sitemap. The existing `/lp/`
 remains unlisted/noindex and is not added to the sitemap. No ranking or indexing
 has been verified; this is an unpublished preview.
 
@@ -79,3 +79,11 @@ and synthetic screenshots are recorded in [validation](docs/tavi-umc/validation.
 Sources, confirmed decisions and asset provenance are documented in
 [discovery](docs/tavi-umc/discovery.md), [design](docs/tavi-umc/design.md), and
 [assets](docs/tavi-umc/assets.md).
+
+Revision 3 rewrites the page for conversion: the quiz sits in the hero with five
+one-tap questions (`umc-quiz-v3`) and coverage is optional at contact. Revision 2 added exertional symptoms, reported medical history, age and coverage;
+uncertainty can continue after an urgent warning in preview. Live intake is gated
+on documented clinical approval. Hero WebP variants and a 1200×630 share image are
+included. First-party funnel instrumentation is implemented without clinical or
+contact data; the live collector remains unconfigured. Campaign codes accompany
+only the future lead submission. See the [UMC review packet](docs/tavi-umc/umc-validation.md).

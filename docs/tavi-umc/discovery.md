@@ -86,3 +86,53 @@ assets públicos. Não prometer
 prazo de retorno sem confirmação operacional. Preparar SEO indexável, metadados,
 canonical e sitemap, além de acessibilidade e verificação em desktop e celular.
 Apresentar uma prévia funcional para revisão antes da publicação.
+
+
+## Revisão 2 — 30/11/2026
+
+As decisões abaixo substituem a sequência inicial de cinco perguntas e a exclusão
+de quem responde “não sei” sobre urgência. O pedido de revisão solicita sintomas,
+histórico de sopro/estenose, idade e forma de atendimento. O fluxo agora tem seis
+perguntas contando pessoa/familiar no hero. Cidade migra para os dados de contato;
+idade e convênio não são filtros de exclusão. O resultado orienta a conversa e não
+classifica elegibilidade, gravidade ou indicação de procedimento.
+
+O usuário autoriza inserir o prazo operacional porque fará o encaminhamento ao
+funcionário: até 1 dia útil para repassar, sem prometer tempo de resposta médica.
+Um pacote de validação foi preparado para ele encaminhar, sem mensagem externa.
+
+Fontes verificadas nesta revisão:
+
+- UMC, unidade hospitalar: 130 suítes, 12 salas cirúrgicas e PA 24h. Números
+  autodeclarados pela instituição; não são volumes de procedimentos nem resultados.
+- CNES 7433867: Rua Rafael Marino Neto, 600, Uberlândia/MG, CEP 38411-186.
+  O bairro diverge entre fontes; não foi usado. Registro CNES não substitui CRM.
+- SBC/IJCS: retrato e perfil de Roberto Vieira Botelho; doutorado em Ciências USP.
+  CRM-MG 22120 vem da publicação UMC já citada. Sem RQE, não anunciamos especialidade
+  individual. Sem vínculo específico confirmado com TAVI, não o atribuímos.
+- Hospital/Physician adicionados ao JSON-LD com dados verificáveis, sem revisor
+  fictício. Revian continua identificada como publicadora/operadora real da página.
+- FAQPage reflete as sete perguntas visíveis. O Google retirou resultados ricos
+  de FAQ em 7/5/2026, conforme [histórico oficial](https://developers.google.com/search/updates).
+  O schema atende à estrutura semântica solicitada, sem promessa de rich results.
+- [Política Google](https://support.google.com/adspolicy/answer/7475709?hl=en)
+  restringe dados sensíveis em enhanced conversions e uploads de vendas. Mesmo
+  eventos de uma campanha de saúde podem revelar interesse: esta implementação
+  não usa plataformas de anúncios. Métricas próprias têm payload limitado e UTMs
+  são separadas, apenas para a solicitação, com contrato de códigos sem dados pessoais.
+
+Revisão médica nominal, CRM do estabelecimento, diretor técnico, RQE, direitos
+finais das imagens, prazo de retorno e número de origem das chamadas seguem
+pendentes de confirmação UMC. Não são preenchidos a partir de suposição.
+
+## Revisão 3 — 30/11/2026
+
+A pedido do cliente, a página foi reescrita com foco comercial e menos texto,
+seguindo a estrutura do Coração da Copy (problema → mecanismo → solução → autoridade
+→ diferencial → CTA) e princípios de As Armas da Persuasão (compromisso pelo
+primeiro toque, autoridade do Dr. Roberto Botelho, prova social com números
+institucionais verificáveis). O quiz fica dentro do hero e tem cinco perguntas de
+toque único (`umc-quiz-v3`); convênio passou a ser opcional na etapa de contato.
+Credenciais do Dr. Roberto Botelho vêm de fontes listadas na página; nenhuma fonte
+pública consultada liga o UMC/ICT ao TAVI com números, por isso a página não cita
+casos ou volume de TAVI.
