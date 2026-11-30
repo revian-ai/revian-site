@@ -1,8 +1,8 @@
 # Validação da prévia UMC
 
 Data: 30/11/2026. Branch local: `codex/tavi-umc`. Base existente: `5ee390d`.
-Capturas da nova rota representam a árvore de trabalho desta prévia, ainda não
-publicada. Dados de contato usados na verificação são inteiramente sintéticos.
+Capturas da nova rota representam o código do commit `cde3b1c`, ainda não
+publicado. As capturas anteriores correspondem à homepage de `5ee390d`. Dados de contato usados na verificação são inteiramente sintéticos.
 
 ## Verificações concluídas
 
