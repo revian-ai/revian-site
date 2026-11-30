@@ -56,3 +56,26 @@ Run `python3 -m http.server 4176 --bind 127.0.0.1` from this directory and open
 Check desktop and narrow mobile widths, all seven feature controls, keyboard
 navigation, FAQ accordions, mobile menu and Escape, the exact WhatsApp message,
 local asset responses, and the unchanged homepage before publishing.
+
+## UMC cardiology preview
+
+`tavi-umc/` contains the new Portuguese campaign focused on TAVI, with related
+content about catheterization and coronary angioplasty. Open
+`http://127.0.0.1:4178/tavi-umc/` after `npm run preview`.
+
+The questionnaire has five questions, an urgent-care exit, contact validation,
+explicit consent and a preview-only conclusion. **It currently sends no data.**
+`tavi-umc/config.js` is deliberately set to `mode: "preview"` and an empty endpoint.
+The future intake must use a server-side recipient; no internal address belongs
+in public assets. See [the intake contract](docs/tavi-umc/intake.md).
+
+SEO content is rendered in HTML, with title, description, canonical, social
+metadata, MedicalWebPage structured data, robots and sitemap. The existing `/lp/`
+remains unlisted/noindex and is not added to the sitemap. No ranking or indexing
+has been verified; this is an unpublished preview.
+
+Run `npm test` (Node built-ins; no install or build required). Browser validation
+and synthetic screenshots are recorded in [validation](docs/tavi-umc/validation.md).
+Sources, confirmed decisions and asset provenance are documented in
+[discovery](docs/tavi-umc/discovery.md), [design](docs/tavi-umc/design.md), and
+[assets](docs/tavi-umc/assets.md).

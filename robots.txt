@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://revian.com.br/sitemap.xml

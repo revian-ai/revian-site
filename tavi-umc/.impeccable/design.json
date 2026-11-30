@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T19:52:05.062649+00:00",
+  "title": "Design System: TAVI UMC",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Texto institucional",
+        "tonalRamp": [
+          "oklch(15.00% 0.04229 209.88)",
+          "oklch(26.43% 0.04229 209.88)",
+          "oklch(37.86% 0.04229 209.88)",
+          "oklch(49.29% 0.04229 209.88)",
+          "oklch(60.71% 0.04229 209.88)",
+          "oklch(72.14% 0.04229 209.88)",
+          "oklch(83.57% 0.04229 209.88)",
+          "oklch(95.00% 0.04229 209.88)"
+        ]
+      },
+      "teal": {
+        "role": "primary",
+        "displayName": "Azul-petróleo institucional",
+        "tonalRamp": [
+          "oklch(15.00% 0.08090 206.34)",
+          "oklch(26.43% 0.08090 206.34)",
+          "oklch(37.86% 0.08090 206.34)",
+          "oklch(49.29% 0.08090 206.34)",
+          "oklch(60.71% 0.08090 206.34)",
+          "oklch(72.14% 0.08090 206.34)",
+          "oklch(83.57% 0.08090 206.34)",
+          "oklch(95.00% 0.08090 206.34)"
+        ]
+      },
+      "deep": {
+        "role": "primary",
+        "displayName": "Azul-petróleo profundo",
+        "tonalRamp": [
+          "oklch(15.00% 0.06722 207.94)",
+          "oklch(26.43% 0.06722 207.94)",
+          "oklch(37.86% 0.06722 207.94)",
+          "oklch(49.29% 0.06722 207.94)",
+          "oklch(60.71% 0.06722 207.94)",
+          "oklch(72.14% 0.06722 207.94)",
+          "oklch(83.57% 0.06722 207.94)",
+          "oklch(95.00% 0.06722 207.94)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Texto auxiliar",
+        "tonalRamp": [
+          "oklch(15.00% 0.03072 211.24)",
+          "oklch(26.43% 0.03072 211.24)",
+          "oklch(37.86% 0.03072 211.24)",
+          "oklch(49.29% 0.03072 211.24)",
+          "oklch(60.71% 0.03072 211.24)",
+          "oklch(72.14% 0.03072 211.24)",
+          "oklch(83.57% 0.03072 211.24)",
+          "oklch(95.00% 0.03072 211.24)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divisória editorial",
+        "tonalRamp": [
+          "oklch(15.00% 0.01932 200.85)",
+          "oklch(26.43% 0.01932 200.85)",
+          "oklch(37.86% 0.01932 200.85)",
+          "oklch(49.29% 0.01932 200.85)",
+          "oklch(60.71% 0.01932 200.85)",
+          "oklch(72.14% 0.01932 200.85)",
+          "oklch(83.57% 0.01932 200.85)",
+          "oklch(95.00% 0.01932 200.85)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Superfície de abertura",
+        "tonalRamp": [
+          "oklch(15.00% 0.00962 189.06)",
+          "oklch(26.43% 0.00962 189.06)",
+          "oklch(37.86% 0.00962 189.06)",
+          "oklch(49.29% 0.00962 189.06)",
+          "oklch(60.71% 0.00962 189.06)",
+          "oklch(72.14% 0.00962 189.06)",
+          "oklch(83.57% 0.00962 189.06)",
+          "oklch(95.00% 0.00962 189.06)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Superfície de comparação",
+        "tonalRamp": [
+          "oklch(15.00% 0.00344 174.48)",
+          "oklch(26.43% 0.00344 174.48)",
+          "oklch(37.86% 0.00344 174.48)",
+          "oklch(49.29% 0.00344 174.48)",
+          "oklch(60.71% 0.00344 174.48)",
+          "oklch(72.14% 0.00344 174.48)",
+          "oklch(83.57% 0.00344 174.48)",
+          "oklch(95.00% 0.00344 174.48)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Urgência e erro",
+        "tonalRamp": [
+          "oklch(15.00% 0.15019 19.93)",
+          "oklch(26.43% 0.15019 19.93)",
+          "oklch(37.86% 0.15019 19.93)",
+          "oklch(49.29% 0.15019 19.93)",
+          "oklch(60.71% 0.15019 19.93)",
+          "oklch(72.14% 0.15019 19.93)",
+          "oklch(83.57% 0.15019 19.93)",
+          "oklch(95.00% 0.15019 19.93)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Foco por teclado",
+        "tonalRamp": [
+          "oklch(15.00% 0.13462 69.68)",
+          "oklch(26.43% 0.13462 69.68)",
+          "oklch(37.86% 0.13462 69.68)",
+          "oklch(49.29% 0.13462 69.68)",
+          "oklch(60.71% 0.13462 69.68)",
+          "oklch(72.14% 0.13462 69.68)",
+          "oklch(83.57% 0.13462 69.68)",
+          "oklch(95.00% 0.13462 69.68)"
+        ]
+      },
+      "preview-background": {
+        "role": "secondary",
+        "displayName": "Fundo de demonstração",
+        "tonalRamp": [
+          "oklch(15.00% 0.04178 92.20)",
+          "oklch(26.43% 0.04178 92.20)",
+          "oklch(37.86% 0.04178 92.20)",
+          "oklch(49.29% 0.04178 92.20)",
+          "oklch(60.71% 0.04178 92.20)",
+          "oklch(72.14% 0.04178 92.20)",
+          "oklch(83.57% 0.04178 92.20)",
+          "oklch(95.00% 0.04178 92.20)"
+        ]
+      },
+      "preview-text": {
+        "role": "secondary",
+        "displayName": "Texto de demonstração",
+        "tonalRamp": [
+          "oklch(15.00% 0.08546 83.65)",
+          "oklch(26.43% 0.08546 83.65)",
+          "oklch(37.86% 0.08546 83.65)",
+          "oklch(49.29% 0.08546 83.65)",
+          "oklch(60.71% 0.08546 83.65)",
+          "oklch(72.14% 0.08546 83.65)",
+          "oklch(83.57% 0.08546 83.65)",
+          "oklch(95.00% 0.08546 83.65)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Abertura",
+        "purpose": "Título principal com segunda parte em peso regular."
+      },
+      "headline": {
+        "displayName": "Seções",
+        "purpose": "Títulos das seções editoriais."
+      },
+      "title": {
+        "displayName": "Subtítulos",
+        "purpose": "Grupos explicativos."
+      },
+      "question": {
+        "displayName": "Pergunta",
+        "purpose": "Pergunta ativa, contato e resultados."
+      },
+      "body": {
+        "displayName": "Corpo",
+        "purpose": "Parágrafos principais."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Rótulos persistentes de campos."
+      },
+      "action": {
+        "displayName": "Ação",
+        "purpose": "Texto dos botões."
+      }
+    },
+    "shadows": [
+      {
+        "name": "quiz-panel",
+        "value": "0 15px 38px #001c2529",
+        "purpose": "Painel branco sobre fundo profundo."
+      },
+      {
+        "name": "button-hover",
+        "value": "0 5px 15px #003c451a",
+        "purpose": "Resposta de hover das ações."
+      },
+      {
+        "name": "mobile-cta",
+        "value": "0 6px 28px #003c4533",
+        "purpose": "CTA flutuante móvel."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-state",
+        "value": "background 0.18s ease, box-shadow 0.18s ease",
+        "purpose": "Mudança de estado do botão."
+      },
+      {
+        "name": "option-state",
+        "value": "background 0.16s ease, border-color 0.16s ease",
+        "purpose": "Mudança de estado de opção."
+      },
+      {
+        "name": "question-enter",
+        "value": "0.25s ease-out; translateX(8px) to 0; opacity 0.65 to 1",
+        "purpose": "Entrada breve da etapa; desativada por prefers-reduced-motion."
+      },
+      {
+        "name": "mobile-focus-scroll",
+        "value": "instant",
+        "purpose": "Alinha o painel após focar o título em telas de até 800px."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-min",
+        "value": "1500px"
+      },
+      {
+        "name": "compact-desktop-max",
+        "value": "1100px"
+      },
+      {
+        "name": "single-column-max",
+        "value": "800px"
+      },
+      {
+        "name": "small-mobile-max",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ação principal",
+      "kind": "button",
+      "description": "Ação de orientação com hover e foco visível.",
+      "html": "<button class=\"ds-button\">Quero orientação da equipe UMC</button>",
+      "css": ".ds-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 56px;\n  padding: 15px 25px;\n  border: 1px solid transparent;\n  border-radius: 8px;\n  background: var(--teal, #006872);\n  color: white;\n  font-size: 1rem;\n  font-weight: 650;\n  line-height: 1.35;\n  text-decoration: none;\n  text-align: center;\n  transition:\n    background 0.18s ease,\n    box-shadow 0.18s ease;\n}\n.ds-button:hover {\n  background: var(--deep, #004f58);\n  box-shadow: 0 5px 15px #003c451a;\n  text-decoration: none;\n}\n.ds-button:disabled {\n  background: #d7e5e5;\n  color: #526d70;\n  cursor: wait;\n  box-shadow: none;\n}\n.ds-button { font-family: Inter, Arial, sans-serif; }\n.ds-button:focus-visible { outline: 3px solid #b97500; outline-offset: 5px; }\n@media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } }",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Ação clara",
+      "kind": "button",
+      "description": "Ação usada sobre a faixa institucional de encerramento.",
+      "html": "<button class=\"ds-button-light\">Quero orientação da equipe UMC</button>",
+      "css": ".ds-button-light {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 56px;\n  padding: 15px 25px;\n  border: 1px solid transparent;\n  border-radius: 8px;\n  background: var(--teal, #006872);\n  color: white;\n  font-size: 1rem;\n  font-weight: 650;\n  line-height: 1.35;\n  text-decoration: none;\n  text-align: center;\n  transition:\n    background 0.18s ease,\n    box-shadow 0.18s ease;\n}\n.ds-button-light:hover {\n  background: var(--deep, #004f58);\n  box-shadow: 0 5px 15px #003c451a;\n  text-decoration: none;\n}\n.ds-button-light:disabled {\n  background: #d7e5e5;\n  color: #526d70;\n  cursor: wait;\n  box-shadow: none;\n}\n.ds-button-light {\n  background: #fff;\n  color: var(--deep, #004f58);\n}\n.ds-button-light:hover {\n  background: #e2f0ef;\n}\n.ds-button-light { font-family: Inter, Arial, sans-serif; }\n.ds-button-light:focus-visible { outline: 3px solid #b97500; outline-offset: 5px; }\n@media (prefers-reduced-motion: reduce) { .ds-button-light { transition: none; } }",
+      "refersTo": "button-light"
+    },
+    {
+      "name": "Ação de urgência",
+      "kind": "button",
+      "description": "Ação vermelha exclusiva da saída de urgência.",
+      "html": "<a class=\"ds-button-urgent\" href=\"tel:192\">Ligar para o SAMU 192</a>",
+      "css": ".ds-button-urgent {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 56px;\n  padding: 15px 25px;\n  border: 1px solid transparent;\n  border-radius: 8px;\n  background: var(--teal, #006872);\n  color: white;\n  font-size: 1rem;\n  font-weight: 650;\n  line-height: 1.35;\n  text-decoration: none;\n  text-align: center;\n  transition:\n    background 0.18s ease,\n    box-shadow 0.18s ease;\n}\n.ds-button-urgent:hover {\n  background: var(--deep, #004f58);\n  box-shadow: 0 5px 15px #003c451a;\n  text-decoration: none;\n}\n.ds-button-urgent:disabled {\n  background: #d7e5e5;\n  color: #526d70;\n  cursor: wait;\n  box-shadow: none;\n}\n.ds-button-urgent {\n  background: var(--danger, #9a2733);\n}\n.ds-button-urgent { font-family: Inter, Arial, sans-serif; }\n.ds-button-urgent:focus-visible { outline: 3px solid #b97500; outline-offset: 5px; }\n@media (prefers-reduced-motion: reduce) { .ds-button-urgent { transition: none; } }",
+      "refersTo": "button-urgent"
+    },
+    {
+      "name": "Retorno",
+      "kind": "button",
+      "description": "Retorna à etapa anterior mantendo as respostas.",
+      "html": "<button class=\"ds-back\" type=\"button\">Voltar</button>",
+      "css": ".ds-back {\n  border: 0;\n  color: var(--teal, #006872);\n  text-decoration: underline;\n  text-underline-offset: 5px;\n  background: transparent;\n  padding: 10px 0;\n  min-height: 44px;\n  font-size: 0.9375rem;\n}\n.ds-back[disabled] {\n  visibility: hidden;\n}\n.ds-back {font-family: Inter, Arial, sans-serif;}\n.ds-back:focus-visible { outline: 3px solid #b97500; outline-offset: 5px; }",
+      "refersTo": "button-back"
+    },
+    {
+      "name": "Navegação por âncoras",
+      "kind": "nav",
+      "description": "Links textuais do cabeçalho desktop; ocultos na página até 800px.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navegação principal\"><a href=\"#entenda\">Entenda o TAVI</a><a href=\"#hospital\">Conheça o UMC</a><a href=\"#duvidas\">Dúvidas frequentes</a></nav>",
+      "css": ".ds-nav {\n  display: flex;\n  gap: 24px;\n  margin-left: auto;\n}\n.ds-nav a {\n  font-size: 0.875rem;\n  text-decoration: none;\n  min-height: 44px;\n  display: flex;\n  align-items: center;\n}\n.ds-nav a:hover {\n  text-decoration: underline;\n}\n.ds-nav {font-family: Inter, Arial, sans-serif;}\n.ds-nav a { color: var(--teal, #006872); text-underline-offset: 5px; }\n.ds-nav a:focus-visible { outline: 3px solid #b97500; outline-offset: 5px; }"
+    },
+    {
+      "name": "Painel de orientação",
+      "kind": "card",
+      "description": "Superfície elevada com progresso nativo e uma pergunta por vez.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-progress\"><span>Pergunta 1 de 5</span><span aria-hidden=\"true\">20%</span></div><progress value=\"1\" max=\"5\" aria-label=\"Progresso do questionário\"></progress><h3>Para quem você busca orientação?</h3><p>Você pode responder para si ou ajudar um familiar.</p></section>",
+      "css": ".ds-panel {\n  padding: 34px;\n  background: white;\n  color: var(--ink, #173b41);\n  border-radius: var(--radius, 14px);\n  box-shadow: 0 15px 38px #001c2529;\n  min-height: 510px;\n  scroll-margin-top: 24px;\n}\n.ds-progress {\n  display: flex;\n  justify-content: space-between;\n  gap: 16px;\n  font-size: 0.875rem;\n  color: var(--muted, #4c656a);\n  font-weight: 550;\n  margin-bottom: 11px;\n}\n.ds-progress span:last-child {\n  font-variant-numeric: tabular-nums;\n}\nprogress {\n  appearance: none;\n  width: 100%;\n  height: 4px;\n  display: block;\n  border: 0;\n  border-radius: 4px;\n  overflow: hidden;\n  background: #dfebeb;\n  margin-bottom: 31px;\n}\n.ds-panel progress::-webkit-progress-bar {\n  background: #dfebeb;\n}\n.ds-panel progress::-webkit-progress-value {\n  background: var(--teal, #006872);\n}\n.ds-panel progress::-moz-progress-bar {\n  background: var(--teal, #006872);\n}\n.ds-panel {font-family: Inter, Arial, sans-serif;line-height:1.65;}\n.ds-panel h3 { font-family: \"Space Grotesk\", sans-serif; font-size:1.55rem; line-height:1.23; font-weight:600; margin:0 0 12px; letter-spacing:-0.02em;}\n.ds-panel p { font-size:0.9375rem;color:var(--muted, #4c656a);margin:0;}",
+      "refersTo": "quiz-panel"
+    },
+    {
+      "name": "Opção de orientação",
+      "kind": "input",
+      "description": "Rádio nativo com seleção, hover e foco visível no rótulo.",
+      "html": "<label class=\"ds-option\"><input type=\"radio\" name=\"ds-person\" value=\"self\" checked><span>Para mim</span></label>",
+      "css": ".ds-option {\n  display: flex;\n  align-items: center;\n  gap: 13px;\n  padding: 15px;\n  border: 1px solid #bbd1d3;\n  border-radius: 8px;\n  cursor: pointer;\n  min-height: 58px;\n  transition:\n    background 0.16s ease,\n    border-color 0.16s ease;\n  font-size: 1rem;\n  line-height: 1.45;\n}\n.ds-option:has(input:checked) {\n  background: #edf7f6;\n  border-color: var(--teal, #006872);\n}\n.ds-option:hover {\n  background: #f3f8f8;\n}\n.ds-option:has(input:focus-visible) {\n  outline: 3px solid #b97500;\n  outline-offset: 3px;\n}\n.ds-option input {\n  accent-color: var(--teal, #006872);\n  width: 20px;\n  height: 20px;\n  flex-shrink: 0;\n  margin: 0;\n}\n.ds-option {font-family: Inter, Arial, sans-serif;color:var(--ink, #173b41);}\n@media (prefers-reduced-motion: reduce) { .ds-option { transition:none; } }",
+      "refersTo": "quiz-option"
+    },
+    {
+      "name": "Campo de contato",
+      "kind": "input",
+      "description": "Rótulo persistente, entrada de telefone e ajuda visível.",
+      "html": "<label class=\"ds-field\" for=\"ds-phone\"><span>Seu WhatsApp com DDD</span><input id=\"ds-phone\" type=\"tel\" inputmode=\"tel\" placeholder=\"(34) 99999-0000\" aria-describedby=\"ds-phone-hint\"><small id=\"ds-phone-hint\">Use o número pelo qual você quer receber o contato.</small></label>",
+      "css": ".ds-field {\n  display: block;\n  margin-bottom: 18px;\n}\n.ds-field > span {\n  display: block;\n  font-size: 0.9375rem;\n  font-weight: 600;\n  margin-bottom: 7px;\n}\n.ds-field input {\n  width: 100%;\n  height: 50px;\n  padding: 12px;\n  border: 1px solid #9fb9bc;\n  border-radius: 6px;\n  background: white;\n  color: var(--ink, #173b41);\n  font-size: 1rem;\n}\n.ds-field input::placeholder {\n  color: #5b7175;\n}\n.ds-field small {\n  display: block;\n  font-size: 0.8125rem;\n  color: var(--muted, #4c656a);\n  margin-top: 6px;\n}\n.ds-field {font-family: Inter, Arial, sans-serif;color:var(--ink, #173b41);line-height:1.65;}\n.ds-field input {box-sizing:border-box;font-family: Inter, Arial, sans-serif;}\n.ds-field input:focus-visible { outline: 3px solid #b97500; outline-offset: 5px; }",
+      "refersTo": "contact-input"
+    },
+    {
+      "name": "FAQ geométrica",
+      "kind": "custom",
+      "description": "Disclosure nativo com chevron desenhado em CSS e rotação no estado aberto.",
+      "html": "<details class=\"ds-faq\"><summary>Posso responder por um familiar?</summary><p>Sim. Escolha essa opção no início e forneça seus próprios dados de contato.</p></details>",
+      "css": ".ds-faq {\n  border-bottom: 1px solid var(--line, #cddfe0);\n  scroll-margin-top: 115px;\n}\n.ds-faq > summary {\n  font-size: 1.0625rem;\n  font-weight: 600;\n  cursor: pointer;\n  padding: 23px 34px 23px 0;\n  position: relative;\n  list-style: none;\n  line-height: 1.5;\n}\n.ds-faq > summary::-webkit-.ds-faq-marker {\n  display: none;\n}\n.ds-faq > summary::after {\n  content: \"\";\n  position: absolute;\n  right: 5px;\n  top: 28px;\n  width: 9px;\n  height: 9px;\n  border-right: 2px solid var(--teal, #006872);\n  border-bottom: 2px solid var(--teal, #006872);\n  transform: rotate(45deg);\n}\n.ds-faq[open] > summary::after {\n  transform: rotate(225deg);\n}\n.ds-faq > p,\n.ds-faq > div {\n  padding: 0 30px 23px 0;\n  color: var(--muted, #4c656a);\n  font-size: 1rem;\n}\n.ds-faq {font-family: Inter, Arial, sans-serif;color:var(--ink, #173b41);line-height:1.65;}\n.ds-faq > p {margin:0;}\n.ds-faq > summary:focus-visible { outline: 3px solid #b97500; outline-offset: 5px; }"
+    },
+    {
+      "name": "Aviso de demonstração",
+      "kind": "custom",
+      "description": "Aviso funcional sempre visível no painel em modo de prévia.",
+      "html": "<p class=\"ds-preview\">Modo de demonstração. Use dados fictícios; nada será enviado.</p>",
+      "css": ".ds-preview {\n  font-size: 0.8125rem;\n  background: #fff5d6;\n  color: #624700;\n  padding: 12px;\n  border-radius: 6px;\n  margin-top: 17px;\n}\n.ds-preview {font-family: Inter, Arial, sans-serif;line-height:1.65;}",
+      "refersTo": "preview-notice"
+    }
+  ],
+  "narrative": {
+    "northStar": "Orientação institucional UMC",
+    "overview": "Uma presença institucional clara e acolhedora, com leitura confortável para\nadultos e familiares. A identidade UMC aparece no logo oficial, na fotografia\nreal do complexo e na combinação de azul-petróleo, branco e superfícies claras.\nO texto apresenta as informações em português simples, com títulos expressivos\ne espaço para leitura.\n\nA página alterna fotografia, conteúdo editorial, linhas de comparação e um\npainel de orientação. A hierarquia depende de tipografia, contraste e ritmo; a\ninteração progressiva recebe o principal tratamento de profundidade. Revian\naparece como assinatura discreta no rodapé.",
+    "keyCharacteristics": [
+      "Identidade UMC e fotografias institucionais reais.",
+      "Títulos geométricos com texto amplo e legível.",
+      "Conteúdo editorial separado por espaço e linhas discretas.",
+      "Um painel de orientação com foco, progresso e estados explícitos.",
+      "Movimento breve, funcional e dispensável para compreender a página."
+    ],
+    "rules": [
+      {
+        "name": "The State Color Rule",
+        "body": "Reserve o vermelho para urgência e erros, e o âmbar\npara foco e avisos de demonstração.",
+        "section": "colors"
+      },
+      {
+        "name": "The Editorial Surface Rule",
+        "body": "Preserve a leitura plana das seções; reserve a\nelevação para o painel e as ações que já a utilizam.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Preserve a identidade UMC e a assinatura discreta da Revian no rodapé.",
+      "Use fotografias institucionais reais, legendas claras e credenciais documentadas.",
+      "Mantenha rótulos visíveis, foco por teclado e texto legível em desktop e celular.",
+      "Preserve a saída de urgência, os avisos de prévia e a conclusão sem envio.",
+      "Mantenha os nomes dos procedimentos como títulos diretos e os chevrons geométricos.",
+      "Respeite movimento reduzido e o reposicionamento instantâneo de foco no quiz móvel."
+    ],
+    "donts": [
+      "Não aplique este sistema à identidade Revian da raiz ou de outras rotas.",
+      "Não transforme a narrativa editorial em uma sequência de cartões idênticos.",
+      "Não substitua fotos institucionais por pacientes ou profissionais fictícios.",
+      "Não apresente o questionário como diagnóstico, indicação de tratamento ou consulta confirmada.",
+      "Não publique destinatários privados, dados clínicos em URLs ou dados reais nos exemplos.",
+      "Não exiba o CTA móvel sobre a abertura ou a seção de orientação visível."
+    ]
+  }
+}
