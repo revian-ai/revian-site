@@ -63,6 +63,13 @@ local asset responses, and the unchanged homepage before publishing.
 content about catheterization and coronary angioplasty. Open
 `http://127.0.0.1:4178/tavi-umc/` after `npm run preview`.
 
+The TAVI explanation links to VOKA's procedure animation and Precare's Portuguese
+patient video guide. These resources are published by educational-content
+providers, rather than competing hospitals. The location section includes the
+UMC address, a lazy-loaded Google Maps embed, and Google Maps/Waze links that
+remain usable without JavaScript. Sources and review limitations are recorded in
+[educational resources and location](docs/tavi-umc/resources.md).
+
 The questionnaire starts in the hero and has six questions, an urgent-care exit, contact validation,
 explicit consent and a preview-only conclusion. **It currently sends no data.**
 `tavi-umc/config.js` is deliberately set to `mode: "preview"` and an empty endpoint.
