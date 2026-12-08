@@ -63,12 +63,11 @@ local asset responses, and the unchanged homepage before publishing.
 content about catheterization and coronary angioplasty. Open
 `http://127.0.0.1:4178/tavi-umc/` after `npm run preview`.
 
-The TAVI section includes a Brazilian Portuguese SBHCI patient story, embedded
-from Vimeo with click-to-play/pause and no native toolbar. The player loads only
-on activation and pauses when the tab is hidden. It uses the official Vimeo SDK,
-separate from questionnaire logic. The educational procedure video remains a
-content-review item: the Portuguese Precare embeds reject external playback, and
-YouTube alternatives cannot guarantee the requested absence of platform overlays.
+The TAVI section includes the selected Brazilian Portuguese SBHCI patient story,
+embedded from Vimeo with native playback, volume, seeking and fullscreen controls.
+The iframe is lazy-loaded with autoplay disabled and requires no custom JavaScript
+or player SDK on the landing page. The video copy contains its description and
+production credits.
 
 The location section includes the UMC address, a lazy-loaded Google Maps embed,
 and Google Maps/Waze links that remain usable without JavaScript. Sources,

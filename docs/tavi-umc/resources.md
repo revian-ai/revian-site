@@ -11,37 +11,23 @@ O material é apresentado como experiência individual, sem promessa de resultad
 ou associação do paciente ao UMC. A atribuição da campanha permanece visível.
 
 A página pública do autor identifica a SBHCI como destinatária do trabalho.
-O player externo carregou sem erro de privacidade e com `controls=0`, sem
-controles visíveis. O início da transcrição em português foi conferido sem
-reprodução de áudio. A revisão integral do vídeo e dos créditos segue pendente.
-A fonte não é um hospital; não se afirma revisão integral de todas as instituições
-que possam aparecer em quadros posteriores.
+O usuário aprovou esse vídeo e solicitou manter os controles nativos habilitados.
+A reprodução externa e o início da transcrição em português foram conferidos
+anteriormente. A revisão integral do vídeo e dos créditos não foi realizada.
 
-O iframe e o SDK oficial do Vimeo só carregam no primeiro clique. A interface usa
-um botão acessível para reproduzir/pausar (mouse, toque, Enter ou espaço), com
-estado de erro e nova tentativa. `autoplay=0`, `dnt=1`, título/avatar/byline ocultos.
-Trocar de aba pausa a reprodução, sem retomada automática. O iframe envia somente
-a origem como referrer; não recebe respostas, contatos ou códigos de campanha.
-O vídeo mantém sua hospedagem e seus créditos originais, sem download/reupload.
-Acesso público não equivale a licença de domínio público.
+O iframe usa `controls=1`, `autoplay=0`, `dnt=1` e carregamento tardio. Reprodução,
+pausa, volume, avanço e tela cheia ficam sob responsabilidade do player do Vimeo.
+Não existe botão sobreposto ao iframe, bloqueio de foco de teclado ou SDK próprio.
+O vídeo pode ser usado mesmo se os scripts da landing page estiverem desativados.
+O iframe envia somente a origem como referrer; não recebe respostas, contatos ou
+códigos de campanha. O vídeo mantém sua hospedagem e seus créditos originais,
+sem download/reupload. Acesso público não equivale a licença de domínio público.
 
-Referências técnicas: [Vimeo Player SDK](https://github.com/vimeo/player.js) e
-[modo sem controles](https://help.vimeo.com/hc/en-us/articles/12426285089681-About-embedding-background-and-Chromeless-videos).
+Por solicitação do usuário, foram removidos os textos de contexto sobre relato
+pessoal/recuperação, as instruções de clique/teclado e o rótulo de idioma. Foram
+preservados o título, a descrição, a identificação da campanha e os créditos.
 
-## Opções pesquisadas para explicar o procedimento
-
-| Vídeo | Fonte | Resultado da avaliação |
-| --- | --- | --- |
-| [Afinal, o que é TAVI?](https://www.youtube.com/watch?v=fpHpjILDH1Q) | Afya Cardiopapers | Fonte brasileira de educação médica; candidato explicativo. A reprodução e a revisão integral ainda não foram feitas. |
-| [TAVI: tudo o que você precisa saber](https://www.youtube.com/watch?v=i-iCJ89y_nc) | Afya Cardiopapers | Alternativa mais abrangente, voltada à educação médica. Pendente avaliar adequação da linguagem para pacientes e reprodução incorporada. |
-| [Guia TAVI](https://precare.ca/pt/guias-de-saude/tavi/) | Precare | Capítulos em português verificados no site original. O player externo retornou erro de privacidade; não incorporado. |
-
-O YouTube permite `controls=0`, mas não remover completamente título, canal e
-outros elementos da plataforma. `modestbranding` e `showinfo` não resolvem isso,
-conforme a [documentação oficial](https://developers.google.com/youtube/player_parameters?hl=pt-br).
-Nenhum candidato do YouTube foi inserido sem explicitar essa incompatibilidade.
-O relato da SBHCI não substitui o vídeo explicativo solicitado. Essa parte do
-conteúdo permanece pendente; o PR não deve ser considerado concluído.
+Referência técnica: [parâmetros do player Vimeo](https://help.vimeo.com/hc/en-us/articles/12426260232977-About-Player-Parameters).
 
 ## Localização
 
@@ -62,9 +48,10 @@ intervencionista e pesquisa clínica. O parágrafo termina em “Depois, fundou 
 
 ## Validação
 
-- `npm test`: 23 testes passaram, incluindo ausência de autoplay, play/pause,
-  conclusão, falha com nova tentativa e cancelamento ao sair da aba durante carga.
-- `node --check tavi-umc/videos.js` passou.
+- `npm test`: 19 testes existentes passaram. Os testes do controle personalizado
+  foram removidos junto com o módulo substituído pelo player nativo.
+- Conferência estática: controles habilitados, autoplay desabilitado, iframe com
+  título e tela cheia, sem sobreposição ou bloqueio de teclado; textos removidos.
 - A configuração local está em `mode: "preview"`, sem endpoint. Essa diferença
   local não integra o PR; a configuração de produção não foi alterada.
 - Pendente: conferir o player da página em desktop (1440×1000), celular
