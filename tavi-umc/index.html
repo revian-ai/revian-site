@@ -44,6 +44,7 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./script.js"></script>
+    <script type="module" src="./videos.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -377,36 +378,28 @@
               Materiais educativos para você e sua família conhecerem o TAVI
               antes de conversar com a equipe do UMC.
             </p>
-            <div class="video-links">
-              <a
-                class="video-link"
-                href="https://voka.io/pt/our-medical-animation-video-portfolio/the-tavi-procedure/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="video-play" aria-hidden="true">▶</span>
-                <span class="video-copy">
-                  <span class="video-source">VOKA · Animação médica 3D</span>
-                  <strong>Como a nova válvula chega ao coração</strong>
-                  <span>Veja o caminho do cateter e o implante da válvula.</span>
-                  <span class="video-action">Assistir à animação <span aria-hidden="true">↗</span><span class="visually-hidden"> (abre em nova aba)</span></span>
-                </span>
-              </a>
-              <a
-                class="video-link"
-                href="https://precare.ca/pt/guias-de-saude/tavi/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="video-play" aria-hidden="true">▶</span>
-                <span class="video-copy">
-                  <span class="video-source">Precare · Vídeos em português</span>
-                  <strong>TAVI: tratamento e recuperação</strong>
-                  <span>Conheça as opções de tratamento e o que esperar antes e depois do procedimento.</span>
-                  <span class="video-action">Assistir ao guia <span aria-hidden="true">↗</span><span class="visually-hidden"> (abre em nova aba)</span></span>
-                </span>
-              </a>
-            </div>
+            <article
+              class="video-card"
+              data-video-title="TAVI na vida de um paciente"
+              data-video-url="https://player.vimeo.com/video/1133958678?controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;autoplay=0&amp;playsinline=1"
+              data-state="paused"
+            >
+              <div class="video-stage">
+                <button class="video-toggle" type="button" aria-label="Reproduzir: TAVI na vida de um paciente" aria-describedby="video-hint" hidden>
+                  <span class="video-play" aria-hidden="true">▶</span>
+                </button>
+              </div>
+              <div class="video-copy">
+                <span class="video-source">Campanha da SBHCI · Português do Brasil</span>
+                <h4>TAVI na vida de um paciente</h4>
+                <p>Rogério e sua esposa compartilham sua experiência com a doença da válvula aórtica e o tratamento por TAVI.</p>
+                <p>Um relato pessoal para ajudar na conversa com sua família. Cada paciente tem uma história e uma recuperação diferentes.</p>
+                <p class="video-hint" id="video-hint">Clique no vídeo para reproduzir ou pausar. Pelo teclado, use Enter ou espaço.</p>
+                <p class="video-source">Produção: Maria Tavares para a Sociedade Brasileira de Hemodinâmica e Cardiologia Intervencionista.</p>
+                <p class="video-status" role="status" aria-live="polite"></p>
+                <noscript><p>Ative o JavaScript para assistir ao vídeo nesta página.</p></noscript>
+              </div>
+            </article>
           </section>
           <div class="section-cta">
             <a class="button button-cta" href="#orientacao"

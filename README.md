@@ -63,11 +63,16 @@ local asset responses, and the unchanged homepage before publishing.
 content about catheterization and coronary angioplasty. Open
 `http://127.0.0.1:4178/tavi-umc/` after `npm run preview`.
 
-The TAVI explanation links to VOKA's procedure animation and Precare's Portuguese
-patient video guide. These resources are published by educational-content
-providers, rather than competing hospitals. The location section includes the
-UMC address, a lazy-loaded Google Maps embed, and Google Maps/Waze links that
-remain usable without JavaScript. Sources and review limitations are recorded in
+The TAVI section includes a Brazilian Portuguese SBHCI patient story, embedded
+from Vimeo with click-to-play/pause and no native toolbar. The player loads only
+on activation and pauses when the tab is hidden. It uses the official Vimeo SDK,
+separate from questionnaire logic. The educational procedure video remains a
+content-review item: the Portuguese Precare embeds reject external playback, and
+YouTube alternatives cannot guarantee the requested absence of platform overlays.
+
+The location section includes the UMC address, a lazy-loaded Google Maps embed,
+and Google Maps/Waze links that remain usable without JavaScript. Sources,
+candidates and browser-validation limits are recorded in
 [educational resources and location](docs/tavi-umc/resources.md).
 
 The questionnaire starts in the hero and has six questions, an urgent-care exit, contact validation,
