@@ -1,1274 +1,615 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#17232C" />
-    <title>Revian — IA para o atendimento da sua clínica</title>
-    <meta
-      name="description"
-      content="Mais tempo para cuidar. Conheça a Revian: inteligência artificial para atender no WhatsApp, agendar e criar motivos para seus clientes voltarem."
-    />
-    <link rel="canonical" href="https://revian.com.br/lp/" />
-    <link rel="icon" href="../favicon.ico" sizes="any" />
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta
-      property="og:title"
-      content="Revian — Mais tempo para cuidar. Mais motivos para voltar."
-    />
-    <meta
-      property="og:description"
-      content="IA para o atendimento e o relacionamento da sua clínica, com a sua equipe no controle."
-    />
-    <meta property="og:url" content="https://revian.com.br/lp/" />
-    <link
-      rel="preload"
-      href="./assets/LiberationSans-Regular.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <link rel="stylesheet" href="./styles.css" />
-    <script src="./script.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <svg
-      class="icon-definitions"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <symbol id="i-arrow" viewBox="0 0 24 24">
-        <path d="M5 12h14m-6-6 6 6-6 6" />
-      </symbol>
-      <symbol id="i-calendar" viewBox="0 0 24 24">
-        <rect x="3" y="5" width="18" height="16" rx="3" />
-        <path d="M7 3v4m10-4v4M3 11h18m-13 5h3" />
-      </symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24">
-        <path
-          d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2v-10A9 9 0 0 1 11 3h1.5a8.5 8.5 0 0 1 8.5 8.5Z"
-        />
-        <path d="M7 10h10M7 14h6" />
-      </symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </symbol>
-      <symbol id="i-check" viewBox="0 0 24 24">
-        <path d="m5 12 4 4L19 6" />
-      </symbol>
-      <symbol id="i-card" viewBox="0 0 24 24">
-        <rect x="2" y="4" width="20" height="16" rx="3" />
-        <path d="M2 9h20M6 15h4" />
-      </symbol>
-      <symbol id="i-gift" viewBox="0 0 24 24">
-        <rect x="3" y="8" width="18" height="4" rx="1" />
-        <path
-          d="M5 12v9h14v-9M12 8v13M12 8H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z"
-        />
-      </symbol>
-      <symbol id="i-person" viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-      </symbol>
-      <symbol id="i-spark" viewBox="0 0 24 24">
-        <path
-          d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"
-        />
-      </symbol>
-      <symbol id="i-file" viewBox="0 0 24 24">
-        <path
-          d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"
-        />
-        <path d="M14 2v6h6M8 13h8m-8 4h5" />
-      </symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24">
-        <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />
-        <path d="m8 12 3 3 5-6" />
-      </symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24">
-        <path d="M12 5v14M5 12h14" />
-      </symbol>
-      <symbol id="i-chevron" viewBox="0 0 24 24">
-        <path d="m9 5 7 7-7 7" />
-      </symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <path d="M7 10v7m0-10v.01M11 17v-7m0 3a3 3 0 0 1 6 0v4" />
-      </symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m3 6 9 7 9-7" />
-      </symbol>
-    </svg>
-    <header class="site-header">
-      <div class="nav-wrap">
-        <a class="brand" href="/" aria-label="Revian — página inicial"
-          ><img src="../logo.svg" alt="Revian" width="132" height="37"
-        /></a>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="navigation"
-          aria-label="Abrir menu"
-        >
-          <span></span><span></span>
-        </button>
-        <nav id="navigation" aria-label="Navegação principal">
-          <a href="#conheca">Conheça a Revian</a><a href="#recursos">Recursos</a
-          ><a href="#diferenciais">Por que Revian</a
-          ><a href="#perguntas">Perguntas frequentes</a>
-          <a
-            class="button nav-cta"
-            href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica"
-            >Fale com a gente<svg
-              class="icon"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-            >
-              <use href="#i-arrow" /></svg
-          ></a>
-        </nav>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Revian — A camada de inteligência da sua clínica</title>
+  <meta name="description" content="A camada de inteligência da sua clínica. A Revian lê vendas, agenda e conversas e mostra quem priorizar, quando chamar de volta e o que dizer. Com atendimento no WhatsApp.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://revian.com.br/lp/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Revian">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Revian — A camada de inteligência da sua clínica">
+  <meta property="og:description" content="Perfis de compra, segmentações, prazos de retorno e atendimento no WhatsApp, sobre os dados que a clínica já tem.">
+  <meta property="og:url" content="https://revian.com.br/lp/">
+  <link rel="preload" href="./assets/LiberationSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/LiberationSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(d){var r=d.documentElement;r.classList.add('js');try{if(!/[?&]static\b/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window&&window.requestAnimationFrame){r.classList.add('swarm');setTimeout(function(){if(!window.__swarm)r.classList.remove('swarm')},3000)}}catch(e){}})(document)</script>
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <script src="./swarm.js?v=4" defer></script>
+  <script src="./script.js?v=4" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 240 240"><path transform="translate(56 41)" fill="currentColor" stroke="none" d="M-32 15 L-1 -2 L64 112 L129 -2 L160 15 L86 144 Q78 159 64 159 Q51 159 42 144 Z"/><circle cx="120.5" cy="175.8" r="13.3" stroke="none" fill="var(--mark-dot,#5EBAB2)"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5h-7L6 20v-4.1a2.5 2.5 0 0 1-2-2.4z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M6 13v6.5h12V13M12 9v10.5M12 9c-1.6-4.2-6-3.4-5-1 .6 1.4 3 1 5 1zm0 0c1.6-4.2 6-3.4 5-1-.6 1.4-3 1-5 1z"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4l3.5.6V9.4zM7.5 9.4L18 5v14L7.5 14.6M9.5 15l1 4.5H13l-1.2-4"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 4h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 4.5 5.6 1.5 1.5 0 0 1 6 4z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v12.5H7zM14 3.5V8h4M9.5 12.5h5M9.5 16h5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.2-2.8 7.4-7 9-4.2-1.600-7-4.800-7-9V6z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10.5h17"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3.5L5.5 13.5H11l-1 7 7.5-10H12z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.200 2.900-5 6-5s5.400 1.800 6 5M15.500 5.200a3.200 3.200 0 0 1 0 5.600M17.500 14.800c2 .5 3.200 2.200 3.500 4.700"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l8.500 4.500-8.500 4.500L3.500 8zM3.500 12l8.500 4.500 8.500-4.500M3.500 16l8.500 4.500 8.500-4.500"/></symbol>
+  <symbol id="i-whats" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.4-1.100A8.5 8.5 0 1 0 12 3.500zM9.3 8.500c-.400 2.8 2.4 5.9 5.3 6.200l1-1.3-1.7-1-.800.700c-.900-.400-1.7-1.2-2.1-2.100l.700-.800-1-1.700z"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5h-7L6 20v-4.100a2.5 2.5 0 0 1-2-2.400zM8.5 10h.01M12 10h.01M15.5 10h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.500l1.5 2h-14zM10 20.500a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="m-bola" viewBox="0 0 100 100"><path class="m-body" fill="currentColor" stroke="none" d="M50 10C73 10 90 28 90 51C90 74 73 90 50 90C27 90 10 74 10 51C10 28 27 10 50 10Z"/><rect class="m-eye" x="37.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></symbol>
+  <symbol id="m-gota" viewBox="0 0 100 100"><path class="m-body" fill="currentColor" stroke="none" d="M57 10C64 8 72 18 79 29C91 47 92 65 82 78C73 90 55 94 37 86C18 78 9 64 12 47C15 30 36 16 57 10Z"/><rect class="m-eye" x="39.4" y="45.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="57.4" y="45.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></symbol>
+  <symbol id="m-triangulo" viewBox="0 0 100 100"><path class="m-body" fill="currentColor" stroke="none" d="M40 17Q50 3 60 17L91 72Q99 87 81 88L19 88Q1 87 9 72Z"/><rect class="m-eye" x="37.4" y="51.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="51.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></symbol>
+  <symbol id="m-diamante" viewBox="0 0 100 100"><path class="m-body" fill="currentColor" stroke="none" d="M39 14Q50 4 61 14L86 39Q96 50 86 61L61 86Q50 96 39 86L14 61Q4 50 14 39Z"/><rect class="m-eye" x="37.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></symbol>
+  <symbol id="m-capsula" viewBox="0 0 100 100"><path class="m-body" fill="currentColor" stroke="none" d="M39 19H61C82 19 93 31 93 51C93 71 82 83 61 83H39C18 83 7 71 7 51C7 31 18 19 39 19Z"/><rect class="m-eye" x="37.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></symbol>
+  <symbol id="m-nuvem" viewBox="0 0 100 100"><path class="m-body" fill="currentColor" stroke="none" d="M27 83C15 83 7 75 7 64C7 54 13 47 23 45C23 33 31 25 42 27C49 13 69 17 74 32C88 31 96 44 90 57C101 72 88 85 76 83Z"/><rect class="m-eye" x="37.4" y="49.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="49.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Revian, página inicial"><img src="../logo.svg" width="1040" height="292" alt="Revian"></a>
+    <nav class="nav" aria-label="Principal" data-nav>
+      <a class="nav-link" href="#clientes">Clientes</a>
+      <a class="nav-link" href="#segmentacoes">Segmentações</a>
+      <a class="nav-link" href="#conversas">Conversas</a>
+      <a class="nav-link" href="#agentes">Agentes</a>
+      <a class="nav-link" href="#perguntas">Perguntas</a>
+      <div class="nav-mobile-actions">
+        <a class="btn btn-primary" href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica" target="_blank" rel="noopener">Agendar uma demonstração</a>
       </div>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica" target="_blank" rel="noopener">Fale com a gente</a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" data-nav-toggle><svg class="ico"><use href="#i-menu"/></svg><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" data-swarm>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <a class="pill" href="#segmentacoes" data-sw-text>Novo: Segmentações, monte públicos em blocos<svg class="ico"><use href="#i-arrow"/></svg></a>
+    <h1 class="display" data-sw-text><span>A camada de inteligência</span> <span>da sua clínica.</span></h1>
+    <p class="lead" data-sw-text>A Revian lê as vendas, a agenda e as conversas da clínica e mostra quem priorizar, quando chamar de volta e o que dizer. E atende no WhatsApp quando você quiser.</p>
+    <div class="hero-actions" data-sw-text>
+      <a class="btn btn-primary" href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica" target="_blank" rel="noopener">Agendar uma demonstração<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="#clientes">Veja em ação</a>
+    </div>
+
+    <div class="hero-shot" id="clientes" data-sw-block>
+      <figure class="shot overview" data-overview aria-label="Ilustração da visão geral de clientes: indicadores de compras e os clientes agrupados por perfil de compra">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Clientes · Clínica Aurora</span></div>
+        <div class="ov-body">
+          <nav class="ov-nav" aria-hidden="true">
+            <span class="is-on" data-sw-atom><svg class="ico"><use href="#i-chart"/></svg>Visão geral</span>
+            <span data-sw-atom><svg class="ico"><use href="#i-users"/></svg>Clientes</span>
+            <span data-sw-atom><svg class="ico"><use href="#i-filter"/></svg>Segmentações</span>
+            <span data-sw-atom><svg class="ico"><use href="#i-clock"/></svg>Procedimentos</span>
+          </nav>
+          <div class="ov-main">
+            <div class="ov-kpis">
+              <div data-sw-atom><span>Compras no período</span><b>3.126</b></div>
+              <div data-sw-atom><span>Clientes com compra</span><b>1.468</b></div>
+              <div data-sw-atom><span>Valor vendido</span><b>R$ 486 mil</b><small>Após descontos · não é caixa recebido</small></div>
+            </div>
+            <div class="ov-head" data-sw-atom>
+              <b>Seus clientes, por perfil de compra</b>
+              <span class="seg-toggle" role="group" aria-label="Medida"><button type="button" aria-pressed="true" data-ov-mode="n">Clientes</button><button type="button" aria-pressed="false" data-ov-mode="v">Valor vendido</button></span>
+            </div>
+            <div class="base-bar" data-sw-atom><div><span><i class="key"></i>Compraram no último ano <b>1.468</b></span><span><i class="key key-non"></i>Sem compras no último ano <b>1.012</b></span></div><div class="base-track" aria-hidden="true"><i style="--w:59%"></i><i class="key-non" style="--w:41%"></i></div></div>
+            <div class="treemap" data-treemap>
+              <button type="button" class="tm tm-b rfm-slate" data-id="one_time_old" data-n="386" data-v="R$ 58 mil"><b>Vieram uma vez e não voltaram</b><span>386</span></button>
+              <button type="button" class="tm tm-e rfm-sand" data-id="middle" data-n="301" data-v="R$ 96 mil"><b>Esfriando</b><span>301</span></button>
+              <button type="button" class="tm tm-d rfm-teal" data-id="loyal" data-n="173" data-v="R$ 71 mil"><b>Clientes frequentes</b><span>173</span></button>
+              <button type="button" class="tm tm-c rfm-green" data-id="champions" data-n="148" data-v="R$ 172 mil"><b>Melhores clientes</b><span>148</span></button>
+              <button type="button" class="tm tm-f rfm-blue" data-id="one_time_recent" data-n="162" data-v="R$ 24 mil"><b>Vieram uma vez, recentemente</b><span>162</span></button>
+              <button type="button" class="tm tm-g rfm-violet" data-id="promising" data-n="121" data-v="R$ 31 mil"><b>Clientes promissores</b><span>121</span></button>
+              <button type="button" class="tm tm-h rfm-rose is-on" data-id="high_value_at_risk" data-n="94" data-v="R$ 22 mil" aria-pressed="true"><b>Gastavam bem e sumiram</b><span>94</span></button>
+              <button type="button" class="tm tm-i rfm-amber" data-id="repeat_at_risk" data-n="83" data-v="R$ 12 mil"><b>Vinham sempre e sumiram</b><span>83</span></button>
+            </div>
+          </div>
+          <aside class="ov-side" aria-live="polite">
+            <span class="ctx-k">Perfil selecionado</span>
+            <b class="ov-name" data-ov-name>Gastavam bem e sumiram</b>
+            <p class="ov-desc" data-ov-desc>Estão entre os que mais gastaram, mas faz bastante tempo que não compram.</p>
+            <div class="ov-field" data-sw-atom><span>Como se aproximar</span><p data-ov-action>Contato individual; perguntar como a pessoa está e entender o interesse atual. Conferir atendimentos recentes antes de falar em afastamento.</p></div>
+            <div class="ov-field" data-sw-atom><span>Quando retomar</span><p data-ov-cadence>Uma abordagem e uma retomada após 5 dias; depois, pausar por 30 dias.</p></div>
+            <div class="ov-field" data-sw-atom><span>Cuidados na conversa</span><p data-ov-avoid>Mencionar o valor gasto ou presumir insatisfação e abandono de tratamento.</p></div>
+          </aside>
+        </div>
+      </figure>
+    </div>
+    <p class="caption" data-sw-text>Ilustração com números fictícios. Toque em um perfil para ver a abordagem sugerida.</p>
+  </div>
+</section>
+
+<section class="section is-mist" id="perfis" data-swarm>
+  <div class="wrap">
+    <header class="head">
+      <h2 class="title" data-sw-text="mark">Cada cliente<br>no seu momento.</h2>
+      <p class="lead" data-sw-text>Todo dia a Revian relê o histórico de compras e responde três perguntas sobre cada cliente: há quanto tempo comprou, quantas vezes e quanto. A resposta coloca a pessoa em um de nove perfis, escritos em linguagem de clínica.</p>
     </header>
-    <main id="conteudo">
-      <section class="hero" id="conheca" aria-labelledby="hero-title">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="meet">
-              <span class="meet-symbol"
-                ><img
-                  src="./assets/symbol-light.svg"
-                  alt=""
-                  width="26"
-                  height="26" /></span
-              >Conheça a Revian
-            </div>
-            <h1 id="hero-title">
-              A IA que aumenta sua receita, simplifica sua rotina e transforma o
-              cuidado com seus clientes.
-            </h1>
-            <a
-              class="button"
-              href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica"
-              >Agendar uma demonstração<svg
-                class="icon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-              >
-                <use href="#i-arrow" /></svg
-            ></a>
-            <div class="hero-note">
-              <span class="online-dot"></span>Feita para a rotina da sua
-              clínica.
-            </div>
-          </div>
-          <figure
-            class="hero-visual"
-            aria-label="Ilustração de uma profissional de clínica com exemplos de atendimento e agendamento da Revian"
-          >
-            <div class="photo-frame">
-              <img
-                class="hero-photo"
-                src="./assets/clinic-hero.jpg"
-                alt="Profissional de clínica consultando um tablet em um ambiente acolhedor"
-                width="1122"
-                height="1402"
-                fetchpriority="high"
-              />
-            </div>
-            <div class="floating-card appointment-card">
-              <div class="card-eyebrow">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                  <use href="#i-calendar" />
-                </svg>
-                SUA AGENDA, CONECTADA
-              </div>
-              <strong>Um novo horário.<br />Uma nova oportunidade.</strong>
-              <div class="appointment-bottom">
-                <span class="check-circle"
-                  ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-check" /></svg></span
-                ><span
-                  >Agendamento confirmado<small
-                    >Quarta-feira, às 15h</small
-                  ></span
-                >
-              </div>
-            </div>
-            <div class="floating-card hero-chat">
-              <div class="hero-chat-heading">
-                <img
-                  src="./assets/symbol.svg"
-                  alt=""
-                  width="23"
-                  height="23"
-                /><strong>Revian</strong><span>Agora</span>
-              </div>
-              <p>
-                Olá, Marina! Encontrei um horário para sua avaliação. Quarta às
-                15h funciona para você?
-              </p>
-              <div class="hero-reply">
-                Perfeito, pode confirmar! <span>✓✓</span>
-              </div>
-            </div>
-            <figcaption>Imagem e conversa ilustrativas.</figcaption>
-          </figure>
+    <div class="reader-grid">
+      <div class="mock reader" data-reader data-sw-block>
+        <div class="mock-head" data-sw-atom><b>Como a Revian lê um cliente</b><span class="mock-dim">Exemplo ilustrativo</span></div>
+        <div class="reader-tabs" role="tablist" aria-label="Clientes de exemplo" data-sw-atom>
+          <button type="button" role="tab" aria-selected="true" data-reader-tab="0"><span class="avatar" data-tone="t">MC</span>Marina</button>
+          <button type="button" role="tab" aria-selected="false" data-reader-tab="1"><span class="avatar" data-tone="s">PM</span>Paulo</button>
+          <button type="button" role="tab" aria-selected="false" data-reader-tab="2"><span class="avatar" data-tone="m">CD</span>Carla</button>
+          <button type="button" role="tab" aria-selected="false" data-reader-tab="3"><span class="avatar" data-tone="t">JP</span>Júlia</button>
         </div>
-      </section>
-
-      <section
-        class="features section"
-        id="recursos"
-        aria-labelledby="features-title"
-      >
-        <div class="container">
-          <div class="section-heading centered">
-            <p class="eyebrow">MAIS PRESENÇA. MENOS TAREFAS REPETITIVAS.</p>
-            <h2 id="features-title">
-              Deixe a rotina com a Revian.<br />Dedique seu tempo às pessoas.
-            </h2>
-            <p>
-              Do primeiro “olá” à próxima visita, conecte atendimento, agenda e
-              relacionamento em uma experiência que continua.
-            </p>
-          </div>
-          <div class="feature-showcase">
-            <div class="feature-list">
-              <details class="feature-item" data-feature="0" open>
-                <summary>
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-calendar" /></svg
-                  ><span>Agendamento de consultas</span
-                  ><svg
-                    class="icon feature-toggle"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                  >
-                    <use href="#i-plus" />
-                  </svg>
-                </summary>
-                <p>
-                  Sugere horários e profissionais disponíveis e agenda
-                  diretamente no seu calendário.
-                </p>
-              </details>
-              <details class="feature-item" data-feature="1">
-                <summary>
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-clock" /></svg
-                  ><span>Atendimento fora do horário</span
-                  ><svg
-                    class="icon feature-toggle"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                  >
-                    <use href="#i-plus" />
-                  </svg>
-                </summary>
-                <p>
-                  Cuida das mensagens e conversas fora do expediente, com
-                  atendimento 24 horas por dia.
-                </p>
-              </details>
-              <details class="feature-item" data-feature="2">
-                <summary>
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-card" /></svg
-                  ><span>Confirmações e lembretes</span
-                  ><svg
-                    class="icon feature-toggle"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                  >
-                    <use href="#i-plus" />
-                  </svg>
-                </summary>
-                <p>
-                  Envia mensagens de acompanhamento e solicita pagamentos para
-                  confirmar agendamentos e reduzir faltas.
-                </p>
-              </details>
-              <details class="feature-item" data-feature="3">
-                <summary>
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-gift" /></svg
-                  ><span>Campanhas de relacionamento</span
-                  ><svg
-                    class="icon feature-toggle"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                  >
-                    <use href="#i-plus" />
-                  </svg>
-                </summary>
-                <p>
-                  Cria campanhas com IA e mensagens promocionais para incentivar
-                  novos agendamentos e a fidelização de clientes.
-                </p>
-              </details>
-              <details class="feature-item" data-feature="4">
-                <summary>
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-person" /></svg
-                  ><span>Acompanhamento de contatos</span
-                  ><span class="soon">Em breve</span
-                  ><svg
-                    class="icon feature-toggle"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                  >
-                    <use href="#i-plus" />
-                  </svg>
-                </summary>
-                <p>
-                  Entra em contato com novos e antigos interessados para agendar
-                  mais consultas no momento certo.
-                </p>
-              </details>
-              <details class="feature-item" data-feature="5">
-                <summary>
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-file" /></svg
-                  ><span>Prontuário com IA</span
-                  ><span class="soon">Em breve</span
-                  ><svg
-                    class="icon feature-toggle"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                  >
-                    <use href="#i-plus" />
-                  </svg>
-                </summary>
-                <p>
-                  Economiza tempo com anotações geradas por IA e atualizações
-                  automáticas no prontuário.
-                </p>
-              </details>
-              <details class="feature-item" data-feature="6">
-                <summary>
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-chat" /></svg
-                  ><span>IA de voz</span><span class="soon">Em breve</span
-                  ><svg
-                    class="icon feature-toggle"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                  >
-                    <use href="#i-plus" />
-                  </svg>
-                </summary>
-                <p>
-                  Atende ligações com uma voz natural para responder dúvidas e
-                  agendar consultas.
-                </p>
-              </details>
-            </div>
-            <div class="feature-stage">
-              <div class="stage-orbit" aria-hidden="true"></div>
-              <div class="feature-window" aria-live="polite" aria-atomic="true">
-                <div class="feature-panel" id="feature-panel-0">
-                  <div class="mock-heading">
-                    <span class="mini-mark"
-                      ><img
-                        src="./assets/symbol.svg"
-                        alt=""
-                        width="24"
-                        height="24" /></span
-                    ><span
-                      ><strong>Agenda conectada</strong
-                      ><small>Disponibilidade da clínica</small></span
-                    ><i class="online-dot"></i>
-                  </div>
-                  <div class="calendar-heading">
-                    <strong>Novembro</strong><span>‹ &nbsp; ›</span>
-                  </div>
-                  <div class="week">
-                    <span>SEG<b>09</b></span
-                    ><span>TER<b>10</b></span
-                    ><span class="selected">QUA<b>11</b></span
-                    ><span>QUI<b>12</b></span
-                    ><span>SEX<b>13</b></span>
-                  </div>
-                  <div class="time-row">
-                    <span>14:00</span>
-                    <div>
-                      Avaliação estética<small>Horário disponível</small>
-                    </div>
-                  </div>
-                  <div class="time-row active">
-                    <span>15:00</span>
-                    <div>
-                      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                        <use href="#i-check" /></svg
-                      >Agendamento confirmado<small
-                        >Quarta-feira · 11 de novembro</small
-                      >
-                    </div>
-                  </div>
-                  <div class="time-row">
-                    <span>16:00</span>
-                    <div>
-                      Avaliação estética<small>Horário disponível</small>
-                    </div>
-                  </div>
-                  <div class="status-line">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                      <use href="#i-check" /></svg
-                    ><span>Da conversa à agenda, com confirmação.</span>
-                  </div>
-                </div>
-                <div class="feature-panel" id="feature-panel-1" hidden>
-                  <div class="mock-heading">
-                    <span class="mini-mark"
-                      ><img
-                        src="./assets/symbol.svg"
-                        alt=""
-                        width="24"
-                        height="24" /></span
-                    ><span
-                      ><strong>Revian</strong
-                      ><small
-                        >Atendimento além do horário comercial</small
-                      ></span
-                    ><i class="online-dot"></i>
-                  </div>
-                  <div class="chat-date">
-                    21:42 · A clínica já fechou. A conversa continua.
-                  </div>
-                  <div class="bubble patient">
-                    Olá! Consigo saber mais sobre a avaliação?
-                  </div>
-                  <div class="bubble assistant">
-                    Olá! Claro. A avaliação é o primeiro passo para entender o
-                    que faz sentido para você. Como posso ajudar?
-                  </div>
-                  <div class="bubble patient">
-                    Quero ver um horário para esta semana.
-                  </div>
-                  <div class="bubble assistant">
-                    Vou consultar a agenda da clínica para encontrar as opções
-                    disponíveis.
-                  </div>
-                  <div class="status-line">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                      <use href="#i-clock" /></svg
-                    ><span
-                      >Uma boa experiência começa na primeira resposta.</span
-                    >
-                  </div>
-                </div>
-                <div class="feature-panel" id="feature-panel-2" hidden>
-                  <div class="mock-heading">
-                    <span class="mini-mark"
-                      ><img
-                        src="./assets/symbol.svg"
-                        alt=""
-                        width="24"
-                        height="24" /></span
-                    ><span
-                      ><strong>Confirmações e lembretes</strong
-                      ><small>Exemplo ilustrativo</small></span
-                    ><i class="online-dot"></i>
-                  </div>
-                  <div class="chat-date">
-                    UMA VISITA, CADA DETALHE BEM ENCAMINHADO
-                  </div>
-                  <div class="bubble assistant">
-                    Marina, sua avaliação está agendada para quarta-feira às
-                    15h. Podemos confirmar sua presença?
-                  </div>
-                  <div class="bubble patient">Sim, estarei aí!</div>
-                  <div class="bubble assistant">
-                    Tudo certo! Esperamos você. Se precisar, é só chamar por
-                    aqui.
-                  </div>
-                  <div class="status-line">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                      <use href="#i-calendar" /></svg
-                    ><span>Lembretes que aproximam.</span>
-                  </div>
-                  <div class="status-line">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                      <use href="#i-card" /></svg
-                    ><span>Pagamento na própria conversa.</span>
-                  </div>
-                </div>
-                <div class="feature-panel" id="feature-panel-3" hidden>
-                  <div class="mock-heading">
-                    <span class="mini-mark"
-                      ><img
-                        src="./assets/symbol.svg"
-                        alt=""
-                        width="24"
-                        height="24" /></span
-                    ><span
-                      ><strong>Campanhas de relacionamento</strong
-                      ><small>Exemplo ilustrativo</small></span
-                    ><i class="online-dot"></i>
-                  </div>
-                  <div class="gift-ticket">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                      <use href="#i-gift" /></svg
-                    ><small>UM CONVITE PARA VOLTAR</small
-                    ><strong>Continue perto.<br />Crie novos encontros.</strong
-                    ><span>Campanhas com o jeito da sua clínica</span>
-                  </div>
-                  <div class="bubble assistant">
-                    Marina, temos uma novidade que pode combinar com você. Quer
-                    saber mais?
-                  </div>
-                  <div class="status-line">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                      <use href="#i-chat" /></svg
-                    ><span>Relacionamento que continua após a visita.</span>
-                  </div>
-                </div>
-                <div class="feature-panel" id="feature-panel-4" hidden>
-                  <div class="mock-heading">
-                    <span class="mini-mark"
-                      ><img
-                        src="./assets/symbol.svg"
-                        alt=""
-                        width="24"
-                        height="24" /></span
-                    ><span
-                      ><strong>Acompanhamento de contatos</strong
-                      ><small>Recurso em breve</small></span
-                    ><i class="online-dot"></i>
-                  </div>
-                  <div class="upcoming-visual">
-                    <span class="upcoming-icon"
-                      ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                        <use href="#i-person" /></svg></span
-                    ><span class="soon">Em breve</span>
-                    <h4>Acompanhamento de contatos</h4>
-                    <p>
-                      Entra em contato com novos e antigos interessados para
-                      agendar mais consultas no momento certo.
-                    </p>
-                  </div>
-                  <div class="status-line">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                      <use href="#i-chat" /></svg
-                    ><span>Converse com a gente para saber mais.</span>
-                  </div>
-                </div>
-                <div class="feature-panel" id="feature-panel-5" hidden>
-                  <div class="mock-heading">
-                    <span class="mini-mark"
-                      ><img
-                        src="./assets/symbol.svg"
-                        alt=""
-                        width="24"
-                        height="24" /></span
-                    ><span
-                      ><strong>Prontuário com IA</strong
-                      ><small>Recurso em breve</small></span
-                    ><i class="online-dot"></i>
-                  </div>
-                  <div class="upcoming-visual">
-                    <span class="upcoming-icon"
-                      ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                        <use href="#i-file" /></svg></span
-                    ><span class="soon">Em breve</span>
-                    <h4>Prontuário com IA</h4>
-                    <p>
-                      Economiza tempo com anotações geradas por IA e
-                      atualizações automáticas no prontuário.
-                    </p>
-                  </div>
-                  <div class="status-line">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                      <use href="#i-chat" /></svg
-                    ><span>Converse com a gente para saber mais.</span>
-                  </div>
-                </div>
-                <div class="feature-panel" id="feature-panel-6" hidden>
-                  <div class="mock-heading">
-                    <span class="mini-mark"
-                      ><img
-                        src="./assets/symbol.svg"
-                        alt=""
-                        width="24"
-                        height="24" /></span
-                    ><span
-                      ><strong>IA de voz</strong
-                      ><small>Recurso em breve</small></span
-                    ><i class="online-dot"></i>
-                  </div>
-                  <div class="upcoming-visual">
-                    <span class="upcoming-icon"
-                      ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                        <use href="#i-chat" /></svg></span
-                    ><span class="soon">Em breve</span>
-                    <h4>IA de voz</h4>
-                    <p>
-                      Atende ligações com uma voz natural para responder dúvidas
-                      e agendar consultas.
-                    </p>
-                  </div>
-                  <div class="status-line">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                      <use href="#i-chat" /></svg
-                    ><span>Converse com a gente para saber mais.</span>
-                  </div>
-                </div>
-              </div>
-              <p class="illustration-note">
-                Atendimento e integração, na mesma conversa.
-              </p>
-            </div>
-          </div>
-          <div class="section-action">
-            <a
-              class="button"
-              href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica"
-              >Conheça a Revian na prática<svg
-                class="icon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-              >
-                <use href="#i-arrow" /></svg
-            ></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="testimonials" aria-labelledby="testimonials-title">
-        <div class="container">
-          <div class="section-heading centered">
-            <p class="eyebrow">DEPOIMENTOS</p>
-            <h2 id="testimonials-title">
-              Mais espaço para cuidar.<br />Uma nova experiência para contar.
-            </h2>
-            <p>
-              Imagine o que uma rotina mais conectada pode representar para a
-              sua clínica.
-            </p>
-          </div>
-          <div class="testimonial-grid">
-            <figure class="quote-card">
-              <span class="quote-symbol" aria-hidden="true">“</span>
-              <blockquote>
-                “Ter apoio no atendimento permite que a nossa equipe esteja mais
-                presente com quem está aqui na clínica.”
-              </blockquote>
-              <figcaption>
-                <span class="quote-avatar">MA</span
-                ><span
-                  ><strong>Marina Alves</strong
-                  ><small>Gestora · Clínica Horizonte</small></span
-                >
-              </figcaption>
-            </figure>
-            <figure class="quote-card">
-              <span class="quote-symbol" aria-hidden="true">“</span>
-              <blockquote>
-                “A conversa continua mesmo depois do expediente. O cliente
-                encontra acolhimento, e nós conseguimos organizar melhor o dia
-                seguinte.”
-              </blockquote>
-              <figcaption>
-                <span class="quote-avatar">CR</span
-                ><span
-                  ><strong>Camila Rocha</strong
-                  ><small>Fundadora · Espaço Serena</small></span
-                >
-              </figcaption>
-            </figure>
-            <figure class="quote-card">
-              <span class="quote-symbol" aria-hidden="true">“</span>
-              <blockquote>
-                “O relacionamento não precisa terminar na saída. Um convite para
-                voltar pode ser o início de um novo cuidado.”
-              </blockquote>
-              <figcaption>
-                <span class="quote-avatar">RC</span
-                ><span
-                  ><strong>Rafael Costa</strong
-                  ><small>Coordenador · Clínica Íris</small></span
-                >
-              </figcaption>
-            </figure>
-          </div>
-          <div class="section-action">
-            <a
-              class="button"
-              href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica"
-              >Conheça a Revian na prática<svg
-                class="icon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-              >
-                <use href="#i-arrow" /></svg
-            ></a>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="differentials section"
-        id="diferenciais"
-        aria-labelledby="differentials-title"
-      >
-        <div class="container">
-          <div class="section-heading centered">
-            <p class="eyebrow">INTELIGÊNCIA COM O JEITO DA SUA CLÍNICA</p>
-            <h2 id="differentials-title">
-              Tecnologia que entende a rotina.<br />Atendimento que respeita o
-              cuidado.
-            </h2>
-            <p>
-              Informações, regras e contexto trabalham juntos para apoiar sua
-              equipe em cada etapa do relacionamento.
-            </p>
-          </div>
-
-          <article class="detail-row">
-            <div class="detail-copy">
-              <p class="eyebrow">FEITA PARA CLÍNICAS</p>
-              <h3>Quem atende precisa<br />entender o seu negócio.</h3>
-              <p>
-                Serviços, orientações e regras da clínica dão contexto às
-                respostas da Revian. As informações disponíveis na integração
-                ajudam a conduzir cada conversa com clareza.
-              </p>
-              <p>
-                Mais segurança para responder. Mais tranquilidade para a sua
-                equipe.
-              </p>
-            </div>
-            <div
-              class="detail-visual knowledge-visual"
-              role="img"
-              aria-label="Ilustração de uma base de conhecimento com serviços, agenda e regras da clínica"
-            >
-              <div class="knowledge-center">
-                <img src="./assets/symbol.svg" alt="" width="56" height="56" />
-              </div>
-              <div class="knowledge-node node-a">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                  <use href="#i-spark" /></svg
-                ><span>Seus serviços</span>
-              </div>
-              <div class="knowledge-node node-b">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                  <use href="#i-calendar" /></svg
-                ><span>Sua agenda</span>
-              </div>
-              <div class="knowledge-node node-c">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                  <use href="#i-file" /></svg
-                ><span>Suas orientações</span>
-              </div>
-              <div class="knowledge-node node-d">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                  <use href="#i-person" /></svg
-                ><span>Seus clientes</span>
-              </div>
-              <span class="visual-caption">Tudo começa com a sua clínica.</span>
-            </div>
-          </article>
-
-          <article class="detail-row reverse">
-            <div class="detail-copy">
-              <p class="eyebrow">DA INTENÇÃO AO AGENDAMENTO</p>
-              <h3>
-                Uma conversa.<br />Os próximos passos<br />bem encaminhados.
-              </h3>
-              <p>
-                A Revian ajuda o cliente a encontrar o serviço, consulta a
-                disponibilidade e pede a confirmação antes de reservar.
-              </p>
-              <p>
-                Depois do agendamento, o pagamento pode seguir por um link na
-                própria conversa, com as condições da sua clínica.
-              </p>
-            </div>
-            <div class="detail-visual workflow-visual">
-              <div class="workflow">
-                <div class="workflow-step">
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-chat" /></svg
-                  ><span>Entender o que o cliente procura</span><b>01</b>
-                </div>
-                <div class="workflow-step">
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-calendar" /></svg
-                  ><span>Consultar os horários disponíveis</span><b>02</b>
-                </div>
-                <div class="workflow-step selected-step">
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-check" /></svg
-                  ><span>Confirmar e registrar a reserva</span><b>03</b>
-                </div>
-                <div class="workflow-step">
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-card" /></svg
-                  ><span>Facilitar o pagamento</span><b>04</b>
-                </div>
-              </div>
-              <span class="visual-caption">Cada etapa, na hora certa.</span>
-            </div>
-          </article>
-
-          <article class="detail-row">
-            <div class="detail-copy">
-              <p class="eyebrow">PRESENTE QUANDO IMPORTA</p>
-              <h3>
-                O dia da sua equipe acaba.<br />O interesse do cliente, não.
-              </h3>
-              <p>
-                Uma dúvida pode surgir à noite ou no fim de semana. A Revian
-                mantém o atendimento no WhatsApp para que esse primeiro contato
-                encontre uma resposta.
-              </p>
-              <p>
-                Quando a conversa precisa de uma pessoa, sua equipe entra em
-                cena.
-              </p>
-            </div>
-            <div class="detail-visual night-visual">
-              <div class="night-time">
-                <span>21:42</span><small>UMA NOVA CONVERSA COMEÇA</small>
-              </div>
-              <div class="night-message">
-                <div class="mock-heading">
-                  <span class="mini-mark"
-                    ><img
-                      src="./assets/symbol.svg"
-                      alt=""
-                      width="24"
-                      height="24" /></span
-                  ><span
-                    ><strong>Revian</strong
-                    ><small>Atendimento no WhatsApp</small></span
-                  ><i class="online-dot"></i>
-                </div>
-                <div class="bubble patient">
-                  Oi! Ainda consigo falar sobre os horários?
-                </div>
-                <div class="bubble assistant">
-                  Claro! Vou te ajudar a encontrar uma opção na agenda da
-                  clínica.
-                </div>
-              </div>
-              <span class="visual-caption">Conversa ilustrativa.</span>
-            </div>
-          </article>
-
-          <article class="detail-row reverse">
-            <div class="detail-copy">
-              <p class="eyebrow">RELACIONAMENTO QUE CONTINUA</p>
-              <h3>Crie um bom motivo<br />para o próximo encontro.</h3>
-              <p>
-                Com o Giftback, a clínica pode oferecer um benefício para uma
-                nova visita. A Revian conecta esse convite ao atendimento,
-                respeitando a validade e as condições da campanha.
-              </p>
-              <p>
-                Uma forma de manter a relação por perto, mesmo depois que a
-                visita termina.
-              </p>
-            </div>
-            <div class="detail-visual gift-visual">
-              <div class="gift-sheet">
-                <img src="../logo.svg" alt="Revian" width="110" height="31" />
-                <div class="gift-large">
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-gift" />
-                  </svg>
-                </div>
-                <p>VOLTAR É SÓ O COMEÇO.</p>
-                <strong>Um cuidado hoje.<br />Um convite para amanhã.</strong>
-                <div class="ticket-rule"></div>
-                <span>Giftback · Benefício para a próxima visita</span>
-              </div>
-              <span class="visual-caption"
-                >Ilustração. Condições definidas pela clínica.</span
-              >
-            </div>
-          </article>
-
-          <article class="detail-row">
-            <div class="detail-copy">
-              <p class="eyebrow">CADA CLIENTE, UMA HISTÓRIA</p>
-              <h3>Retome a conversa.<br />Preserve a proximidade.</h3>
-              <p>
-                O contexto disponível ajuda a reconhecer quem já conhece a
-                clínica e a entender o que essa pessoa procura agora.
-              </p>
-              <p>
-                A Revian usa as informações integradas para apoiar um
-                atendimento mais pessoal, sem perder o fio da conversa.
-              </p>
-            </div>
-            <div class="detail-visual context-visual">
-              <div class="context-card">
-                <div class="mock-heading">
-                  <span class="mini-mark"
-                    ><img
-                      src="./assets/symbol.svg"
-                      alt=""
-                      width="24"
-                      height="24" /></span
-                  ><span
-                    ><strong>Contexto do atendimento</strong
-                    ><small>Exemplo ilustrativo</small></span
-                  ><i class="online-dot"></i>
-                </div>
-                <div class="profile">
-                  <span class="avatar">MC</span>
-                  <div>
-                    <strong>Marina Costa</strong
-                    ><small>Cliente ilustrativa</small>
-                  </div>
-                </div>
-                <div class="context-tags">
-                  <span>Prefere à tarde</span><span>Nova avaliação</span>
-                </div>
-                <div class="context-history">
-                  <span class="history-dot"></span>
-                  <div>
-                    <small>NA ÚLTIMA CONVERSA</small>
-                    <p>Marina pediu opções para a próxima semana.</p>
-                  </div>
-                </div>
-                <div class="bubble assistant">
-                  Marina, vamos conferir um horário à tarde para sua próxima
-                  avaliação?
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="detail-row reverse">
-            <div class="detail-copy">
-              <p class="eyebrow">AUTOMAÇÃO COM SUPERVISÃO</p>
-              <h3>A Revian apoia.<br />Sua equipe conduz.</h3>
-              <p>
-                Defina as informações e os limites do atendimento. Quando for
-                preciso, uma pessoa assume a conversa e a automação respeita
-                essa pausa.
-              </p>
-              <p>
-                Um apoio para a rotina, com espaço para o olhar humano que faz a
-                diferença.
-              </p>
-            </div>
-            <div class="detail-visual control-visual">
-              <div class="control-card">
-                <div class="mock-heading">
-                  <span class="mini-mark"
-                    ><img
-                      src="./assets/symbol.svg"
-                      alt=""
-                      width="24"
-                      height="24" /></span
-                  ><span
-                    ><strong>Atendimento acompanhado</strong
-                    ><small>Exemplo ilustrativo</small></span
-                  ><i class="online-dot"></i>
-                </div>
-                <div class="control-row">
-                  <span>Informações da clínica</span
-                  ><span class="pill">Configuradas</span>
-                </div>
-                <div class="control-row">
-                  <span>Regras de atendimento</span
-                  ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-check" />
-                  </svg>
-                </div>
-                <div class="control-row">
-                  <span>Encaminhamento à equipe</span
-                  ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-check" />
-                  </svg>
-                </div>
-                <div class="human-banner">
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <use href="#i-person" />
-                  </svg>
-                  <div>
-                    <strong>A equipe está atendendo</strong
-                    ><small>Respostas automáticas em pausa</small>
-                  </div>
-                  <span class="pause-bars">Ⅱ</span>
-                </div>
-              </div>
-              <span class="visual-caption"
-                >Ilustração do controle de atendimento.</span
-              >
-            </div>
-          </article>
-          <div class="section-action">
-            <a
-              class="button"
-              href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica"
-              >Veja como funciona na sua clínica<svg
-                class="icon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-              >
-                <use href="#i-arrow" /></svg
-            ></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="faq section" id="perguntas" aria-labelledby="faq-title">
-        <div class="container faq-grid">
-          <div class="faq-intro">
-            <p class="eyebrow">VAMOS CONVERSAR?</p>
-            <h2 id="faq-title">Suas perguntas.<br />Respostas claras.</h2>
-            <p>
-              Conheça melhor a Revian e o que ela pode fazer pela sua clínica.
-            </p>
-            <a
-              class="text-link"
-              href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica"
-              >Fale com a gente<svg
-                class="icon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-              >
-                <use href="#i-arrow" /></svg
-            ></a>
-          </div>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>
-                Como a Revian funciona na minha clínica?<svg
-                  class="icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </summary>
-              <p>
-                A Revian conecta o atendimento no WhatsApp às informações e às
-                regras da sua operação. Ela ajuda com dúvidas, consulta de
-                horários, agendamento e continuidade do relacionamento. Na
-                demonstração, avaliamos o que faz sentido para a sua clínica.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>
-                O atendimento pode ter o jeito da minha marca?<svg
-                  class="icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </summary>
-              <p>
-                Sim. O tom de voz, as informações sobre serviços e as
-                orientações de atendimento são definidos com a clínica. Assim, a
-                comunicação fica alinhada ao cuidado que sua equipe já oferece.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>
-                A Revian pode agendar diretamente?<svg
-                  class="icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </summary>
-              <p>
-                Com a integração de agenda configurada, a Revian consulta
-                horários disponíveis e registra o agendamento após a confirmação
-                do cliente. A disponibilidade depende dos profissionais,
-                serviços e recursos da clínica.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>
-                Ela responde fora do horário comercial?<svg
-                  class="icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </summary>
-              <p>
-                Sim. O atendimento automatizado pode continuar no WhatsApp fora
-                do horário da recepção. Os casos que precisam de uma pessoa são
-                encaminhados para a equipe.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>
-                O que acontece quando a IA não sabe responder?<svg
-                  class="icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </summary>
-              <p>
-                A conversa é encaminhada à equipe quando falta informação ou
-                quando a situação exige atendimento humano. As regras de
-                encaminhamento são definidas para a operação da clínica.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>
-                Minha equipe pode assumir uma conversa?<svg
-                  class="icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </summary>
-              <p>
-                Sim. A equipe pode intervir no atendimento. A automação respeita
-                a pausa humana para que o cliente tenha uma conversa contínua
-                com quem está atendendo.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>
-                A Revian considera o histórico do cliente?<svg
-                  class="icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </summary>
-              <p>
-                A Revian pode usar as informações disponíveis na integração para
-                dar contexto ao atendimento. A identificação do cliente e o
-                acesso às informações seguem as regras da operação.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>
-                Como o Giftback incentiva o retorno?<svg
-                  class="icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </summary>
-              <p>
-                O Giftback oferece um benefício para uma próxima visita, com
-                validade e condições definidas pela clínica. A Revian conecta
-                esse incentivo à conversa e verifica as regras antes de
-                aplicá-lo.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>
-                Com quais sistemas a Revian se integra?<svg
-                  class="icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </summary>
-              <p>
-                A Revian já possui integração com o Belle. Se sua clínica usa
-                outro sistema, fale com a gente para avaliar a disponibilidade
-                de integração antes da contratação.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="closing"
-        id="demonstracao"
-        aria-labelledby="closing-title"
-      >
-        <div class="container closing-inner">
-          <div>
-            <p class="eyebrow">O PRÓXIMO ENCONTRO COMEÇA AQUI</p>
-            <h2 id="closing-title">
-              Mais cuidado.<br />Mais conexão.<br /><span>Mais Revian.</span>
-            </h2>
-          </div>
-          <div class="closing-action">
-            <p>
-              Conheça uma nova forma de atender e se relacionar com os clientes
-              da sua clínica.
-            </p>
-            <a
-              class="button"
-              href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica"
-              >Agendar uma demonstração<svg
-                class="icon"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-              >
-                <use href="#i-arrow" /></svg></a
-            ><small>Vamos conversar sobre a sua operação.</small>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <a href="/" aria-label="Revian — página inicial"
-              ><img
-                src="./assets/logo-light.svg"
-                alt="Revian"
-                width="158"
-                height="44"
-            /></a>
-            <p>Inteligência para cuidar.<br />Relacionamento para continuar.</p>
-          </div>
-          <div class="footer-column">
-            <h2>Conheça a Revian</h2>
-            <a href="#recursos">Recursos</a
-            ><a href="#diferenciais">Por que Revian</a
-            ><a href="#perguntas">Perguntas frequentes</a>
-          </div>
-          <div class="footer-column">
-            <h2>Vamos conversar</h2>
-            <a
-              href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica"
-              >Agendar uma demonstração</a
-            ><a href="mailto:pedro@revian.com.br">pedro@revian.com.br</a
-            ><a
-              class="linkedin-link"
-              href="https://www.linkedin.com/company/revian-ai/"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="#i-linkedin" />
-              </svg>
-              LinkedIn<span class="sr-only"> (abre em uma nova aba)</span></a
-            >
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>© 2026 Revian. Todos os direitos reservados.</span
-          ><span>Voltar é só o começo.</span>
+        <ul class="checks" aria-live="polite">
+          <li class="is-done" data-sw-atom><i class="box"><svg class="ico"><use href="#i-check"/></svg></i><div><b>Há quanto tempo comprou?</b><span data-reader-r>Última compra há 12 dias.</span></div></li>
+          <li class="is-done" data-sw-atom><i class="box"><svg class="ico"><use href="#i-check"/></svg></i><div><b>Quantas vezes comprou?</b><span data-reader-f>6 compras no último ano.</span></div></li>
+          <li class="is-done" data-sw-atom><i class="box"><svg class="ico"><use href="#i-check"/></svg></i><div><b>Quanto comprou?</b><span data-reader-m>R$ 4.200 no último ano, após descontos.</span></div></li>
+        </ul>
+        <div class="reader-out rfm-green is-in" data-reader-out data-sw-atom>
+          <span class="ctx-k">Perfil de compra</span>
+          <b data-reader-name>Melhores clientes</b>
+          <p><span>Como se aproximar:</span> <span data-reader-action>Agradecer a confiança, ouvir a experiência e ajudar a organizar a próxima visita.</span></p>
         </div>
       </div>
-    </footer>
-  </body>
+      <div class="mock profiles" data-sw-block>
+        <div class="mock-head" data-sw-atom><b>Os nove perfis</b><span class="mock-dim">Como aparecem no produto</span></div>
+        <ul class="profile-list" data-profile-list>
+          <li class="rfm-green is-on" data-id="champions" data-sw-atom><i class="key"></i><div><b>Melhores clientes</b><span>Vêm sempre, gastam bem e compraram recentemente.</span></div></li>
+          <li class="rfm-teal" data-id="loyal" data-sw-atom><i class="key"></i><div><b>Clientes frequentes</b><span>Vêm sempre e compraram recentemente.</span></div></li>
+          <li class="rfm-violet" data-id="promising" data-sw-atom><i class="key"></i><div><b>Clientes promissores</b><span>Já voltaram mais de uma vez e compraram recentemente; podem virar frequentes.</span></div></li>
+          <li class="rfm-blue" data-id="one_time_recent" data-sw-atom><i class="key"></i><div><b>Vieram uma vez, recentemente</b><span>Uma compra no último ano, feita recentemente.</span></div></li>
+          <li class="rfm-sand" data-id="middle" data-sw-atom><i class="key"></i><div><b>Esfriando</b><span>Faz um tempo que não compram; ainda é fácil trazer de volta.</span></div></li>
+          <li class="rfm-rose" data-id="high_value_at_risk" data-sw-atom><i class="key"></i><div><b>Gastavam bem e sumiram</b><span>Estão entre os que mais gastaram, mas faz bastante tempo que não compram.</span></div></li>
+          <li class="rfm-amber" data-id="repeat_at_risk" data-sw-atom><i class="key"></i><div><b>Vinham sempre e sumiram</b><span>Compraram várias vezes, mas faz bastante tempo que não compram.</span></div></li>
+          <li class="rfm-slate" data-id="one_time_old" data-sw-atom><i class="key"></i><div><b>Vieram uma vez e não voltaram</b><span>Uma compra no último ano, já faz bastante tempo.</span></div></li>
+          <li class="rfm-non" data-id="no_purchases" data-sw-atom><i class="key"></i><div><b>Sem compras no último ano</b><span>Cadastrados sem compra nos últimos 12 meses; podem ter comprado antes.</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="caption" data-sw-text>Clientes e valores fictícios. A classificação usa faixas de recência, frequência e valor dos últimos 365 dias e descreve o histórico de compras, não uma avaliação clínica.</p>
+  </div>
+</section>
+
+<section class="section pillars-section" data-swarm>
+  <div class="wrap">
+    <header class="head" data-sw-text>
+      <h2 class="title">Entender. Agir. Atender.</h2>
+      <p class="lead">Três camadas sobre os dados que a clínica já tem no sistema.</p>
+    </header>
+    <div class="pillars">
+      <a class="pillar" href="#clientes" data-sw-block>
+        <span class="pillar-icons" aria-hidden="true"><i data-tone="d"><svg class="ico"><use href="#i-chart"/></svg></i><i data-tone="t"><svg class="ico"><use href="#i-users"/></svg></i><i data-tone="s"><svg class="ico"><use href="#i-layers"/></svg></i></span>
+        <h3>Entender</h3>
+        <p>Perfis de compra, grupos de comportamento e a evolução das compras, atualizados todo dia a partir do sistema da clínica.</p>
+        <span class="more">Ver a visão geral<svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="pillar" href="#segmentacoes" data-sw-block>
+        <span class="pillar-icons" aria-hidden="true"><i data-tone="t"><svg class="ico"><use href="#i-filter"/></svg></i><i data-tone="s"><svg class="ico"><use href="#i-clock"/></svg></i><i data-tone="d"><svg class="ico"><use href="#i-chat"/></svg></i></span>
+        <h3>Agir</h3>
+        <p>Segmentações em blocos, prazo de retorno por procedimento e uma mensagem sugerida para cada cliente.</p>
+        <span class="more">Montar uma segmentação<svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="pillar" href="#atendimento" data-sw-block>
+        <span class="pillar-icons" aria-hidden="true"><i data-tone="s"><svg class="ico"><use href="#i-chat"/></svg></i><i data-tone="d"><svg class="ico"><use href="#i-calendar"/></svg></i><i data-tone="t"><svg class="ico"><use href="#i-user"/></svg></i></span>
+        <h3>Atender</h3>
+        <p>Um agente no WhatsApp que responde, agenda e avisa a equipe do que precisa de uma pessoa.</p>
+        <span class="more">Conhecer o atendimento<svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section split is-mist" id="procedimentos" data-swarm>
+  <div class="wrap split-grid">
+    <div class="split-copy" data-sw-text>
+      <h2 class="title">O prazo de retorno,<br>aprendido com a sua base.</h2>
+      <p class="lead">Para cada procedimento, a Revian estima em quanto tempo os clientes costumam voltar e sinaliza quem já passou do prazo. Você ajusta quando quiser.</p>
+      <ul class="points">
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Retorno pendente</b><span>Um aviso na lista e na ficha de quem já deveria ter voltado.</span></div></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Procedimentos que aparecem juntos</b><span>Os pares que seus clientes mais combinam, filtrados por significância estatística.</span></div></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Agrupamentos</b><span>Junte nomes diferentes do mesmo procedimento e trate como um só.</span></div></li>
+      </ul>
+    </div>
+    <div class="split-visual">
+      <div class="mock proc" data-proc data-sw-block="erase">
+        <div class="mock-head"><b>Prazos de retorno</b><span class="mock-dim">Procedimentos</span></div>
+        <ul class="proc-list">
+          <li style="--w:26%"><div><b>Limpeza de pele</b><span>Automático · melhores clientes</span></div><em>45 dias</em><i></i><span class="tag tag-warn">38 pendentes</span></li>
+          <li style="--w:20%"><div><b>Depilação a laser</b><span>Ajustado pela clínica</span></div><em>35 dias</em><i></i><span class="tag tag-warn">17 pendentes</span></li>
+          <li style="--w:62%"><div><b>Toxina botulínica</b><span>Automático · melhores clientes</span></div><em>5 meses</em><i></i><span class="tag tag-warn">21 pendentes</span></li>
+          <li style="--w:100%"><div><b>Preenchimento labial</b><span>Automático · toda a base</span></div><em>9 meses</em><i></i><span class="tag tag-warn">12 pendentes</span></li>
+        </ul>
+        <div class="proc-pairs"><span class="ctx-k">Aparecem juntos</span><div class="chips"><span class="chip">Limpeza de pele + Peeling</span><span class="chip">Toxina botulínica + Preenchimento</span></div></div>
+      </div>
+      <p class="caption" data-sw-text>Procedimentos, prazos e contagens ilustrativos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="segmentacoes" data-swarm>
+  <div class="wrap">
+    <header class="head">
+      <h2 class="title" data-sw-text="mark">Segmentações em blocos.<br>Com a contagem ao vivo.</h2>
+      <p class="lead" data-sw-text>Descreva o público em português ou monte bloco a bloco. A cada regra, você vê quantos clientes continuam na lista.</p>
+    </header>
+    <div class="mock-stage" data-sw-block>
+      <div class="mock seg is-done" data-seg>
+        <div class="seg-ask" data-sw-atom>
+          <svg class="ico"><use href="#i-spark"/></svg>
+          <span class="seg-ask-text" data-seg-text>Quem fez limpeza de pele e não compra há mais de 6 meses?</span><i class="caret" aria-hidden="true"></i>
+          <button type="button" class="run-btn" data-seg-btn><svg class="ico"><use href="#i-return"/></svg><span>Montar de novo</span></button>
+        </div>
+        <ol class="seg-flow">
+          <li class="seg-node is-in" data-n="2480"><span>Início</span><b>Todos os clientes</b><em data-seg-n>2.480</em></li>
+          <li class="seg-node is-in" data-n="412" data-join="E"><span>Histórico</span><b>Comprou serviço ou produto: Limpeza de pele</b><em data-seg-n>412</em></li>
+          <li class="seg-node is-in" data-n="96" data-join="E"><span>Histórico</span><b>Não compram há mais de 6 meses</b><em data-seg-n>96</em></li>
+          <li class="seg-node is-in" data-n="81" data-join="E"><span>Contato</span><b>Aceita receber contato</b><em data-seg-n>81</em></li>
+          <li class="seg-node seg-out is-in" data-n="81"><span>Resultado</span><b>Entram na segmentação</b><em data-seg-n>81</em></li>
+        </ol>
+        <div class="seg-actions" data-sw-atom>
+          <button type="button" class="btn btn-primary btn-sm" data-seg-campaign><svg class="ico"><use href="#i-megaphone"/></svg><span>Criar campanha</span></button>
+          <span class="channels" role="group" aria-label="Canais da campanha"><i title="WhatsApp"><svg class="ico"><use href="#i-whats"/></svg><span class="sr">WhatsApp</span></i><i title="SMS"><svg class="ico"><use href="#i-sms"/></svg><span class="sr">SMS</span></i><i title="E-mail"><svg class="ico"><use href="#i-mail"/></svg><span class="sr">E-mail</span></i><i title="Push"><svg class="ico"><use href="#i-bell"/></svg><span class="sr">Notificação push</span></i></span>
+          <button type="button" class="btn btn-ghost btn-sm" data-seg-export><svg class="ico"><use href="#i-download"/></svg><span>Exportar lista</span></button>
+          <span class="mock-dim" data-seg-note>81 clientes prontos para a equipe abordar.</span>
+        </div>
+      </div>
+    </div>
+    <p class="caption" data-sw-text>Ilustração com contagens fictícias. Nada é exportado nesta página.</p>
+  </div>
+</section>
+
+<section class="section split is-flip is-mist" id="ficha" data-swarm>
+  <div class="wrap split-grid">
+    <div class="split-copy" data-sw-text>
+      <h2 class="title">Para cada cliente,<br>o que dizer agora.</h2>
+      <p class="lead">A ficha reúne compras, procedimentos e retornos pendentes, e sugere a mensagem, o próximo passo e o que fazer se a pessoa não responder. A equipe copia e envia do seu jeito.</p>
+      <ul class="points">
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Lista por prioridade de ação</b><span>Filtre por perfil, procedimento, ticket médio ou retorno e exporte a lista filtrada.</span></div></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Respeita quem não quer contato</b><span>Marcas de “Não deseja contato” e “Conferir antes do contato” acompanham cada cliente.</span></div></li>
+      </ul>
+    </div>
+    <div class="split-visual">
+      <div class="mock ficha" data-ficha data-sw-block>
+        <div class="ficha-head" data-sw-atom><span class="avatar avatar-lg" data-tone="t">MC</span><div><b>Marina Costa</b><span>Clientes promissores</span></div><em class="tag tag-warn">Retorno pendente: Limpeza de pele</em></div>
+        <ul class="ficha-rows">
+          <li data-sw-atom><span>12 ago</span><b>Limpeza de pele</b><em>R$ 220</em></li>
+          <li data-sw-atom><span>03 jun</span><b>Avaliação estética</b><em>R$ 150</em></li>
+        </ul>
+        <div class="ficha-msg" data-sw-atom>
+          <span class="ctx-k">Mensagem sugerida</span>
+          <p class="msg out" data-ficha-text>Oi, Marina! Aqui é da Clínica Aurora. Como você está? Já faz um tempinho desde a sua limpeza de pele. Quer que eu veja um horário para a próxima?</p>
+          <button type="button" class="btn btn-primary btn-sm" data-ficha-copy><svg class="ico"><use href="#i-copy"/></svg><span>Copiar mensagem</span></button>
+        </div>
+        <dl class="ficha-next">
+          <div data-sw-atom><dt>Próximo passo</dt><dd>Ouvir a experiência e ajudar a planejar a próxima visita.</dd></div>
+          <div data-sw-atom><dt>Se não responder</dt><dd>Uma retomada após 7 dias; depois, pausar por 30 dias.</dd></div>
+        </dl>
+      </div>
+      <p class="caption" data-sw-text>Cliente e valores fictícios.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section is-dark" id="conversas" data-swarm>
+  <div class="wrap">
+    <header class="head">
+      <h2 class="title" data-sw-text="mark">O dia da sua clínica,<br>em números.</h2>
+      <p class="lead" data-sw-text>Mensagens, vendas e agendamentos por período, por agente e por número de WhatsApp. E os assuntos que seus clientes mais trazem para a conversa.</p>
+    </header>
+    <div class="mock-stage" data-sw-block="erase">
+      <div class="mock dash" data-dash>
+        <div class="mock-head">
+          <b>Dashboards</b>
+          <div class="feed-tabs" role="tablist" aria-label="Período">
+            <button type="button" role="tab" aria-selected="false" data-dash-tab="today">Hoje</button>
+            <button type="button" role="tab" aria-selected="true" data-dash-tab="week">7 dias</button>
+            <button type="button" role="tab" aria-selected="false" data-dash-tab="month">30 dias</button>
+          </div>
+        </div>
+        <div class="dash-kpis">
+          <div><span>Mensagens recebidas</span><b data-dash-k="in">1.842</b></div>
+          <div><span>Respostas enviadas</span><b data-dash-k="out">1.796</b></div>
+          <div><span>Agendamentos confirmados</span><b data-dash-k="book">214</b></div>
+          <div><span>Vendas confirmadas</span><b data-dash-k="sale">97</b></div>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-card">
+            <span class="ctx-k">Ritmo do atendimento</span>
+            <div class="dash-bars" data-dash-bars aria-hidden="true"></div>
+            <div class="dash-axis" aria-hidden="true"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>
+          </div>
+          <div class="dash-card">
+            <span class="ctx-k">Assuntos mais consultados</span>
+            <ul class="dash-topics" data-dash-topics>
+              <li><span>Preços e condições</span><i style="--w:.92"></i></li>
+              <li><span>Procedimentos</span><i style="--w:.74"></i></li>
+              <li><span>Horários e agenda</span><i style="--w:.66"></i></li>
+              <li><span>Pagamentos</span><i style="--w:.38"></i></li>
+              <li><span>Giftback</span><i style="--w:.21"></i></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="caption" data-sw-text>Painel das clínicas que usam o atendimento da Revian. Números ilustrativos.</p>
+  </div>
+</section>
+
+<section class="section" id="atendimento" data-swarm>
+  <div class="wrap">
+    <header class="head" data-sw-text>
+      <h2 class="title">E um agente no WhatsApp,<br>quando você quiser.</h2>
+      <p class="lead">A Revian responde dúvidas, consulta horários e agenda com as informações e o tom da clínica, inclusive fora do expediente. O que precisa de uma pessoa vai para a equipe.</p>
+    </header>
+    <div class="hero-shot" data-sw-block>
+      <figure class="shot console" data-console aria-label="Ilustração do atendimento: a Revian responde uma cliente no WhatsApp e agenda uma avaliação">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Atendimento · Clínica Aurora</span></div>
+        <div class="console-body">
+          <aside class="con-list" aria-hidden="true">
+            <p class="con-label">Conversas</p>
+            <div class="con-item is-active" data-sw-atom><span class="avatar" data-tone="t">MC</span><div><b>Marina Costa</b><span>Queria marcar uma avaliação…</span></div><em class="tag tag-live" data-con-tag>Revian</em></div>
+            <div class="con-item" data-sw-atom><span class="avatar" data-tone="s">PM</span><div><b>Paulo Menezes</b><span>Obrigado, até quinta!</span></div><em class="tag">Agendado</em></div>
+            <div class="con-item" data-sw-atom><span class="avatar" data-tone="m">CD</span><div><b>Carla Dias</b><span>Pode ser com a Dra. Helena?</span></div><em class="tag tag-team">Equipe</em></div>
+            <div class="con-item" data-sw-atom><span class="avatar" data-tone="t">JP</span><div><b>Júlia Prado</b><span>Confirmado para amanhã, 9h</span></div><em class="tag">Lembrete</em></div>
+            <div class="con-item" data-sw-atom><span class="avatar" data-tone="s">BR</span><div><b>Bianca Rocha</b><span>Qual o valor da avaliação?</span></div><em class="tag tag-live">Revian</em></div>
+          </aside>
+          <div class="con-thread">
+            <div class="con-head" data-sw-atom>
+              <span class="avatar" data-tone="t">MC</span>
+              <div><b>Marina Costa</b><span>WhatsApp · 21:47</span></div>
+              <em class="tag tag-live"><i class="pulse"></i>Revian atendendo</em>
+            </div>
+            <div class="thread" data-thread data-loop="7000">
+              <p class="msg in" data-msg>Oi! Queria marcar uma avaliação essa semana. Tem horário à tarde?</p>
+              <p class="msg out" data-msg data-type>Olá, Marina! Encontrei um horário para sua avaliação. Quarta às 15h funciona para você?</p>
+              <div class="msg-slots" data-msg data-pop><span class="chip is-pick">Qua · 15:00</span><span class="chip">Qui · 14:00</span><span class="chip">Sex · 16:30</span></div>
+              <p class="msg in" data-msg data-wait="1100">Perfeito, pode confirmar!</p>
+              <p class="msg out" data-msg data-type data-fire="is-confirmed">Prontinho! Sua avaliação está marcada para quarta, às 15h. Até lá!</p>
+            </div>
+            <div class="con-compose" data-sw-atom><span>A Revian está respondendo</span><span class="btn btn-ghost btn-sm">Assumir conversa</span></div>
+          </div>
+          <aside class="con-context" aria-hidden="true">
+            <p class="con-label">Contexto</p>
+            <div class="ctx-card" data-sw-atom>
+              <span class="avatar avatar-lg" data-tone="t">MC</span>
+              <b>Marina Costa</b>
+              <span class="dim">Cliente da clínica</span>
+              <div class="chips"><span class="chip">Prefere à tarde</span><span class="chip">Nova avaliação</span></div>
+            </div>
+            <div class="ctx-card" data-sw-atom>
+              <span class="ctx-k">Na última conversa</span>
+              <p>Marina pediu opções para a próxima semana.</p>
+            </div>
+            <div class="ctx-slot" data-sw-atom>
+              <span class="ctx-k">Agenda</span>
+              <div class="slot-row"><svg class="ico"><use href="#i-calendar"/></svg><div><b>Quarta-feira, 15h</b><span class="slot-free">Horário disponível</span><span class="slot-done">Agendamento confirmado</span></div><i class="slot-check"><svg class="ico"><use href="#i-check"/></svg></i></div>
+            </div>
+          </aside>
+        </div>
+      </figure>
+    </div>
+    <p class="caption" data-sw-text>Conversa ilustrativa. Clínica, nomes e horários são fictícios.</p>
+  </div>
+</section>
+
+<section class="section is-mist" id="agentes" data-swarm>
+  <div class="wrap">
+    <header class="head">
+      <h2 class="title" data-sw-text="mark">Um agente<br>para cada rotina.</h2>
+      <p class="lead" data-sw-text>Além do atendimento, a clínica cria os próprios agentes para tarefas do dia a dia: dê um nome e um rosto, diga o que ele faz, com quais ferramentas, quando trabalha e onde entrega o resultado.</p>
+    </header>
+    <div class="maker-grid">
+      <div class="mock maker" data-maker data-sw-block>
+        <div class="mock-head" data-sw-atom><b>Dê vida ao seu agente</b><span class="mock-dim">Criar agente</span></div>
+        <div class="maker-top">
+          <div class="maker-face" data-maker-face data-sw-atom><svg class="mascot is-live" viewBox="0 0 100 100" style="color:#5086F5" aria-hidden="true"><path class="m-body" fill="currentColor" stroke="none" d="M39 19H61C82 19 93 31 93 51C93 71 82 83 61 83H39C18 83 7 71 7 51C7 31 18 19 39 19Z"/><rect class="m-eye" x="37.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></svg></div>
+          <div class="maker-pick">
+            <span class="ctx-k">Forma</span>
+            <div class="maker-shapes" role="group" aria-label="Forma do agente" data-sw-atom><button type="button" aria-pressed="false" data-shape="bola" title="Bola"><svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><use href="#m-bola"/></svg><span class="sr">Bola</span></button><button type="button" aria-pressed="false" data-shape="gota" title="Gota"><svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><use href="#m-gota"/></svg><span class="sr">Gota</span></button><button type="button" aria-pressed="false" data-shape="triangulo" title="Triângulo"><svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><use href="#m-triangulo"/></svg><span class="sr">Triângulo</span></button><button type="button" aria-pressed="false" data-shape="diamante" title="Diamante"><svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><use href="#m-diamante"/></svg><span class="sr">Diamante</span></button><button type="button" aria-pressed="true" data-shape="capsula" title="Cápsula"><svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><use href="#m-capsula"/></svg><span class="sr">Cápsula</span></button><button type="button" aria-pressed="false" data-shape="nuvem" title="Nuvem"><svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><use href="#m-nuvem"/></svg><span class="sr">Nuvem</span></button></div>
+            <span class="ctx-k">Cor</span>
+            <div class="maker-colors" role="group" aria-label="Cor do agente" data-sw-atom><button type="button" aria-pressed="false" data-color="#55BDAE" title="Turquesa" style="--sw:#55BDAE"><span class="sr">Turquesa</span></button><button type="button" aria-pressed="true" data-color="#5086F5" title="Azul" style="--sw:#5086F5"><span class="sr">Azul</span></button><button type="button" aria-pressed="false" data-color="#9264EE" title="Violeta" style="--sw:#9264EE"><span class="sr">Violeta</span></button><button type="button" aria-pressed="false" data-color="#BC77E9" title="Lilás" style="--sw:#BC77E9"><span class="sr">Lilás</span></button><button type="button" aria-pressed="false" data-color="#EF83AD" title="Rosa" style="--sw:#EF83AD"><span class="sr">Rosa</span></button><button type="button" aria-pressed="false" data-color="#81C982" title="Verde" style="--sw:#81C982"><span class="sr">Verde</span></button><button type="button" aria-pressed="false" data-color="#F5A345" title="Laranja" style="--sw:#F5A345"><span class="sr">Laranja</span></button></div>
+          </div>
+        </div>
+        <ul class="checks" data-maker-steps>
+          <li class="is-done" data-sw-atom><i class="box"><svg class="ico"><use href="#i-check"/></svg></i><div><b>O que ele faz?</b><span>Consulta a disponibilidade de amanhã e organiza um resumo para a recepção.</span></div></li>
+          <li class="is-done" data-sw-atom><i class="box"><svg class="ico"><use href="#i-check"/></svg></i><div><b>Com quais ferramentas?</b><span>A agenda da clínica.</span></div></li>
+          <li class="is-done" data-sw-atom><i class="box"><svg class="ico"><use href="#i-check"/></svg></i><div><b>Quando ele trabalha?</b><span>Seg, Ter, Qua, Qui, Sex às 09:00.</span></div></li>
+          <li class="is-done" data-sw-atom><i class="box"><svg class="ico"><use href="#i-check"/></svg></i><div><b>Onde entrega o resultado?</b><span>No portal da clínica.</span></div></li>
+        </ul>
+      </div>
+      <div class="mock team" data-sw-block>
+        <div class="mock-head" data-sw-atom><b>Agentes</b><span class="mock-dim">Sua equipe</span></div>
+        <ul class="team-list">
+          <li data-sw-atom><svg class="mascot is-live" viewBox="0 0 100 100" style="color:#55BDAE" aria-hidden="true"><path class="m-body" fill="currentColor" stroke="none" d="M57 10C64 8 72 18 79 29C91 47 92 65 82 78C73 90 55 94 37 86C18 78 9 64 12 47C15 30 36 16 57 10Z"/><rect class="m-eye" x="39.4" y="45.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="57.4" y="45.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></svg><div><b>Clara</b><span>Atende os clientes, consulta preços e agenda, e acompanha cada conversa nos números de WhatsApp da clínica.</span><em class="tag tag-live">Atendimento</em></div></li>
+          <li data-sw-atom><svg class="mascot is-live" viewBox="0 0 100 100" style="color:#F5A345" aria-hidden="true"><path class="m-body" fill="currentColor" stroke="none" d="M27 83C15 83 7 75 7 64C7 54 13 47 23 45C23 33 31 25 42 27C49 13 69 17 74 32C88 31 96 44 90 57C101 72 88 85 76 83Z"/><rect class="m-eye" x="37.4" y="49.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="49.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></svg><div><b>Zé</b><span>Agente responsável pelas mensagens de Giftback.</span><em class="tag">Giftback</em></div></li>
+          <li class="is-new" data-team-new data-sw-atom><span data-team-face><svg class="mascot is-live" viewBox="0 0 100 100" style="color:#5086F5" aria-hidden="true"><path class="m-body" fill="currentColor" stroke="none" d="M39 19H61C82 19 93 31 93 51C93 71 82 83 61 83H39C18 83 7 71 7 51C7 31 18 19 39 19Z"/><rect class="m-eye" x="37.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></svg></span><div><b>Seu novo agente</b><span>Consulta a disponibilidade de amanhã e organiza um resumo para a recepção.</span><em class="tag">Seg a Sex · 09:00</em></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="caption" data-sw-text>Ilustração da criação de agentes, para clínicas que usam o atendimento da Revian. Escolha a forma e a cor.</p>
+  </div>
+</section>
+
+<section class="section split" id="controle" data-swarm>
+  <div class="wrap split-grid">
+    <div class="split-copy" data-sw-text>
+      <h2 class="title">A Revian apoia.<br>Sua equipe conduz.</h2>
+      <p class="lead">Defina as informações, os horários e os limites do atendimento. Quando for preciso, uma pessoa assume a conversa e a automação respeita essa pausa.</p>
+      <ul class="points">
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Precisa de atenção</b><span>Um revisor lê as conversas e separa os pedidos que a recepção ainda deve responder, com um resumo da triagem.</span></div></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Ensine em linguagem simples</b><span>Envie documentos para a base de conhecimento e corrija o agente escrevendo, com histórico e desfazer.</span></div></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Modo triagem por número</b><span>Em cada WhatsApp, escolha se o agente resolve ou só qualifica e passa para a equipe.</span></div></li>
+      </ul>
+    </div>
+    <div class="split-visual">
+      <div class="mock control" data-control data-sw-block>
+        <div class="mock-head" data-sw-atom><b>Atendimento acompanhado</b><span class="mock-dim">Exemplo ilustrativo</span></div>
+        <ul class="control-list">
+          <li data-sw-atom><svg class="ico"><use href="#i-note"/></svg><span>Informações da clínica</span><em class="tag">Configuradas</em></li>
+          <li data-sw-atom><svg class="ico"><use href="#i-shield"/></svg><span>Regras de atendimento</span><em class="tag">Ativas</em></li>
+          <li data-sw-atom><svg class="ico"><use href="#i-user"/></svg><span>Encaminhamento à equipe</span><em class="tag">Recepção</em></li>
+        </ul>
+        <div class="control-state" data-sw-atom>
+          <span class="control-orb" aria-hidden="true"><svg class="ico ico-run"><use href="#i-mark"/></svg><svg class="ico ico-pause"><use href="#i-pause"/></svg></span>
+          <div aria-live="polite"><b data-control-title>A Revian está atendendo</b><span data-control-sub>Respostas automáticas ativas</span></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-control-btn aria-pressed="false">Assumir conversa</button>
+        </div>
+      </div>
+      <p class="caption" data-sw-text>Ilustração do controle de atendimento. Experimente o botão.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section split is-flip is-mist" id="giftback" data-swarm>
+  <div class="wrap split-grid">
+    <div class="split-copy" data-sw-text>
+      <h2 class="title">Um cuidado hoje.<br>Um convite para amanhã.</h2>
+      <p class="lead">O Giftback oferece um benefício para a próxima visita, com validade e condições definidas pela clínica. A Revian confere as regras, registra o benefício e avisa o cliente no WhatsApp.</p>
+      <ul class="points">
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Voltar é só o começo</b><span>Cada compra termina com um motivo para a próxima.</span></div></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Você define as regras</b><span>Benefício, validade e condições ficam com a clínica, que recebe um resumo diário.</span></div></li>
+      </ul>
+    </div>
+    <div class="split-visual">
+      <div class="gift" data-gift data-sw-block>
+        <div class="gift-card" data-sw-atom>
+          <div class="gift-top"><svg class="ico gift-mark"><use href="#i-mark"/></svg><span>Giftback</span></div>
+          <p class="gift-value">Benefício para a<br>próxima visita</p>
+          <div class="gift-foot"><span>Marina Costa</span><span>Validade definida pela clínica</span></div>
+          <i class="gift-shine" aria-hidden="true"></i>
+        </div>
+        <p class="msg out gift-msg" data-sw-atom>Marina, obrigada pela visita! Você ganhou um Giftback para usar na próxima. Quer que eu já veja um horário?</p>
+      </div>
+      <p class="caption" data-sw-text>Ilustração. Condições definidas pela clínica.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="recursos" data-swarm>
+  <div class="wrap">
+    <header class="head">
+      <h2 class="title" data-sw-text="mark">Tudo o que vem junto.</h2>
+      <p class="lead" data-sw-text>Os recursos trabalham sobre os mesmos dados, atualizados todo dia.</p>
+    </header>
+    <div class="bento">
+      <article class="tile" data-sw-block><span class="tile-ico"><svg class="ico"><use href="#i-users"/></svg></span><h3>Perfis de compra</h3><p>Nove perfis por recência, frequência e valor, cada um com sua abordagem.</p></article>
+      <article class="tile" data-sw-block><span class="tile-ico"><svg class="ico"><use href="#i-layers"/></svg></span><h3>Grupos de comportamento</h3><p>A base separada em grupos pelo jeito de comprar, calculados para cada clínica.</p></article>
+      <article class="tile" data-sw-block><span class="tile-ico"><svg class="ico"><use href="#i-filter"/></svg></span><h3>Segmentações</h3><p>Blocos ligados por E e OU, modelos prontos e um assistente que entende português.</p></article>
+      <article class="tile" data-sw-block><span class="tile-ico"><svg class="ico"><use href="#i-clock"/></svg></span><h3>Prazos de retorno</h3><p>Estimados por procedimento e ajustáveis um a um ou em lote.</p></article>
+      <article class="tile" data-sw-block><span class="tile-ico"><svg class="ico"><use href="#i-chart"/></svg></span><h3>Painel das conversas</h3><p>Mensagens, vendas, agendamentos e assuntos por agente e por número.</p></article>
+      <article class="tile" data-sw-block><span class="tile-ico"><svg class="ico"><use href="#i-calendar"/></svg></span><h3>Agenda conectada</h3><p>O agente consulta horários, agenda, remarca e confirma presença no seu calendário.</p></article>
+      <article class="tile is-soon" data-sw-block><span class="tile-ico"><svg class="ico"><use href="#i-megaphone"/></svg></span><em class="tag">Em breve</em><h3>Campanhas</h3><p>Envie uma mensagem para uma segmentação e acompanhe as respostas.</p></article>
+      <article class="tile is-soon" data-sw-block><span class="tile-ico"><svg class="ico"><use href="#i-bolt"/></svg></span><em class="tag">Em breve</em><h3>Acompanhamento de contatos</h3><p>Retoma novos e antigos interessados no momento certo.</p></article>
+      <article class="tile is-soon" data-sw-block><span class="tile-ico"><svg class="ico"><use href="#i-note"/></svg></span><em class="tag">Em breve</em><h3>Prontuário com IA</h3><p>Anotações geradas por IA e atualizações automáticas no prontuário.</p></article>
+      <article class="tile is-soon" data-sw-block><span class="tile-ico"><svg class="ico"><use href="#i-phone"/></svg></span><em class="tag">Em breve</em><h3>IA de voz</h3><p>Atende ligações com uma voz natural para responder e agendar.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section is-mist" id="integracoes" data-swarm>
+  <div class="wrap">
+    <header class="head" data-sw-text>
+      <h2 class="title">Conecta ao que<br>a clínica já usa.</h2>
+      <p class="lead">A Revian fica no centro e lê os dados do sistema de gestão que a clínica já tem. Nada para migrar.</p>
+    </header>
+    <div class="hub" data-hub data-sw-block>
+      <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="50" x2="62.36" y2="14.81"/><line x1="50" y1="50" x2="82.36" y2="28.25"/><line x1="50" y1="50" x2="90.00" y2="50.00"/><line x1="50" y1="50" x2="82.36" y2="71.75"/><line x1="50" y1="50" x2="62.36" y2="85.19"/><line x1="50" y1="50" x2="37.64" y2="85.19"/><line x1="50" y1="50" x2="17.64" y2="71.75"/><line x1="50" y1="50" x2="10.00" y2="50.00"/><line x1="50" y1="50" x2="17.64" y2="28.25"/><line x1="50" y1="50" x2="37.64" y2="14.81"/></svg>
+      <div class="hub-dots" aria-hidden="true"><i style="--x:62.36;--y:14.81;--i:0"></i><i style="--x:82.36;--y:28.25;--i:1"></i><i style="--x:90.00;--y:50.00;--i:2"></i><i style="--x:82.36;--y:71.75;--i:3"></i><i style="--x:62.36;--y:85.19;--i:4"></i><i style="--x:37.64;--y:85.19;--i:5"></i><i style="--x:17.64;--y:71.75;--i:6"></i><i style="--x:10.00;--y:50.00;--i:7"></i><i style="--x:17.64;--y:28.25;--i:8"></i><i style="--x:37.64;--y:14.81;--i:9"></i></div>
+      <ul class="hub-nodes">
+        <li class="is-live" style="--x:62.36;--y:14.81"><img src="./assets/logos/belle-software.png" alt="Belle Software" loading="lazy"><em class="tag tag-ok"><svg class="ico"><use href="#i-check"/></svg>Em uso</em></li>
+        <li style="--x:82.36;--y:28.25"><img src="./assets/logos/belasis.png" alt="Belasis" loading="lazy"></li>
+        <li style="--x:90.00;--y:50.00"><img src="./assets/logos/trinks.png" alt="Trinks" loading="lazy"></li>
+        <li class="is-live" style="--x:82.36;--y:71.75"><img src="./assets/logos/clinicorp.svg" alt="Clinicorp" loading="lazy"><em class="tag tag-ok"><svg class="ico"><use href="#i-check"/></svg>Em uso</em></li>
+        <li style="--x:62.36;--y:85.19"><img src="./assets/logos/avec.webp" alt="Avec" loading="lazy"></li>
+        <li style="--x:37.64;--y:85.19"><img src="./assets/logos/gendo.svg" alt="Gendo" loading="lazy"></li>
+        <li class="is-live" style="--x:17.64;--y:71.75"><img src="./assets/logos/clinica-experts.svg" alt="Clínica Experts" loading="lazy"><em class="tag tag-ok"><svg class="ico"><use href="#i-check"/></svg>Em uso</em></li>
+        <li style="--x:10.00;--y:50.00"><img src="./assets/logos/feegow.svg" alt="Feegow" loading="lazy"></li>
+        <li style="--x:17.64;--y:28.25"><img src="./assets/logos/clinica-nas-nuvens.svg" alt="Clínica nas Nuvens" loading="lazy"></li>
+        <li style="--x:37.64;--y:14.81"><b>GestãoDS</b></li>
+      </ul>
+      <div class="hub-core"><img src="../logo.svg" width="1040" height="292" alt="Revian"></div>
+    </div>
+    <p class="caption" data-sw-text>Belle Software, Clinicorp e Clínica Experts já estão em uso. Os demais sistemas são avaliados caso a caso. <a class="more" href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica" target="_blank" rel="noopener">Usa outro? Fale com a gente<svg class="ico"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="section" id="perguntas" data-swarm>
+  <div class="wrap narrow">
+    <header class="head" data-sw-text>
+      <h2 class="title">Perguntas</h2>
+      <p class="lead">O que as clínicas perguntam antes de começar.</p>
+    </header>
+    <div class="faq" data-sw-text>
+      <details open><summary>O que é a camada de inteligência?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>A Revian se conecta ao sistema da clínica e, todo dia, organiza vendas, procedimentos e clientes em perfis de compra, segmentações e prazos de retorno. O atendimento no WhatsApp é opcional e usa as mesmas informações.</p></details>
+      <details><summary>De onde vêm os dados?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Do sistema de gestão que a clínica já usa. Hoje a Revian lê dados do Belle, do Clinicorp e do Clínica Experts. Se sua clínica usa outro sistema, fale com a gente para avaliar a disponibilidade antes da contratação.</p></details>
+      <details><summary>O que são os perfis de compra?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>São nove grupos definidos por há quanto tempo o cliente comprou, quantas vezes e quanto, nos últimos 365 dias. Cada perfil traz uma sugestão de abordagem, quando retomar o contato e cuidados na conversa. A classificação descreve o histórico de compras; não é uma avaliação clínica.</p></details>
+      <details><summary>A Revian envia mensagens sozinha para a minha base?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Não. A mensagem sugerida na ficha é para a equipe copiar e enviar. O envio de campanhas pela plataforma está em desenvolvimento.</p></details>
+      <details><summary>Preciso usar o atendimento no WhatsApp para ter as análises?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Não. A área de Clientes funciona sozinha, a partir dos dados do seu sistema. O painel das conversas acompanha as clínicas que usam o atendimento da Revian.</p></details>
+      <details><summary>O atendimento pode ter o jeito da minha marca?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Sim. O tom de voz, as informações sobre serviços e as orientações de atendimento são definidos com a clínica. Assim, a comunicação fica alinhada ao cuidado que sua equipe já oferece.</p></details>
+      <details><summary>A Revian pode agendar diretamente?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Com a integração de agenda configurada, a Revian consulta horários disponíveis e registra o agendamento após a confirmação do cliente. A disponibilidade depende dos profissionais, serviços e recursos da clínica.</p></details>
+      <details><summary>O que acontece quando a IA não sabe responder?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>A conversa é encaminhada à equipe quando falta informação ou quando a situação exige atendimento humano. As regras de encaminhamento são definidas para a operação da clínica.</p></details>
+      <details><summary>Minha equipe pode assumir uma conversa?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Sim. A equipe pode intervir no atendimento. A automação respeita a pausa humana para que o cliente tenha uma conversa contínua com quem está atendendo.</p></details>
+      <details><summary>Como o Giftback incentiva o retorno?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>O Giftback oferece um benefício para uma próxima visita, com validade e condições definidas pela clínica. A Revian conecta esse incentivo à conversa e verifica as regras antes de aplicá-lo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section" data-swarm>
+  <div class="wrap">
+    <div class="cta" data-sw-block>
+      <div class="cta-marks" aria-hidden="true" data-sw-atom><svg class="mascot is-live" viewBox="0 0 100 100" style="color:#55BDAE" aria-hidden="true"><path class="m-body" fill="currentColor" stroke="none" d="M57 10C64 8 72 18 79 29C91 47 92 65 82 78C73 90 55 94 37 86C18 78 9 64 12 47C15 30 36 16 57 10Z"/><rect class="m-eye" x="39.4" y="45.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="57.4" y="45.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></svg><svg class="mascot is-live" viewBox="0 0 100 100" style="color:#F5A345" aria-hidden="true"><path class="m-body" fill="currentColor" stroke="none" d="M27 83C15 83 7 75 7 64C7 54 13 47 23 45C23 33 31 25 42 27C49 13 69 17 74 32C88 31 96 44 90 57C101 72 88 85 76 83Z"/><rect class="m-eye" x="37.4" y="49.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="49.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></svg><svg class="mascot is-live" viewBox="0 0 100 100" style="color:#5086F5" aria-hidden="true"><path class="m-body" fill="currentColor" stroke="none" d="M39 19H61C82 19 93 31 93 51C93 71 82 83 61 83H39C18 83 7 71 7 51C7 31 18 19 39 19Z"/><rect class="m-eye" x="37.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></svg><svg class="mascot is-live" viewBox="0 0 100 100" style="color:#81C982" aria-hidden="true"><path class="m-body" fill="currentColor" stroke="none" d="M39 14Q50 4 61 14L86 39Q96 50 86 61L61 86Q50 96 39 86L14 61Q4 50 14 39Z"/><rect class="m-eye" x="37.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></svg><svg class="mascot is-live" viewBox="0 0 100 100" style="color:#EF83AD" aria-hidden="true"><path class="m-body" fill="currentColor" stroke="none" d="M50 10C73 10 90 28 90 51C90 74 73 90 50 90C27 90 10 74 10 51C10 28 27 10 50 10Z"/><rect class="m-eye" x="37.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/><rect class="m-eye" x="55.4" y="43.7" width="7.2" height="14.6" rx="3.6" fill="#172126" stroke="none"/></svg></div>
+      <h2>Mais tempo para cuidar.<br>Mais motivos para voltar.</h2>
+      <p>Veja a inteligência da Revian trabalhando com os dados da sua clínica.</p>
+      <div class="cta-actions">
+        <a class="btn btn-accent" href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica" target="_blank" rel="noopener">Agendar uma demonstração<svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline-light" href="mailto:pedro@revian.com.br">Enviar um e-mail</a>
+      </div>
+      <small>Vamos conversar sobre a sua operação.</small>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="./" aria-label="Revian, página inicial"><img src="./assets/logo-light.svg" width="1040" height="292" alt="Revian" loading="lazy"></a>
+      <p>Inteligência para cuidar. Relacionamento para continuar.</p>
+    </div>
+    <nav class="footer-col" aria-label="Inteligência"><h3>Inteligência</h3><a href="#clientes">Visão geral</a><a href="#perfis">Perfis de compra</a><a href="#procedimentos">Prazos de retorno</a><a href="#segmentacoes">Segmentações</a><a href="#conversas">Painel das conversas</a></nav>
+    <nav class="footer-col" aria-label="Produto"><h3>Produto</h3><a href="#atendimento">Atendimento</a><a href="#giftback">Giftback</a><a href="#recursos">Recursos</a><a href="#integracoes">Integrações</a><a href="#perguntas">Perguntas</a></nav>
+    <nav class="footer-col" aria-label="Contato"><h3>Vamos conversar</h3><a href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica" target="_blank" rel="noopener">Agendar uma demonstração</a><a href="mailto:pedro@revian.com.br">pedro@revian.com.br</a><a href="https://www.linkedin.com/company/revian-ai/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (abre em uma nova aba)</span></a></nav>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 Revian. Todos os direitos reservados.</span>
+    <span>Voltar é só o começo.</span>
+  </div>
+</footer>
+
+<template id="swarm-crew"><span data-name="Clara" data-color="#55BDAE" data-shape="gota"></span><span data-name="Zé" data-color="#F5A345" data-shape="nuvem"></span><span data-name="Agenda" data-color="#5086F5" data-shape="capsula"></span><span data-name="Resumo" data-color="#81C982" data-shape="diamante"></span></template>
+</body>
 </html>

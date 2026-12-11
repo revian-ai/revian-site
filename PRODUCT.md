@@ -8,7 +8,9 @@ web
 
 ## Users
 
-The existing homepage and `/lp/` introduce Revian to clinic operators. The new
+The homepage and `/lp/` introduce Revian to clinic operators. `/lp/` presents
+Revian as the intelligence layer for clinic operations; it is unlisted and
+`noindex`. The new
 `/tavi-umc/` campaign serves adults seeking information about cardiac procedures
 for themselves or a relative, in Uberlândia and the surrounding region.
 
