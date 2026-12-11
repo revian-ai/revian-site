@@ -3,59 +3,80 @@
 Static public website served by GitHub Pages at `https://revian.com.br`.
 
 - `/` keeps the original minimal homepage.
-- `/lp` redirects to `/lp/` and serves the Portuguese clinic landing page.
+- `/lp` redirects to `/lp/` and serves the Portuguese landing page for clinic
+  operators (see [Landing page](#landing-page)).
 - The landing page is not linked from the homepage or a sitemap, and declares
   `noindex, nofollow`. It is unlisted, not password protected.
 - Pages publishes the root of `main`; no build step or external runtime is needed.
 
 ## Landing page
 
-`lp/index.html`, `lp/styles.css`, and `lp/script.js` contain the page, responsive
-styles, mobile navigation, and feature illustrations. FAQs use native HTML
-accordions. The content remains readable if JavaScript is unavailable.
+`lp/index.html`, `lp/styles.css`, `lp/swarm.js`, and `lp/script.js` contain the page.
+It presents Revian as the intelligence layer for clinic operations; the WhatsApp agent
+is one section among several. It uses Revian's palette, logos and typeface: white and
+Mist ground with Ocean ink, one Ocean band, and an Ocean close and footer.
 
-Motion follows the reference page’s fade-and-slide entrances: staged hero content,
-scroll-triggered section headings and cards, sequential interface illustrations,
-feature-panel transitions, and hover feedback. Entrances run once. System reduced
-motion preferences disable these effects, including when changed during the visit.
-No animation library, continuous scroll handler, or autoplay carousel is required.
+Feature names, labels and the purchase profiles follow the product. Check a claim
+against the product before adding or changing it.
+
+The purchase-profile tones (`.rfm-*`) and the agent mascots (the `<symbol id="m-…">`
+shapes and their swatches) use the product's own colors and shapes, not the Revian
+palette. Keep them in step with the product.
+
+**The page is built at runtime.** `lp/swarm.js` moves named cursors that carry the
+agent mascots (read from `<template id="swarm-crew">`) and build each part as it
+scrolls in. Blocks marked `data-sw-block` are dragged out as a square frame with a
+live W × H label; this is the default. `data-sw-block="erase"` covers a block with a
+blackboard that an eraser wipes off, used on two large panels. Text marked
+`data-sw-text` streams in word by word, or with `mark` gets a highlighter pass line
+by line. The file header documents the markup. Elements wait at `opacity: 0`, not
+`clip-path`: Chrome's IntersectionObserver treats a fully clipped target as
+off-screen and it would never start. Without JavaScript, with
+`prefers-reduced-motion`, or if the script has not arrived within 3 s, the page shows
+complete. `?static` forces that finished state for screenshots and printing.
+
+The product panels are HTML illustrations, not screenshots: the Clientes overview with
+the profile map, the three-question checklist beside the nine profiles, return
+deadlines, the segment builder, the client record, the conversations dashboard, the
+atendimento console, the agent maker, the control toggle, the Giftback card, the
+systems hub and the FAQ conversations. Clinic, people, procedures, times and counts are fictional and each panel
+says so in its caption. They send nothing and collect nothing ("Copiar mensagem"
+writes the sample text to the clipboard). The page has no tracking, no third-party
+requests, and no testimonials.
+
+**Third-party logos.** `lp/assets/logos/` holds the vendor logos shown in the systems
+hub. They are the vendors' trademarks. A system without a file here is shown as
+text; to add one, save the file in this folder and swap the `<b>` in its `<li>` for
+an `<img>`.
+
+| File | Source |
+|---|---|
+| `belle-software.png` | bellesoftware.com.br |
+| `clinicorp.svg` | clinicorp.com |
+| `clinica-experts.svg` | clinicaexperts.com.br; a `viewBox` was added so it scales |
+| `belasis.png` | belasis.com.br |
+| `trinks.png` | trinks.com |
+| `avec.webp` | negocios.avec.app |
+| `gendo.svg` | gendo.app |
+| `feegow.svg` | feegowclinic.com.br; icon and wordmark |
+| `clinica-nas-nuvens.svg` | clinicanasnuvens.com.br |
+
+`lp/assets/` also holds the unmodified Liberation Sans files compressed to WOFF2, with
+their license, and the official Revian logos from Media Kit v2. The TTF fonts and
+`clinic-hero.jpg` there belonged to the earlier landing page and are no longer
+referenced. `lp/` is published whole by the deploy allowlist in
+`.github/workflows/pages.yml`.
 
 All demonstration buttons open Pedro's WhatsApp at `+55 11 99222-3817` with:
 
 > Olá, gostaria saber mais sobre a Revian para minha clínica
 
-LinkedIn is the only social-profile link: `https://www.linkedin.com/company/revian-ai/`.
-The page has no videos, embedded players, tracking scripts, or lead collection.
-The testimonial text, names, and clinics are placeholders supplied for this design;
-they are not evidence of real customer endorsements. Per the requested presentation,
-the page does not show the former placeholder labels.
-Lead follow-up, AI charting, and voice AI are marked **Em breve**, following the
-reference's feature availability labels. Review these labels as the offering evolves.
-
-## Brand and assets
-
-Official Ocean + Sage palette and unmodified SVG logos from Revian Media Kit v2:
-Ocean `#17232C`, Turquoise `#5EBAB2`, Sage `#8BC1A1`, Mist `#F0F5F4`, and Dark
-Turquoise `#2A6F69`. Liberation Sans is hosted locally; its license is included.
-
-`lp/assets/clinic-hero.jpg` is an original illustrative image created with the
-built-in image-generation tool on 2026-11-09 and optimized for web delivery.
-It does not depict an actual client, clinician, or testimonial author.
-
-Image prompt: an original editorial portrait of a fictional Brazilian aesthetics
-clinic professional in deep ocean blue scrubs, using a tablet in an airy clinic
-with mist white, sage, and light oak details; natural daylight, realistic skin
-texture, a relaxed smile, vertical 4:5 composition, negative space on the left
-for interface overlays, no text, logos, or watermark.
-
-## Local preview
-
-Run `python3 -m http.server 4176 --bind 127.0.0.1` from this directory and open
-`http://127.0.0.1:4176/lp/`. No package installation is required.
-
-Check desktop and narrow mobile widths, all seven feature controls, keyboard
-navigation, FAQ accordions, mobile menu and Escape, the exact WhatsApp message,
-local asset responses, and the unchanged homepage before publishing.
+Preview with `npm run preview` and open `http://127.0.0.1:4178/lp/`. Check desktop and
+a narrow mobile width, the mobile menu and Escape, the profile map and its
+Clientes/Valor vendido toggle, the checklist tabs, "Montar de novo", "Criar campanha"
+and "Exportar lista", "Copiar mensagem", the dashboard periods, the agent shape and
+color pickers, the "Assumir conversa" toggle, the systems hub at both widths, the FAQ,
+the exact WhatsApp message, and `?static`.
 
 ## UMC cardiology preview
 

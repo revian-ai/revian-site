@@ -1,135 +1,480 @@
-(() => {
-  "use strict";
-  document.documentElement.classList.add("js");
+/* Revian /lp/: cabeçalho, menu e as ilustrações vivas do produto.
+   Tudo aqui é demonstração com dados fictícios; nada é enviado. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  // ?static mostra tudo pronto, sem animar: útil para capturas e impressão.
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search);
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return [].slice.call((c || document).querySelectorAll(s)); }
+  function fmt(n) { return Math.round(n).toLocaleString('pt-BR'); }
 
-  const menu = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector("#navigation");
-  const closeMenu = () => {
-    menu.setAttribute("aria-expanded", "false");
-    menu.setAttribute("aria-label", "Abrir menu");
-    navigation.classList.remove("is-open");
-  };
-  menu.addEventListener("click", () => {
-    const expanded = menu.getAttribute("aria-expanded") !== "true";
-    menu.setAttribute("aria-expanded", String(expanded));
-    menu.setAttribute("aria-label", expanded ? "Fechar menu" : "Abrir menu");
-    navigation.classList.toggle("is-open", expanded);
+  // Conta de `from` até `to`; devolve uma função que cancela.
+  function count(el, from, to, dur) {
+    if (reduced) { el.textContent = fmt(to); return function () {}; }
+    var t0 = performance.now(), off = false;
+    (function frame(now) {
+      if (off) return;
+      var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4);
+      el.textContent = fmt(from + (to - from) * e);
+      if (t < 1) requestAnimationFrame(frame);
+    })(t0);
+    return function () { off = true; };
+  }
+
+  /* ── Cabeçalho e menu ───────────────────────────────────── */
+  var header = $('[data-header]');
+  function onScroll() { header.classList.toggle('is-stuck', window.scrollY > 12); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var toggle = $('[data-nav-toggle]');
+  function setNav(open) {
+    root.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.addEventListener('click', function () { setNav(!root.classList.contains('nav-open')); });
+  $$('[data-nav] a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && root.classList.contains('nav-open')) { setNav(false); toggle.focus(); }
   });
-  navigation.addEventListener("click", (event) => {
-    if (event.target.closest("a")) closeMenu();
-  });
-  document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      menu.getAttribute("aria-expanded") === "true"
-    ) {
-      closeMenu();
-      menu.focus();
+
+  /* ── Quando começar ─────────────────────────────────────── */
+  // Espera o bloco terminar de ser construído (sw:done) e avisa quando
+  // entra ou sai da tela, para as ilustrações não rodarem fora de vista.
+  function stage(el, onReady, onVisible) {
+    var ready = false, visible = false, started = false;
+    function check() {
+      if (ready && visible && !started) { started = true; onReady(); }
     }
-  });
-  window.matchMedia("(max-width: 760px)").addEventListener("change", closeMenu);
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (onVisible) onVisible(visible);
+      check();
+    }, { threshold: 0.2 }).observe(el);
 
-  const features = [...document.querySelectorAll(".feature-item")];
-  const panels = [...document.querySelectorAll(".feature-panel")];
-  const selectFeature = (selected) => {
-    features.forEach((feature, index) => {
-      feature.open = index === selected;
-      panels[index].hidden = index !== selected;
-    });
+    var host = el.closest('[data-sw-block], [data-sw-text]');
+    function go() { ready = true; check(); }
+    if (root.classList.contains('swarm') && host && !host.classList.contains('sw-done')) {
+      host.addEventListener('sw:done', go, { once: true });
+      setTimeout(function () { if (!root.classList.contains('swarm')) go(); }, 3400);
+    } else go();
+  }
+
+  /* ── Visão geral: perfis de compra ──────────────────────── */
+  // Textos dos perfis como aparecem no produto.
+  var PROFILES = {
+    champions: ['Vêm sempre, gastam bem e compraram recentemente.', 'Agradecer a confiança, ouvir a experiência e ajudar a organizar a próxima visita. Atendimento recente pede acompanhamento.', 'Uma abordagem e uma retomada após 7 dias; depois, pausar por 30 dias.', 'Desconto automático ou tratar quem acabou de comparecer como cliente perdido.'],
+    loyal: ['Vêm sempre e compraram recentemente.', 'Reconhecer a relação com a clínica, perguntar sobre a experiência e facilitar o agendamento.', 'Uma abordagem e uma retomada após 7 dias; depois, pausar por 30 dias.', 'Desconto indiscriminado ou convite duplicado a quem já tem agendamento.'],
+    promising: ['Já voltaram mais de uma vez e compraram recentemente; podem virar frequentes.', 'Ouvir a experiência e ajudar a planejar a próxima visita conforme a necessidade atual.', 'Uma abordagem e uma retomada após 7 dias; depois, pausar por 30 dias.', 'Pressionar por procedimentos ou sugerir necessidade clínica pela classificação.'],
+    one_time_recent: ['Uma compra no último ano, feita recentemente.', 'Acompanhar a experiência quando houver realização confirmada; se houver somente compra, esclarecer os próximos passos.', 'Uma abordagem e uma retomada após 5 dias; depois, pausar por 30 dias.', 'Chamar de primeira compra da vida: o histórico tem cobertura limitada.'],
+    middle: ['Faz um tempo que não compram; ainda é fácil trazer de volta.', 'Perguntar sobre a experiência quando houver atendimento confirmado e oferecer apoio para planejar uma visita.', 'Uma abordagem e uma retomada após 7 dias; depois, pausar por 30 dias.', 'Usar rótulos de análise na conversa com a pessoa.'],
+    high_value_at_risk: ['Estão entre os que mais gastaram, mas faz bastante tempo que não compram.', 'Contato individual; perguntar como a pessoa está e entender o interesse atual. Conferir atendimentos recentes antes de falar em afastamento.', 'Uma abordagem e uma retomada após 5 dias; depois, pausar por 30 dias.', 'Mencionar o valor gasto ou presumir insatisfação e abandono de tratamento.'],
+    repeat_at_risk: ['Compraram várias vezes, mas faz bastante tempo que não compram.', 'Contato curto, reconhecendo a relação. Perguntar se há alguma dificuldade ou dúvida em que a equipe possa ajudar.', 'Uma abordagem e uma retomada após 5 dias; depois, pausar por 30 dias.', 'Inferir perda definitiva do cliente apenas pela recência de compra.'],
+    one_time_old: ['Uma compra no último ano, já faz bastante tempo.', 'Retomar a conversa e oferecer ajuda. Se responder, perguntar o que faria sentido para uma próxima visita.', 'Uma abordagem e uma retomada após 7 dias; depois, pausar por 60 dias.', 'Sequências longas, urgência fictícia ou presumir abandono de tratamento.'],
+    no_purchases: ['Cadastrados sem compra nos últimos 12 meses; podem ter comprado antes.', 'Conferir relacionamento, atendimentos e autorização de contato. Ausência de compra na janela não prova que seja novo cliente.', 'Pequeno piloto após revisar o cadastro; uma retomada em 7 dias e pausa de 60 dias sem resposta.', 'Abordar toda a base de uma vez ou chamar essas pessoas de clientes perdidos.']
   };
-  features.forEach((feature, index) => {
-    const summary = feature.querySelector("summary");
-    summary.setAttribute("aria-controls", panels[index].id);
-    summary.id = `feature-label-${index}`;
-    panels[index].setAttribute("role", "region");
-    panels[index].setAttribute("aria-labelledby", summary.id);
-    summary.addEventListener("click", (event) => {
-      event.preventDefault();
-      selectFeature(index);
-    });
-  });
+  (function () {
+    var box = $('[data-overview]');
+    if (!box) return;
+    var tiles = $$('.tm', box), side = $('.ov-side', box);
+    var out = { name: $('[data-ov-name]', box), desc: $('[data-ov-desc]', box), action: $('[data-ov-action]', box), cadence: $('[data-ov-cadence]', box), avoid: $('[data-ov-avoid]', box) };
+    var TOUR = ['champions', 'middle', 'one_time_recent', 'repeat_at_risk', 'promising', 'high_value_at_risk'];
+    var at = TOUR.length - 1, touched = false, visible = false, timer = 0;
 
-  // Motion is progressive enhancement; unsupported browsers keep visible content.
-  if (!("IntersectionObserver" in window)) return;
-
-  const root = document.documentElement;
-  const motionPreference = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  );
-  const reveals = [];
-  const prepareReveal = (element, direction = "up", delay = 0) => {
-    element.classList.add("motion-reveal");
-    element.dataset.reveal = direction;
-    element.style.setProperty("--motion-delay", `${delay}ms`);
-    reveals.push(element);
-  };
-  document.querySelectorAll(".hero-copy > *").forEach((element, index) => {
-    prepareReveal(element, "up", index * 100);
-  });
-  prepareReveal(document.querySelector(".photo-frame"), "right", 100);
-  prepareReveal(document.querySelector(".appointment-card"), "up", 320);
-  prepareReveal(document.querySelector(".hero-chat"), "up", 490);
-  document.querySelectorAll(".section-heading").forEach((element) => {
-    prepareReveal(element, "down");
-  });
-  features.forEach((element, index) =>
-    prepareReveal(element, "up", index * 55),
-  );
-  prepareReveal(document.querySelector(".feature-stage"), "up", 120);
-  document.querySelectorAll(".quote-card").forEach((element, index) => {
-    prepareReveal(element, "up", index * 130);
-  });
-  document.querySelectorAll(".detail-row").forEach((row) => {
-    prepareReveal(row.querySelector(".detail-copy"));
-    prepareReveal(row.querySelector(".detail-visual"), "up", 120);
-  });
-  document
-    .querySelectorAll(
-      ".section-action, .faq-intro, .faq-list, .closing-inner > *, .footer-top > *",
-    )
-    .forEach((element) => prepareReveal(element));
-
-  const reveal = (element) => element.classList.add("is-visible");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        reveal(entry.target);
-        observer.unobserve(entry.target);
+    function select(id) {
+      var p = PROFILES[id];
+      if (!p) return;
+      tiles.forEach(function (t) {
+        var on = t.getAttribute('data-id') === id;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-pressed', String(on));
+        if (on) out.name.textContent = $('b', t).textContent;
       });
-    },
-    { threshold: 0.08, rootMargin: "0px 0px -28px 0px" },
-  );
+      out.desc.textContent = p[0];
+      out.action.textContent = p[1];
+      out.cadence.textContent = p[2];
+      out.avoid.textContent = p[3];
+      side.classList.remove('is-swap');
+      void side.offsetWidth;
+      side.classList.add('is-swap');
+    }
+    tiles.forEach(function (t) {
+      t.addEventListener('click', function () {
+        touched = true;
+        clearInterval(timer);
+        select(t.getAttribute('data-id'));
+      });
+    });
+    $$('[data-ov-mode]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mode = b.getAttribute('data-ov-mode');
+        $$('[data-ov-mode]', box).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        tiles.forEach(function (t) { $('span', t).textContent = t.getAttribute('data-' + mode); });
+      });
+    });
+    if (reduced) return;
+    stage(box, function () {
+      timer = setInterval(function () {
+        if (touched || !visible) return;
+        at = (at + 1) % TOUR.length;
+        select(TOUR[at]);
+      }, 4200);
+    }, function (v) { visible = v; });
+  })();
 
-  const syncMotion = () => {
-    observer.disconnect();
-    root.classList.toggle("motion-enabled", !motionPreference.matches);
-    if (motionPreference.matches) {
-      reveals.forEach(reveal);
+  /* ── Três perguntas, um perfil ──────────────────────────── */
+  (function () {
+    var box = $('[data-reader]');
+    if (!box) return;
+    var TONE = { champions: 'green', one_time_recent: 'blue', high_value_at_risk: 'rose', middle: 'sand' };
+    var CLIENTS = [
+      { id: 'champions', name: 'Melhores clientes', r: 'Última compra há 12 dias.', f: '6 compras no último ano.', m: 'R$ 4.200 no último ano, após descontos.' },
+      { id: 'one_time_recent', name: 'Vieram uma vez, recentemente', r: 'Última compra há 9 dias.', f: '1 compra no último ano.', m: 'R$ 220 no último ano, após descontos.' },
+      { id: 'high_value_at_risk', name: 'Gastavam bem e sumiram', r: 'Última compra há 7 meses.', f: '5 compras no último ano.', m: 'R$ 3.900 no último ano, após descontos.' },
+      { id: 'middle', name: 'Esfriando', r: 'Última compra há 4 meses.', f: '2 compras no último ano.', m: 'R$ 540 no último ano, após descontos.' }
+    ];
+    var tabs = $$('[data-reader-tab]', box), rows = $$('.checks li', box), out = $('[data-reader-out]', box);
+    var cell = { r: $('[data-reader-r]', box), f: $('[data-reader-f]', box), m: $('[data-reader-m]', box) };
+    var name = $('[data-reader-name]', box), action = $('[data-reader-action]', box);
+    var list = $$('[data-profile-list] li');
+    var run = 0, at = 0, touched = false, visible = false;
+
+    function firstSentence(text) {
+      var end = text.indexOf('. ');
+      return end < 0 ? text : text.slice(0, end + 1);
+    }
+    function result(c) {
+      out.className = 'reader-out rfm-' + TONE[c.id] + ' is-in';
+      name.textContent = c.name;
+      action.textContent = firstSentence(PROFILES[c.id][1]);
+      list.forEach(function (li) { li.classList.toggle('is-on', li.getAttribute('data-id') === c.id); });
+    }
+    function show(n, instant) {
+      var id = ++run, c = CLIENTS[n];
+      at = n;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === n)); });
+      cell.r.textContent = c.r; cell.f.textContent = c.f; cell.m.textContent = c.m;
+      if (instant) { rows.forEach(function (li) { li.classList.add('is-done'); }); result(c); return; }
+      rows.forEach(function (li) { li.classList.remove('is-done'); });
+      out.classList.remove('is-in');
+      list.forEach(function (li) { li.classList.remove('is-on'); });
+      rows.forEach(function (li, k) {
+        setTimeout(function () { if (id === run) li.classList.add('is-done'); }, 450 + k * 650);
+      });
+      setTimeout(function () { if (id === run) result(c); }, 450 + rows.length * 650);
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { touched = true; show(k, reduced); });
+    });
+    if (reduced) return;
+    stage(box, function () {
+      show(0);
+      setInterval(function () {
+        if (!touched && visible) show((at + 1) % CLIENTS.length);
+      }, 6200);
+    }, function (v) { visible = v; });
+  })();
+
+  /* ── Criar agente: forma e cor ──────────────────────────── */
+  (function () {
+    var box = $('[data-maker]');
+    if (!box) return;
+    var shapes = $$('[data-shape]', box), colors = $$('[data-color]', box);
+    var faces = [$('[data-maker-face] .mascot', box), $('[data-team-face] .mascot')];
+    var steps = $$('[data-maker-steps] li', box);
+    var shape = 'capsula', color = '#5086F5';
+    function paint() {
+      var sym = document.getElementById('m-' + shape);
+      faces.forEach(function (svg) {
+        if (!svg || !sym) return;
+        svg.innerHTML = sym.innerHTML;
+        svg.style.color = color;
+      });
+      box.style.setProperty('--pick', color);
+      shapes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-shape') === shape)); });
+      colors.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-color') === color)); });
+    }
+    shapes.forEach(function (b) { b.addEventListener('click', function () { shape = b.getAttribute('data-shape'); paint(); }); });
+    colors.forEach(function (b) { b.addEventListener('click', function () { color = b.getAttribute('data-color'); paint(); }); });
+    paint();
+    if (reduced) return;
+    steps.forEach(function (li) { li.classList.remove('is-done'); });
+    stage(box, function () {
+      steps.forEach(function (li, k) {
+        setTimeout(function () { li.classList.add('is-done'); }, 500 + k * 700);
+      });
+    });
+  })();
+
+  /* ── Prazos de retorno ──────────────────────────────────── */
+  $$('[data-proc]').forEach(function (box) {
+    if (reduced) { box.classList.add('is-live'); return; }
+    stage(box, function () { box.classList.add('is-live'); });
+  });
+
+  /* ── Segmentação montada bloco a bloco ──────────────────── */
+  (function () {
+    var box = $('[data-seg]');
+    if (!box) return;
+    var text = $('[data-seg-text]', box), nodes = $$('.seg-node', box);
+    var note = $('[data-seg-note]', box), exportLabel = $('[data-seg-export] span', box);
+    var full = text.textContent, noteText = note.textContent, run = 0;
+    text.setAttribute('aria-label', full);
+
+    var channels = $('.channels', box);
+    $('[data-seg-campaign]', box).addEventListener('click', function () {
+      channels.classList.add('is-on');
+      note.textContent = 'Escolha o canal: WhatsApp, SMS, e-mail ou push. Nesta ilustração nada é enviado.';
+      setTimeout(function () { channels.classList.remove('is-on'); note.textContent = noteText; }, 3600);
+    });
+    $('[data-seg-export]', box).addEventListener('click', function () {
+      exportLabel.textContent = 'Lista exportada';
+      note.textContent = 'Nesta ilustração nenhum arquivo é gerado.';
+      setTimeout(function () { exportLabel.textContent = 'Exportar lista'; note.textContent = noteText; }, 2600);
+    });
+
+    function play() {
+      var id = ++run, n = 0, prev = 0;
+      function later(fn, ms) { setTimeout(function () { if (id === run) fn(); }, ms); }
+      box.classList.remove('is-done');
+      box.classList.add('is-running');
+      nodes.forEach(function (li) { li.classList.remove('is-in'); });
+      text.textContent = '';
+      (function type() {
+        if (id !== run) return;
+        text.textContent = full.slice(0, ++n);
+        if (n < full.length) setTimeout(type, 22 + Math.random() * 38);
+        else later(function () { step(0); }, 450);
+      })();
+      function step(i) {
+        if (i >= nodes.length) {
+          box.classList.remove('is-running');
+          box.classList.add('is-done');
+          return;
+        }
+        var li = nodes[i], to = +li.getAttribute('data-n');
+        li.classList.add('is-in');
+        count($('[data-seg-n]', li), i ? prev : 0, to, 620);
+        prev = to;
+        later(function () { step(i + 1); }, 700);
+      }
+    }
+
+    $('[data-seg-btn]', box).addEventListener('click', play);
+    if (reduced) return;
+    box.classList.remove('is-done');
+    nodes.forEach(function (li) { li.classList.remove('is-in'); });
+    text.textContent = '';
+    stage(box, play);
+  })();
+
+  /* ── Ficha: mensagem sugerida ───────────────────────────── */
+  (function () {
+    var box = $('[data-ficha]');
+    if (!box) return;
+    var text = $('[data-ficha-text]', box), btn = $('[data-ficha-copy]', box), label = $('span', btn);
+    var full = text.textContent;
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).catch(function () {});
+      label.textContent = 'Copiada';
+      setTimeout(function () { label.textContent = 'Copiar mensagem'; }, 1800);
+    });
+    if (reduced) return;
+    stage(box, function () {
+      var words = full.split(' '), w = 0;
+      text.textContent = '';
+      (function tick() {
+        text.textContent = words.slice(0, ++w).join(' ');
+        if (w < words.length) setTimeout(tick, 40 + Math.random() * 50);
+      })();
+    });
+  })();
+
+  /* ── Painel das conversas ───────────────────────────────── */
+  (function () {
+    var box = $('[data-dash]');
+    if (!box) return;
+    var DATA = {
+      today: { k: { in: 286, out: 279, book: 34, sale: 15 }, topics: [88, 61, 79, 30, 14], lift: 0.86 },
+      week: { k: { in: 1842, out: 1796, book: 214, sale: 97 }, topics: [92, 74, 66, 38, 21], lift: 1 },
+      month: { k: { in: 7615, out: 7402, book: 861, sale: 388 }, topics: [85, 80, 58, 44, 26], lift: 0.93 }
+    };
+    // Ritmo por hora: a clínica abre das 8h às 19h, mas a conversa não para.
+    var RHYTHM = [10, 6, 4, 3, 3, 5, 12, 24, 48, 70, 86, 92, 74, 66, 80, 88, 78, 64, 52, 44, 40, 34, 26, 16];
+    var bars = $('[data-dash-bars]', box), topics = $$('[data-dash-topics] i', box);
+    var kpis = $$('[data-dash-k]', box), tabs = $$('[data-dash-tab]', box);
+    var shown = { in: 0, out: 0, book: 0, sale: 0 }, stops = [];
+    RHYTHM.forEach(function (v, h) {
+      var b = document.createElement('i');
+      b.style.setProperty('--i', h);
+      if (h < 8 || h >= 19) b.className = 'is-off';
+      bars.appendChild(b);
+    });
+
+    function set(period) {
+      var d = DATA[period];
+      stops.forEach(function (stop) { stop(); });
+      stops = kpis.map(function (el) {
+        var key = el.getAttribute('data-dash-k'), from = shown[key];
+        shown[key] = d.k[key];
+        return count(el, from, d.k[key], 900);
+      });
+      $$('i', bars).forEach(function (b, h) {
+        var wobble = 0.9 + ((h * 7 + period.length * 3) % 5) / 25;
+        b.style.setProperty('--h', Math.min(1, RHYTHM[h] / 100 * d.lift * wobble).toFixed(3));
+      });
+      topics.forEach(function (bar, n) { bar.style.setProperty('--w', (d.topics[n] / 100).toFixed(2)); });
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-dash-tab') === period)); });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { set(t.getAttribute('data-dash-tab')); });
+    });
+    if (reduced) { box.classList.add('is-live'); set('week'); return; }
+    kpis.forEach(function (el) { el.textContent = '0'; });
+    stage(box, function () { box.classList.add('is-live'); set('week'); });
+  })();
+
+  /* ── Perguntas: uma conversa com o agente de cada assunto ─ */
+  (function () {
+    var box = $('[data-chatfaq]');
+    if (!box) return;
+    var items = $$('.cf-list li', box), pane = $('[data-cf-pane]', box);
+    var face = $('[data-cf-face]', box), name = $('[data-cf-name]', box), role = $('[data-cf-role]', box);
+    var q = $('[data-cf-q]', box), a = $('[data-cf-a]', box), thread = $('.cf-thread', box);
+    var small = window.matchMedia('(max-width: 860px)');
+    var run = 0, current = -1;
+
+    function place(li) {
+      // no celular a conversa abre logo abaixo da pergunta escolhida
+      if (small.matches) li.appendChild(pane);
+      else if (pane.parentNode !== box) box.appendChild(pane);
+    }
+    function show(n, instant) {
+      var id = ++run, li = items[n];
+      var answer = $('.cf-answer', li).textContent, sym = document.getElementById('m-' + li.getAttribute('data-shape'));
+      current = n;
+      items.forEach(function (x, k) { $('button', x).setAttribute('aria-selected', String(k === n)); });
+      place(li);
+      if (sym) face.innerHTML = sym.innerHTML;
+      face.style.color = li.getAttribute('data-color');
+      name.textContent = li.getAttribute('data-name');
+      role.textContent = li.getAttribute('data-role');
+      $$('.typing', thread).forEach(function (t) { t.remove(); });
+      q.textContent = $('b', li).textContent;
+      q.classList.remove('is-in');
+      a.classList.remove('is-in');
+      if (instant) { a.textContent = answer; return; }
+      a.textContent = '';
+      void q.offsetWidth;
+      q.classList.add('is-in');
+      var typing = document.createElement('p');
+      typing.className = 'msg out typing is-in';
+      typing.innerHTML = '<i></i><i></i><i></i>';
+      setTimeout(function () { if (id === run) thread.insertBefore(typing, a); }, 350);
+      setTimeout(function () {
+        if (id !== run) return;
+        typing.remove();
+        var words = answer.split(' '), w = 0;
+        a.classList.add('is-in');
+        (function tick() {
+          if (id !== run) return;
+          a.textContent = words.slice(0, ++w).join(' ');
+          if (w < words.length) setTimeout(tick, 22 + Math.random() * 30);
+        })();
+      }, 1150);
+    }
+    items.forEach(function (li, n) {
+      $('button', li).addEventListener('click', function () { show(n, reduced); });
+    });
+    small.addEventListener('change', function () { if (current >= 0) place(items[current]); });
+    if (reduced) { show(0, true); return; }
+    stage(box, function () { show(0); });
+  })();
+
+  /* ── Conversas do atendimento ───────────────────────────── */
+  $$('[data-thread]').forEach(function (el) {
+    var msgs = $$('[data-msg]', el);
+    var texts = msgs.map(function (m) { return m.hasAttribute('data-type') ? m.textContent : null; });
+    var fires = msgs.map(function (m) { return m.getAttribute('data-fire'); }).filter(Boolean);
+    var host = el.closest('[data-console]') || el;
+    var loop = +el.getAttribute('data-loop') || 0;
+    var run = 0, visible = false, waiting = false;
+
+    if (reduced) {
+      msgs.forEach(function (m) { m.classList.add('is-in'); });
+      fires.forEach(function (c) { host.classList.add(c); });
       return;
     }
-    reveals
-      .filter((element) => !element.classList.contains("is-visible"))
-      .forEach((element) => observer.observe(element));
-  };
-  syncMotion();
-  motionPreference.addEventListener("change", syncMotion);
 
-  // Keyboard navigation must never leave a focused control visually hidden.
-  document.addEventListener("focusin", (event) => {
-    const element = event.target.closest(".motion-reveal");
-    if (element) {
-      reveal(element);
-      observer.unobserve(element);
+    function reset() {
+      msgs.forEach(function (m, i) {
+        m.classList.remove('is-in');
+        if (texts[i] != null) m.textContent = texts[i];
+      });
+      $$('.typing', el).forEach(function (t) { t.remove(); });
+      fires.forEach(function (c) { host.classList.remove(c); });
     }
+
+    function play() {
+      var id = ++run, i = 0;
+      waiting = false;
+      reset();
+      function later(fn, ms) { setTimeout(function () { if (id === run) fn(); }, ms); }
+      function landed(m) {
+        var c = m.getAttribute('data-fire');
+        if (c) host.classList.add(c);
+      }
+      function next() {
+        if (i >= msgs.length) {
+          if (loop) later(function () { if (visible) play(); else waiting = true; }, loop);
+          return;
+        }
+        var m = msgs[i], text = texts[i];
+        i++;
+        if (text == null) {
+          later(function () { m.classList.add('is-in'); landed(m); next(); }, +m.getAttribute('data-wait') || 650);
+          return;
+        }
+        var typing = document.createElement('p');
+        typing.className = 'msg out typing is-in';
+        typing.innerHTML = '<i></i><i></i><i></i>';
+        later(function () {
+          el.insertBefore(typing, m);
+          later(function () {
+            typing.remove();
+            var words = text.split(' '), w = 0;
+            m.textContent = '';
+            m.classList.add('is-in');
+            (function tick() {
+              if (id !== run) return;
+              m.textContent = words.slice(0, ++w).join(' ');
+              if (w < words.length) setTimeout(tick, 45 + Math.random() * 55);
+              else { landed(m); later(next, 520); }
+            })();
+          }, 1050);
+        }, 420);
+      }
+      next();
+    }
+
+    stage(el, play, function (v) {
+      visible = v;
+      if (v && waiting) play();
+    });
   });
 
-  const header = document.querySelector(".site-header");
-  const headerObserver = new IntersectionObserver(
-    ([entry]) => {
-      header.classList.toggle("has-scrolled", !entry.isIntersecting);
-    },
-    { rootMargin: "-90px 0px 0px 0px" },
-  );
-  headerObserver.observe(document.querySelector(".hero"));
+  /* ── Controle: assumir e devolver a conversa ────────────── */
+  (function () {
+    var box = $('[data-control]');
+    if (!box) return;
+    var btn = $('[data-control-btn]', box), title = $('[data-control-title]', box), sub = $('[data-control-sub]', box);
+    btn.addEventListener('click', function () {
+      var paused = box.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.textContent = paused ? 'Devolver à Revian' : 'Assumir conversa';
+      title.textContent = paused ? 'A equipe está atendendo' : 'A Revian está atendendo';
+      sub.textContent = paused ? 'Respostas automáticas em pausa' : 'Respostas automáticas ativas';
+    });
+  })();
 })();
