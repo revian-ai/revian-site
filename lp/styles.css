@@ -558,15 +558,38 @@ a:hover > .more .ico { transform: translateX(4px); }
   .hub-nodes li, .hub-nodes li:hover { position: static; transform: none; min-width: 0; white-space: normal; text-align: center; padding: 14px 10px; font-size: .93rem; }
 }
 
-/* FAQ */
-.faq { display: grid; gap: 10px; }
-.faq details { border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); transition: border-color .3s; }
-.faq details[open] { border-color: var(--ink); }
-.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; font-weight: 700; cursor: pointer; list-style: none; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary .ico { font-size: 1.2rem; color: var(--accent-ink); transition: transform .35s var(--ease); }
-.faq details[open] summary .ico { transform: rotate(180deg); }
-.faq details p { padding: 0 20px 20px; color: var(--muted); max-width: 68ch; }
+/* FAQ as conversations: one per question, each with its agent */
+.chatfaq { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); max-width: 1080px; margin-inline: auto; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow); overflow: hidden; text-align: left; }
+.cf-list { display: flex; flex-direction: column; padding: 10px; background: var(--well); border-right: 1px solid var(--line); }
+.cf-list button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border-radius: 14px; text-align: left; transition: background .2s, box-shadow .2s; }
+.cf-list .mascot { width: 34px; height: 34px; }
+.cf-list span { display: grid; gap: 1px; min-width: 0; }
+.cf-list b { font-size: .93rem; line-height: 1.3; }
+.cf-list em { font-size: .76rem; color: var(--faint); }
+.cf-list button:hover { background: rgba(255, 255, 255, .7); }
+.cf-list button[aria-selected="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(23, 35, 44, .16); }
+.cf-answer { padding: 0 12px 12px 58px; color: var(--muted); font-size: .93rem; }
+.js .cf-answer { display: none; }
+.cf-pane { display: flex; flex-direction: column; min-width: 0; min-height: 420px; }
+html:not(.js) .cf-pane { display: none; }
+html:not(.js) .chatfaq { grid-template-columns: 1fr; }
+.cf-head { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.cf-head .mascot { width: 40px; height: 40px; transition: color .3s; }
+.cf-head div { display: grid; margin-right: auto; }
+.cf-head span { font-size: .8rem; color: var(--faint); }
+.cf-thread { display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; flex: 1; }
+.cf-thread .msg { max-width: 92%; font-size: .98rem; line-height: 1.5; }
+.cf-thread .msg.in { align-self: flex-end; background: var(--ocean); color: #fff; border-radius: 16px 16px 5px 16px; font-weight: 700; }
+.cf-thread .msg.out { align-self: flex-start; background: var(--well); border: 0; border-radius: 16px 16px 16px 5px; }
+.cf-thread .msg:empty { display: none; }
+.cf-thread .msg.typing { display: inline-flex; }
+.cf-thread .is-in { animation: msg-in .4s var(--ease) both; }
+@media (max-width: 860px) {
+  .chatfaq { grid-template-columns: 1fr; }
+  .cf-list { border-right: 0; }
+  .cf-pane { min-height: 0; margin: 4px 0 8px; border-radius: 16px; background: var(--surface); box-shadow: 0 1px 4px rgba(23, 35, 44, .16); }
+  .cf-thread { padding: 16px 14px; }
+}
 
 /* Close */
 .cta { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 60px); border-radius: clamp(24px, 4vw, 40px); }

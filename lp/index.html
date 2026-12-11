@@ -20,9 +20,9 @@
   <link rel="preload" href="./assets/LiberationSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/LiberationSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function(d){var r=d.documentElement;r.classList.add('js');try{if(!/[?&]static\b/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window&&window.requestAnimationFrame){r.classList.add('swarm');setTimeout(function(){if(!window.__swarm)r.classList.remove('swarm')},3000)}}catch(e){}})(document)</script>
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
   <script src="./swarm.js?v=4" defer></script>
-  <script src="./script.js?v=4" defer></script>
+  <script src="./script.js?v=5" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -557,22 +557,35 @@
 </section>
 
 <section class="section" id="perguntas" data-swarm>
-  <div class="wrap narrow">
+  <div class="wrap">
     <header class="head" data-sw-text>
       <h2 class="title">Perguntas</h2>
-      <p class="lead">O que as clínicas perguntam antes de começar.</p>
+      <p class="lead">O que as clínicas perguntam antes de começar, respondido pelo agente que cuida de cada assunto.</p>
     </header>
-    <div class="faq" data-sw-text>
-      <details open><summary>O que é a camada de inteligência?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>A Revian se conecta ao sistema da clínica e, todo dia, organiza vendas, procedimentos e clientes em perfis de compra, segmentações e prazos de retorno. O atendimento no WhatsApp é opcional e usa as mesmas informações.</p></details>
-      <details><summary>De onde vêm os dados?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Do sistema de gestão que a clínica já usa. Hoje a Revian lê dados do Belle, do Clinicorp e do Clínica Experts. Se sua clínica usa outro sistema, fale com a gente para avaliar a disponibilidade antes da contratação.</p></details>
-      <details><summary>O que são os perfis de compra?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>São nove grupos definidos por há quanto tempo o cliente comprou, quantas vezes e quanto, nos últimos 365 dias. Cada perfil traz uma sugestão de abordagem, quando retomar o contato e cuidados na conversa. A classificação descreve o histórico de compras; não é uma avaliação clínica.</p></details>
-      <details><summary>A Revian envia mensagens sozinha para a minha base?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Não. A mensagem sugerida na ficha é para a equipe copiar e enviar. O envio de campanhas pela plataforma está em desenvolvimento.</p></details>
-      <details><summary>Preciso usar o atendimento no WhatsApp para ter as análises?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Não. A área de Clientes funciona sozinha, a partir dos dados do seu sistema. O painel das conversas acompanha as clínicas que usam o atendimento da Revian.</p></details>
-      <details><summary>O atendimento pode ter o jeito da minha marca?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Sim. O tom de voz, as informações sobre serviços e as orientações de atendimento são definidos com a clínica. Assim, a comunicação fica alinhada ao cuidado que sua equipe já oferece.</p></details>
-      <details><summary>A Revian pode agendar diretamente?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Com a integração de agenda configurada, a Revian consulta horários disponíveis e registra o agendamento após a confirmação do cliente. A disponibilidade depende dos profissionais, serviços e recursos da clínica.</p></details>
-      <details><summary>O que acontece quando a IA não sabe responder?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>A conversa é encaminhada à equipe quando falta informação ou quando a situação exige atendimento humano. As regras de encaminhamento são definidas para a operação da clínica.</p></details>
-      <details><summary>Minha equipe pode assumir uma conversa?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Sim. A equipe pode intervir no atendimento. A automação respeita a pausa humana para que o cliente tenha uma conversa contínua com quem está atendendo.</p></details>
-      <details><summary>Como o Giftback incentiva o retorno?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>O Giftback oferece um benefício para uma próxima visita, com validade e condições definidas pela clínica. A Revian conecta esse incentivo à conversa e verifica as regras antes de aplicá-lo.</p></details>
+    <div class="chatfaq" data-chatfaq data-sw-block>
+      <ul class="cf-list" role="tablist" aria-label="Perguntas">
+        <li data-name="Dados" data-role="Inteligência da clínica" data-shape="diamante" data-color="#81C982"><button type="button" role="tab" aria-selected="true" data-cf-tab><svg class="mascot" viewBox="0 0 100 100" style="color:#81C982" aria-hidden="true"><use href="#m-diamante"/></svg><span><b>O que é a camada de inteligência?</b><em>Dados · Inteligência da clínica</em></span></button><p class="cf-answer">A Revian se conecta ao sistema da clínica e, todo dia, organiza vendas, procedimentos e clientes em perfis de compra, segmentações e prazos de retorno. O atendimento no WhatsApp é opcional e usa as mesmas informações.</p></li>
+        <li data-name="Dados" data-role="Inteligência da clínica" data-shape="diamante" data-color="#81C982"><button type="button" role="tab" aria-selected="false" data-cf-tab><svg class="mascot" viewBox="0 0 100 100" style="color:#81C982" aria-hidden="true"><use href="#m-diamante"/></svg><span><b>De onde vêm os dados?</b><em>Dados · Inteligência da clínica</em></span></button><p class="cf-answer">Do sistema de gestão que a clínica já usa. Hoje a Revian lê dados do Belle, do Clinicorp e do Clínica Experts. Se sua clínica usa outro sistema, fale com a gente para avaliar a disponibilidade antes da contratação.</p></li>
+        <li data-name="Clientes" data-role="Perfis e segmentações" data-shape="capsula" data-color="#5086F5"><button type="button" role="tab" aria-selected="false" data-cf-tab><svg class="mascot" viewBox="0 0 100 100" style="color:#5086F5" aria-hidden="true"><use href="#m-capsula"/></svg><span><b>O que são os perfis de compra?</b><em>Clientes · Perfis e segmentações</em></span></button><p class="cf-answer">São nove grupos definidos por há quanto tempo o cliente comprou, quantas vezes e quanto, nos últimos 365 dias. Cada perfil traz uma sugestão de abordagem, quando retomar o contato e cuidados na conversa. A classificação descreve o histórico de compras; não é uma avaliação clínica.</p></li>
+        <li data-name="Clientes" data-role="Perfis e segmentações" data-shape="capsula" data-color="#5086F5"><button type="button" role="tab" aria-selected="false" data-cf-tab><svg class="mascot" viewBox="0 0 100 100" style="color:#5086F5" aria-hidden="true"><use href="#m-capsula"/></svg><span><b>A Revian envia mensagens sozinha para a minha base?</b><em>Clientes · Perfis e segmentações</em></span></button><p class="cf-answer">Não. A mensagem sugerida na ficha é para a equipe copiar e enviar. O envio de campanhas pela plataforma está em desenvolvimento.</p></li>
+        <li data-name="Clientes" data-role="Perfis e segmentações" data-shape="capsula" data-color="#5086F5"><button type="button" role="tab" aria-selected="false" data-cf-tab><svg class="mascot" viewBox="0 0 100 100" style="color:#5086F5" aria-hidden="true"><use href="#m-capsula"/></svg><span><b>Preciso usar o atendimento no WhatsApp para ter as análises?</b><em>Clientes · Perfis e segmentações</em></span></button><p class="cf-answer">Não. A área de Clientes funciona sozinha, a partir dos dados do seu sistema. O painel das conversas acompanha as clínicas que usam o atendimento da Revian.</p></li>
+        <li data-name="Clara" data-role="Atendimento no WhatsApp" data-shape="gota" data-color="#55BDAE"><button type="button" role="tab" aria-selected="false" data-cf-tab><svg class="mascot" viewBox="0 0 100 100" style="color:#55BDAE" aria-hidden="true"><use href="#m-gota"/></svg><span><b>O atendimento pode ter o jeito da minha marca?</b><em>Clara · Atendimento no WhatsApp</em></span></button><p class="cf-answer">Sim. O tom de voz, as informações sobre serviços e as orientações de atendimento são definidos com a clínica. Assim, a comunicação fica alinhada ao cuidado que sua equipe já oferece.</p></li>
+        <li data-name="Agenda" data-role="Horários e agendamentos" data-shape="bola" data-color="#EF83AD"><button type="button" role="tab" aria-selected="false" data-cf-tab><svg class="mascot" viewBox="0 0 100 100" style="color:#EF83AD" aria-hidden="true"><use href="#m-bola"/></svg><span><b>A Revian pode agendar diretamente?</b><em>Agenda · Horários e agendamentos</em></span></button><p class="cf-answer">Com a integração de agenda configurada, a Revian consulta horários disponíveis e registra o agendamento após a confirmação do cliente. A disponibilidade depende dos profissionais, serviços e recursos da clínica.</p></li>
+        <li data-name="Clara" data-role="Atendimento no WhatsApp" data-shape="gota" data-color="#55BDAE"><button type="button" role="tab" aria-selected="false" data-cf-tab><svg class="mascot" viewBox="0 0 100 100" style="color:#55BDAE" aria-hidden="true"><use href="#m-gota"/></svg><span><b>O que acontece quando a IA não sabe responder?</b><em>Clara · Atendimento no WhatsApp</em></span></button><p class="cf-answer">A conversa é encaminhada à equipe quando falta informação ou quando a situação exige atendimento humano. As regras de encaminhamento são definidas para a operação da clínica.</p></li>
+        <li data-name="Clara" data-role="Atendimento no WhatsApp" data-shape="gota" data-color="#55BDAE"><button type="button" role="tab" aria-selected="false" data-cf-tab><svg class="mascot" viewBox="0 0 100 100" style="color:#55BDAE" aria-hidden="true"><use href="#m-gota"/></svg><span><b>Minha equipe pode assumir uma conversa?</b><em>Clara · Atendimento no WhatsApp</em></span></button><p class="cf-answer">Sim. A equipe pode intervir no atendimento. A automação respeita a pausa humana para que o cliente tenha uma conversa contínua com quem está atendendo.</p></li>
+        <li data-name="Zé" data-role="Giftback" data-shape="nuvem" data-color="#F5A345"><button type="button" role="tab" aria-selected="false" data-cf-tab><svg class="mascot" viewBox="0 0 100 100" style="color:#F5A345" aria-hidden="true"><use href="#m-nuvem"/></svg><span><b>Como o Giftback incentiva o retorno?</b><em>Zé · Giftback</em></span></button><p class="cf-answer">O Giftback oferece um benefício para uma próxima visita, com validade e condições definidas pela clínica. A Revian conecta esse incentivo à conversa e verifica as regras antes de aplicá-lo.</p></li>
+      </ul>
+      <div class="cf-pane" role="tabpanel" data-cf-pane>
+        <div class="cf-head">
+          <svg class="mascot is-live" viewBox="0 0 100 100" style="color:#81C982" aria-hidden="true" data-cf-face></svg>
+          <div><b data-cf-name>Dados</b><span data-cf-role>Inteligência da clínica</span></div>
+          <em class="tag tag-live"><i class="pulse"></i>online</em>
+        </div>
+        <div class="cf-thread" aria-live="polite">
+          <p class="msg in" data-cf-q></p>
+          <p class="msg out" data-cf-a></p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -610,6 +623,6 @@
   </div>
 </footer>
 
-<template id="swarm-crew"><span data-name="Clara" data-color="#55BDAE" data-shape="gota"></span><span data-name="Zé" data-color="#F5A345" data-shape="nuvem"></span><span data-name="Agenda" data-color="#5086F5" data-shape="capsula"></span><span data-name="Resumo" data-color="#81C982" data-shape="diamante"></span></template>
+<template id="swarm-crew"><span data-name="Clara" data-color="#55BDAE" data-shape="gota"></span><span data-name="Zé" data-color="#F5A345" data-shape="nuvem"></span><span data-name="Clientes" data-color="#5086F5" data-shape="capsula"></span><span data-name="Dados" data-color="#81C982" data-shape="diamante"></span></template>
 </body>
 </html>

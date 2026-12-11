@@ -335,6 +335,63 @@
     stage(box, function () { box.classList.add('is-live'); set('week'); });
   })();
 
+  /* ── Perguntas: uma conversa com o agente de cada assunto ─ */
+  (function () {
+    var box = $('[data-chatfaq]');
+    if (!box) return;
+    var items = $$('.cf-list li', box), pane = $('[data-cf-pane]', box);
+    var face = $('[data-cf-face]', box), name = $('[data-cf-name]', box), role = $('[data-cf-role]', box);
+    var q = $('[data-cf-q]', box), a = $('[data-cf-a]', box), thread = $('.cf-thread', box);
+    var small = window.matchMedia('(max-width: 860px)');
+    var run = 0, current = -1;
+
+    function place(li) {
+      // no celular a conversa abre logo abaixo da pergunta escolhida
+      if (small.matches) li.appendChild(pane);
+      else if (pane.parentNode !== box) box.appendChild(pane);
+    }
+    function show(n, instant) {
+      var id = ++run, li = items[n];
+      var answer = $('.cf-answer', li).textContent, sym = document.getElementById('m-' + li.getAttribute('data-shape'));
+      current = n;
+      items.forEach(function (x, k) { $('button', x).setAttribute('aria-selected', String(k === n)); });
+      place(li);
+      if (sym) face.innerHTML = sym.innerHTML;
+      face.style.color = li.getAttribute('data-color');
+      name.textContent = li.getAttribute('data-name');
+      role.textContent = li.getAttribute('data-role');
+      $$('.typing', thread).forEach(function (t) { t.remove(); });
+      q.textContent = $('b', li).textContent;
+      q.classList.remove('is-in');
+      a.classList.remove('is-in');
+      if (instant) { a.textContent = answer; return; }
+      a.textContent = '';
+      void q.offsetWidth;
+      q.classList.add('is-in');
+      var typing = document.createElement('p');
+      typing.className = 'msg out typing is-in';
+      typing.innerHTML = '<i></i><i></i><i></i>';
+      setTimeout(function () { if (id === run) thread.insertBefore(typing, a); }, 350);
+      setTimeout(function () {
+        if (id !== run) return;
+        typing.remove();
+        var words = answer.split(' '), w = 0;
+        a.classList.add('is-in');
+        (function tick() {
+          if (id !== run) return;
+          a.textContent = words.slice(0, ++w).join(' ');
+          if (w < words.length) setTimeout(tick, 22 + Math.random() * 30);
+        })();
+      }, 1150);
+    }
+    items.forEach(function (li, n) {
+      $('button', li).addEventListener('click', function () { show(n, reduced); });
+    });
+    small.addEventListener('change', function () { if (current >= 0) place(items[current]); });
+    if (reduced) { show(0, true); return; }
+    stage(box, function () { show(0); });
+  })();
+
   /* ── Conversas do atendimento ───────────────────────────── */
   $$('[data-thread]').forEach(function (el) {
     var msgs = $$('[data-msg]', el);

@@ -38,8 +38,8 @@ complete. `?static` forces that finished state for screenshots and printing.
 The product panels are HTML illustrations, not screenshots: the Clientes overview with
 the profile map, the three-question checklist beside the nine profiles, return
 deadlines, the segment builder, the client record, the conversations dashboard, the
-atendimento console, the agent maker, the control toggle, the Giftback card and the
-systems hub. Clinic, people, procedures, times and counts are fictional and each panel
+atendimento console, the agent maker, the control toggle, the Giftback card, the
+systems hub and the FAQ conversations. Clinic, people, procedures, times and counts are fictional and each panel
 says so in its caption. They send nothing and collect nothing ("Copiar mensagem"
 writes the sample text to the clipboard). The page has no tracking, no third-party
 requests, and no testimonials.
