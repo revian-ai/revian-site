@@ -45,7 +45,7 @@ writes the sample text to the clipboard). The page has no tracking, no third-par
 requests, and no testimonials.
 
 **Systems hub.** The Revian wordmark in the centre is drawn on a canvas by
-`lp/script.js`: the logo is sampled into a grid of dots, the dot of the "i" pulses,
+`lp/script.js`: the logo is sampled into a grid of dots, the dot of the "V" pulses,
 and each wave it sends out lights the dots it passes until the whole name shows. It
 restarts when the hub scrolls back into view. With reduced motion, without
 JavaScript or with `?static`, the plain logo is shown.

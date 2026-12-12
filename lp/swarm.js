@@ -130,13 +130,13 @@
     return tokens;
   }
 
-  // As palavras ficam embrulhadas depois de escritas. Desembrulhar, ou pôr um
-  // elemento a mais no meio do texto, faz o navegador recalcular as quebras de
-  // linha (text-wrap: pretty e balance) e o parágrafo "pula" depois de pronto.
+  // As palavras ficam embrulhadas depois de escritas, e nada mais muda dentro do
+  // texto enquanto ele é escrito: qualquer elemento, classe ou pseudo-elemento a
+  // mais faz o navegador recalcular as quebras de linha (text-wrap: pretty e
+  // balance) e o parágrafo "pula". Só a visibilidade de cada palavra muda.
   function untoken(el, tokens) {
     tokens.forEach(function (t) {
-      if (t.classList.contains('sw-w')) t.classList.remove('sw-last');
-      else t.classList.remove('sw-a', 'on');
+      if (!t.classList.contains('sw-w')) t.classList.remove('sw-a', 'on');
     });
   }
 
@@ -148,7 +148,18 @@
     var total = ms(clamp(n * 36, 300, 1800));
     var per = Math.max(0.6, n / (total / TICK));
     var i = 0, acc = 0;
-    var tip = null; // a última palavra escrita carrega o ponto pulsante (pseudo-elemento, fora do fluxo)
+    // O ponto pulsante de "escrevendo" fica na camada dos cursores, fora do texto,
+    // e é levado até o fim da última palavra escrita.
+    var sec = sectionOf(el), dot = null;
+    function tip(word) {
+      var rects = word.getClientRects(), r = rects[rects.length - 1];
+      if (!sec || !r) return;
+      var a = sec.el.getBoundingClientRect(), css = getComputedStyle(word), em = parseFloat(css.fontSize) || 16;
+      if (!dot) dot = under(sec, make('sw-dot'));
+      dot.style.width = dot.style.height = px(em * 0.42);
+      dot.style.color = css.getPropertyValue('--accent-ink') || '';
+      at(dot, r.right - a.left + em * 0.22, r.bottom - a.top - em * 0.54);
+    }
 
     function step() {
       if (i > 0 && i < n - 1 && Math.random() < 0.14) { setTimeout(burst, TICK * 2.4); return; }
@@ -159,13 +170,10 @@
       var k = Math.floor(acc), last = null;
       acc -= k;
       while (k-- > 0 && i < n) { last = tokens[i++]; last.classList.add('on'); }
-      if (last && last.classList.contains('sw-w')) {
-        if (tip) tip.classList.remove('sw-last');
-        tip = last;
-        tip.classList.add('sw-last');
-      }
+      if (last && last.classList.contains('sw-w')) tip(last);
       if (i < n) setTimeout(step, TICK);
       else setTimeout(function () {
+        if (dot) drop(dot);
         untoken(el, tokens);
         if (done) done();
       }, 480);
@@ -454,6 +462,12 @@
     }
     el.classList.add('sw-on');
     stream(el, done);
+    // data-sw-text="with": começa junto com o texto anterior, sem esperar a vez
+    while (sec.texts.length && sec.texts[0].getAttribute('data-sw-text') === 'with') together(sec.texts.shift());
+  }
+  function together(el) {
+    el.classList.add('sw-on');
+    stream(el, function () { finish(el); });
   }
 
   function enter(el) {
