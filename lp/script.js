@@ -1,5 +1,4 @@
-/* Revian /lp/: cabeçalho, menu e as ilustrações vivas do produto.
-   Tudo aqui é demonstração com dados fictícios; nada é enviado. */
+/* Revian /lp/: cabeçalho, menu e os painéis vivos da página. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -24,7 +23,13 @@
 
   /* ── Cabeçalho e menu ───────────────────────────────────── */
   var header = $('[data-header]');
-  function onScroll() { header.classList.toggle('is-stuck', window.scrollY > 12); }
+  var stuck = null;
+  function onScroll() {
+    var now = window.scrollY > 12;
+    if (now === stuck) return;
+    stuck = now;
+    header.classList.toggle('is-stuck', now);
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -123,57 +128,192 @@
     }, function (v) { visible = v; });
   })();
 
-  /* ── Três perguntas, um perfil ──────────────────────────── */
+  /* ── A história de um cliente, mês a mês ────────────────── */
   (function () {
-    var box = $('[data-reader]');
+    var box = $('[data-story]');
     if (!box) return;
-    var TONE = { champions: 'green', one_time_recent: 'blue', high_value_at_risk: 'rose', middle: 'sand' };
+    var MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+    // at: mês (0 = janeiro) em que o momento acontece; buys: meses com compra
     var CLIENTS = [
-      { id: 'champions', name: 'Melhores clientes', r: 'Última compra há 12 dias.', f: '6 compras no último ano.', m: 'R$ 4.200 no último ano, após descontos.' },
-      { id: 'one_time_recent', name: 'Vieram uma vez, recentemente', r: 'Última compra há 9 dias.', f: '1 compra no último ano.', m: 'R$ 220 no último ano, após descontos.' },
-      { id: 'high_value_at_risk', name: 'Gastavam bem e sumiram', r: 'Última compra há 7 meses.', f: '5 compras no último ano.', m: 'R$ 3.900 no último ano, após descontos.' },
-      { id: 'middle', name: 'Esfriando', r: 'Última compra há 4 meses.', f: '2 compras no último ano.', m: 'R$ 540 no último ano, após descontos.' }
+      { buys: [0, 2, 3, 4, 5], steps: [
+        { at: 0, id: 'one_time_recent', tag: 'Primeira compra', what: 'Marina faz a primeira compra na clínica.', r: 'hoje', f: '1', m: 'R$ 220' },
+        { at: 2, id: 'promising', tag: 'Voltou', what: 'Ela volta e compra de novo.', r: 'hoje', f: '2', m: 'R$ 610' },
+        { at: 4, id: 'loyal', tag: 'Todo mês', what: 'Passa a vir todo mês.', r: 'hoje', f: '4', m: 'R$ 1.380' },
+        { at: 5, id: 'champions', tag: 'Pacote', what: 'Fecha um pacote e vira uma das clientes que mais compram.', r: 'hoje', f: '5', m: 'R$ 4.200' },
+        { at: 8, id: 'middle', tag: '3 meses fora', what: 'Três meses sem aparecer.', r: 'há 3 meses', f: '5', m: 'R$ 4.200' },
+        { at: 11, id: 'high_value_at_risk', tag: '6 meses fora', what: 'Seis meses sem comprar.', r: 'há 6 meses', f: '5', m: 'R$ 4.200' }
+      ] },
+      { buys: [0], steps: [
+        { at: 0, id: 'one_time_recent', tag: 'Uma compra', what: 'Paulo compra pela primeira vez.', r: 'hoje', f: '1', m: 'R$ 220' },
+        { at: 6, id: 'one_time_old', tag: '6 meses depois', what: 'Seis meses e ele não voltou.', r: 'há 6 meses', f: '1', m: 'R$ 220' },
+        { at: 13, id: 'no_purchases', tag: 'Mais de um ano', what: 'Mais de um ano sem comprar.', r: 'há 13 meses', f: '0', m: 'R$ 0' }
+      ] },
+      { buys: [0, 1, 2, 3], steps: [
+        { at: 3, id: 'loyal', tag: 'Todo mês', what: 'Carla vem todo mês desde janeiro.', r: 'hoje', f: '4', m: 'R$ 780' },
+        { at: 6, id: 'middle', tag: '3 meses fora', what: 'Três meses sem vir.', r: 'há 3 meses', f: '4', m: 'R$ 780' },
+        { at: 10, id: 'repeat_at_risk', tag: '7 meses fora', what: 'Sete meses sem comprar.', r: 'há 7 meses', f: '4', m: 'R$ 780' }
+      ] }
     ];
-    var tabs = $$('[data-reader-tab]', box), rows = $$('.checks li', box), out = $('[data-reader-out]', box);
-    var cell = { r: $('[data-reader-r]', box), f: $('[data-reader-f]', box), m: $('[data-reader-m]', box) };
-    var name = $('[data-reader-name]', box), action = $('[data-reader-action]', box);
-    var list = $$('[data-profile-list] li');
-    var run = 0, at = 0, touched = false, visible = false;
-
-    function firstSentence(text) {
-      var end = text.indexOf('. ');
-      return end < 0 ? text : text.slice(0, end + 1);
-    }
-    function result(c) {
-      out.className = 'reader-out rfm-' + TONE[c.id] + ' is-in';
-      name.textContent = c.name;
-      action.textContent = firstSentence(PROFILES[c.id][1]);
-      list.forEach(function (li) { li.classList.toggle('is-on', li.getAttribute('data-id') === c.id); });
-    }
-    function show(n, instant) {
-      var id = ++run, c = CLIENTS[n];
-      at = n;
-      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === n)); });
-      cell.r.textContent = c.r; cell.f.textContent = c.f; cell.m.textContent = c.m;
-      if (instant) { rows.forEach(function (li) { li.classList.add('is-done'); }); result(c); return; }
-      rows.forEach(function (li) { li.classList.remove('is-done'); });
-      out.classList.remove('is-in');
-      list.forEach(function (li) { li.classList.remove('is-on'); });
-      rows.forEach(function (li, k) {
-        setTimeout(function () { if (id === run) li.classList.add('is-done'); }, 450 + k * 650);
-      });
-      setTimeout(function () { if (id === run) result(c); }, 450 + rows.length * 650);
-    }
-    tabs.forEach(function (t, k) {
-      t.addEventListener('click', function () { touched = true; show(k, reduced); });
+    var cells = $$('.cal-m', box), tabs = $$('[data-story-tab]', box), stepsEl = $('[data-story-steps]', box);
+    var body = $('[data-story-body]', box), out = $('[data-story-out]', box), chips = $$('.pchip', box);
+    var el = {
+      when: $('[data-story-when]', box), what: $('[data-story-what]', box),
+      r: $('[data-story-r]', box), f: $('[data-story-f]', box), m: $('[data-story-m]', box),
+      name: $('[data-story-name]', box), desc: $('[data-story-desc]', box), action: $('[data-story-action]', box)
+    };
+    var tone = {}, label = {};
+    chips.forEach(function (ch) {
+      var id = ch.getAttribute('data-id');
+      tone[id] = (ch.className.match(/rfm-[a-z]+/) || [''])[0];
+      label[id] = ch.textContent.trim();
     });
-    if (reduced) return;
+    var c = -1, s = 0, touched = false, visible = false, hold = 0;
+    function firstSentence(t) { var end = t.indexOf('. '); return end < 0 ? t : t.slice(0, end + 1); }
+
+    function stepper() {
+      while (stepsEl.firstChild) stepsEl.removeChild(stepsEl.firstChild);
+      CLIENTS[c].steps.forEach(function (st, k) {
+        var b = document.createElement('button'), n = document.createElement('b');
+        b.type = 'button';
+        b.setAttribute('data-step', k);
+        n.textContent = k + 1;
+        b.appendChild(n);
+        b.appendChild(document.createTextNode(st.tag));
+        stepsEl.appendChild(b);
+      });
+    }
+    function show(nc, ns, animate) {
+      var fresh = nc !== c;
+      c = nc; s = ns;
+      var cl = CLIENTS[c], st = cl.steps[s], p = PROFILES[st.id];
+      if (fresh) stepper();
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === c)); });
+      $$('button', stepsEl).forEach(function (b, k) {
+        if (k === s) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+      // cada mês fica com a cor do perfil em que o cliente estava
+      cells.forEach(function (cell, m) {
+        var id = '', k;
+        if (m <= st.at) for (k = 0; k <= s; k++) if (cl.steps[k].at <= m) id = cl.steps[k].id;
+        cell.className = 'cal-m' + (id ? ' ' + tone[id] : '') +
+          (m <= st.at && cl.buys.indexOf(m) > -1 ? ' is-buy' : '') + (m === st.at ? ' is-now' : '');
+      });
+      el.when.textContent = MONTHS[st.at % 12] + (st.at > 11 ? ' do ano seguinte' : '');
+      el.what.textContent = st.what;
+      ['r', 'f', 'm'].forEach(function (k) {
+        var node = el[k], tile = node.parentNode, changed = node.textContent !== st[k];
+        node.textContent = st[k];
+        tile.classList.remove('is-new');
+        if (animate && changed) { void tile.offsetWidth; tile.classList.add('is-new'); }
+      });
+      out.className = 'reader-out ' + tone[st.id] + ' is-in';
+      el.name.textContent = label[st.id];
+      el.desc.textContent = p[0];
+      el.action.textContent = firstSentence(p[1]);
+      chips.forEach(function (ch) {
+        var on = ch.getAttribute('data-id') === st.id;
+        ch.classList.toggle('is-on', on);
+        ch.setAttribute('aria-pressed', String(on));
+      });
+      if (animate) { body.classList.remove('is-swap'); void body.offsetWidth; body.classList.add('is-swap'); }
+    }
+    // guarda a altura do maior momento, para a página não pular quando o texto muda
+    function reserve() {
+      var kc = c, ks = s, hb = 0, hs = 0;
+      body.style.minHeight = ''; stepsEl.style.minHeight = '';
+      CLIENTS.forEach(function (cl, i) {
+        cl.steps.forEach(function (st, k) {
+          show(i, k, false);
+          hb = Math.max(hb, body.offsetHeight); hs = Math.max(hs, stepsEl.offsetHeight);
+        });
+      });
+      show(kc, ks, false);
+      body.style.minHeight = hb + 'px'; stepsEl.style.minHeight = hs + 'px';
+    }
+
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { touched = true; show(k, 0, true); }); });
+    stepsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      touched = true;
+      show(c, +b.getAttribute('data-step'), true);
+    });
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        var id = ch.getAttribute('data-id'), order = [c, (c + 1) % 3, (c + 2) % 3], i, k;
+        touched = true;
+        for (i = 0; i < order.length; i++) for (k = 0; k < CLIENTS[order[i]].steps.length; k++) {
+          if (CLIENTS[order[i]].steps[k].id === id) { show(order[i], k, true); return; }
+        }
+      });
+    });
+    var width = 0, again = 0;
+    if (window.ResizeObserver) new ResizeObserver(function (entries) {
+      var w = Math.round(entries[0].contentRect.width);
+      if (w === width) return;
+      width = w;
+      clearTimeout(again);
+      again = setTimeout(reserve, 150);
+    }).observe(box);
+
+    if (reduced) { show(0, CLIENTS[0].steps.length - 1, false); reserve(); return; }
+    show(0, 0, false);
+    reserve();
     stage(box, function () {
-      show(0);
       setInterval(function () {
-        if (!touched && visible) show((at + 1) % CLIENTS.length);
-      }, 6200);
+        if (touched || !visible) return;
+        if (s < CLIENTS[c].steps.length - 1) { hold = 0; show(c, s + 1, true); }
+        else if (++hold > 1) { hold = 0; show((c + 1) % CLIENTS.length, 0, true); }
+      }, 3400);
     }, function (v) { visible = v; });
+  })();
+
+  /* ── Conectar, analisar, agir: um passo de cada vez ─────── */
+  (function () {
+    var box = $('[data-flow]');
+    if (!box) return;
+    var steps = $$('.flow-step', box), text = $('[data-flow-text]', box), name = $('[data-flow-name]', box);
+    var faces = $$('.flow-faces .avatar', box), NAMES = ['Marina', 'Carla', 'Paulo', 'Júlia'];
+    if (reduced) return;
+    var full = text.textContent, ready = [], at = 0, busy = false, seen = false, who = 0;
+    steps.forEach(function (st) {
+      st.classList.remove('is-live', 'is-done');
+      var n = $('[data-flow-n]', st);
+      if (n) n.textContent = '0';
+    });
+    text.style.minHeight = text.offsetHeight + 'px';
+    text.textContent = '';
+
+    function type(done) {
+      var words = full.split(' '), w = 0;
+      (function tick() {
+        text.textContent = words.slice(0, ++w).join(' ');
+        if (w < words.length) setTimeout(tick, 40 + Math.random() * 50); else done();
+      })();
+    }
+    // depois de pronto, a mesma mensagem passa de cliente em cliente
+    function rotate() {
+      setInterval(function () {
+        if (!seen) return;
+        who = (who + 1) % NAMES.length;
+        name.textContent = NAMES[who];
+        name.classList.remove('is-pop'); void name.offsetWidth; name.classList.add('is-pop');
+        faces.forEach(function (f, k) { f.classList.toggle('is-on', k === who); });
+      }, 2400);
+    }
+    function next() {
+      if (busy || at >= steps.length || !ready[at]) return;
+      busy = true;
+      var k = at, st = steps[k], n = $('[data-flow-n]', st);
+      function done() { st.classList.add('is-done'); busy = false; at++; next(); }
+      st.classList.add('is-live');
+      if (n) count(n, 0, +n.getAttribute('data-flow-n'), 1600);
+      if (k === 2) setTimeout(function () { type(function () { setTimeout(done, 400); rotate(); }); }, 450);
+      else setTimeout(done, 2300);
+    }
+    steps.forEach(function (st, k) {
+      stage(st, function () { ready[k] = true; next(); }, k === 2 ? function (v) { seen = v; } : null);
+    });
   })();
 
   /* ── Criar agente: forma e cor ──────────────────────────── */
@@ -225,12 +365,11 @@
     var channels = $('.channels', box);
     $('[data-seg-campaign]', box).addEventListener('click', function () {
       channels.classList.add('is-on');
-      note.textContent = 'Escolha o canal: WhatsApp, SMS, e-mail ou push. Nesta ilustração nada é enviado.';
+      note.textContent = 'Escolha o canal: WhatsApp, SMS, e-mail ou push.';
       setTimeout(function () { channels.classList.remove('is-on'); note.textContent = noteText; }, 3600);
     });
     $('[data-seg-export]', box).addEventListener('click', function () {
       exportLabel.textContent = 'Lista exportada';
-      note.textContent = 'Nesta ilustração nenhum arquivo é gerado.';
       setTimeout(function () { exportLabel.textContent = 'Exportar lista'; note.textContent = noteText; }, 2600);
     });
 
@@ -281,9 +420,10 @@
       setTimeout(function () { label.textContent = 'Copiar mensagem'; }, 1800);
     });
     if (reduced) return;
+    text.style.minHeight = text.offsetHeight + 'px';
+    text.textContent = '';
     stage(box, function () {
       var words = full.split(' '), w = 0;
-      text.textContent = '';
       (function tick() {
         text.textContent = words.slice(0, ++w).join(' ');
         if (w < words.length) setTimeout(tick, 40 + Math.random() * 50);
@@ -392,77 +532,123 @@
     stage(box, function () { show(0); });
   })();
 
-  /* ── Conversas do atendimento ───────────────────────────── */
-  $$('[data-thread]').forEach(function (el) {
-    var msgs = $$('[data-msg]', el);
-    var texts = msgs.map(function (m) { return m.hasAttribute('data-type') ? m.textContent : null; });
-    var fires = msgs.map(function (m) { return m.getAttribute('data-fire'); }).filter(Boolean);
-    var host = el.closest('[data-console]') || el;
-    var loop = +el.getAttribute('data-loop') || 0;
-    var run = 0, visible = false, waiting = false;
+  /* ── Sistemas: o nome Revian nasce do ponto verde do V ──── */
+  // O ponto turquesa no vértice do V vibra e solta ondas. Cada onda acende as
+  // partículas por onde passa, até o nome inteiro aparecer; depois a vibração
+  // continua correndo pelo nome.
+  (function () {
+    var core = $('[data-wordmark]');
+    if (!core) return;
+    var canvas = $('canvas', core), img = $('img', core);
+    if (reduced || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var MIST = '255,255,255', TURQ = '94,186,178';
+    var word = [], field = [], origin = { x: 0, y: 0 }, far = 1, pitch = 2.4;
+    var W = 0, H = 0, t0 = 0, raf = 0, visible = false, ready = false, shown = false;
 
-    if (reduced) {
-      msgs.forEach(function (m) { m.classList.add('is-in'); });
-      fires.forEach(function (c) { host.classList.add(c); });
-      return;
-    }
-
-    function reset() {
-      msgs.forEach(function (m, i) {
-        m.classList.remove('is-in');
-        if (texts[i] != null) m.textContent = texts[i];
-      });
-      $$('.typing', el).forEach(function (t) { t.remove(); });
-      fires.forEach(function (c) { host.classList.remove(c); });
-    }
-
-    function play() {
-      var id = ++run, i = 0;
-      waiting = false;
-      reset();
-      function later(fn, ms) { setTimeout(function () { if (id === run) fn(); }, ms); }
-      function landed(m) {
-        var c = m.getAttribute('data-fire');
-        if (c) host.classList.add(c);
-      }
-      function next() {
-        if (i >= msgs.length) {
-          if (loop) later(function () { if (visible) play(); else waiting = true; }, loop);
-          return;
+    function build() {
+      var box = core.getBoundingClientRect();
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = box.width; H = box.height;
+      if (!W || !H) return false;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // o nome é amostrado numa grade fina de partículas a partir do próprio logo
+      var lw = W * 0.7, lh = lw * 292 / 1040, lx = (W - lw) / 2, ly = (H - lh) / 2;
+      var scale = 2, off = document.createElement('canvas');
+      off.width = Math.ceil(lw * scale); off.height = Math.ceil(lh * scale);
+      var o = off.getContext('2d'), data;
+      try {
+        o.drawImage(img, 0, 0, off.width, off.height);
+        data = o.getImageData(0, 0, off.width, off.height).data;
+      } catch (err) { return false; }
+      pitch = W < 340 ? 2.1 : 2.4;
+      origin = { x: lx + lw * 481.5 / 1040, y: ly + lh * 231.8 / 292 }; // o ponto verde do V
+      word = []; field = []; far = 1;
+      var row = 0;
+      for (var y = pitch / 2; y < H; y += pitch, row++) {
+        for (var x = pitch / 2; x < W; x += pitch) {
+          var ix = Math.round((x - lx) * scale), iy = Math.round((y - ly) * scale), k = (iy * off.width + ix) * 4;
+          var inside = ix >= 0 && iy >= 0 && ix < off.width && iy < off.height && data[k + 3] > 120;
+          var dx = x - origin.x, dy = y - origin.y, d = Math.sqrt(dx * dx + dy * dy) || 0.001;
+          if (inside) {
+            word.push({ x: x, y: y, d: d, ux: dx / d, uy: dy / d, c: data[k + 1] > data[k] + 40 ? TURQ : MIST });
+            if (d > far) far = d;
+          } else if (row % 2 === 0 && Math.round(x / pitch) % 2 === 0) {
+            field.push({ x: x, y: y, d: d }); // campo mais ralo que o nome
+          }
         }
-        var m = msgs[i], text = texts[i];
-        i++;
-        if (text == null) {
-          later(function () { m.classList.add('is-in'); landed(m); next(); }, +m.getAttribute('data-wait') || 650);
-          return;
-        }
-        var typing = document.createElement('p');
-        typing.className = 'msg out typing is-in';
-        typing.innerHTML = '<i></i><i></i><i></i>';
-        later(function () {
-          el.insertBefore(typing, m);
-          later(function () {
-            typing.remove();
-            var words = text.split(' '), w = 0;
-            m.textContent = '';
-            m.classList.add('is-in');
-            (function tick() {
-              if (id !== run) return;
-              m.textContent = words.slice(0, ++w).join(' ');
-              if (w < words.length) setTimeout(tick, 45 + Math.random() * 55);
-              else { landed(m); later(next, 520); }
-            })();
-          }, 1050);
-        }, 420);
       }
-      next();
+      return word.length > 80;
     }
 
-    stage(el, play, function (v) {
+    function frame(now) {
+      raf = 0;
+      if (!visible) return;
+      var t = (now - t0) / 1000, speed = far / 2.6;
+      var front = Math.max(0, t - 1.2) * speed; // o ponto vibra sozinho antes da primeira onda
+      var wave = t * 62, size = pitch * 0.7, i, p, a, s, push, edge;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = 'rgb(' + MIST + ')';
+      for (i = 0; i < field.length; i++) {
+        p = field[i];
+        if (p.d > front + 20) continue;
+        a = Math.sin((p.d - wave) / 7);
+        if (a <= 0.2) continue;
+        ctx.globalAlpha = 0.04 + a * a * 0.16;
+        ctx.fillRect(p.x - 0.5, p.y - 0.5, 1, 1);
+      }
+      for (i = 0; i < word.length; i++) {
+        p = word[i];
+        if (p.d > front) continue;
+        edge = Math.exp(-(front - p.d) / 11);            // frente da onda: a partícula chega com força
+        push = Math.sin((p.d - wave) / 7) * (0.55 + edge * 1.6); // vibração radial que corre pelo nome
+        s = size * (1 + edge * 0.9);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgb(' + p.c + ')';
+        ctx.fillRect(p.x + p.ux * push - s / 2, p.y + p.uy * push - s / 2, s, s);
+      }
+      // o ponto de origem: vibra no lugar e solta anéis
+      var jx = Math.sin(t * 41) * 0.7, jy = Math.cos(t * 37) * 0.7, beat = 1 + 0.3 * Math.sin(t * 6.4);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgb(' + TURQ + ')';
+      ctx.beginPath();
+      ctx.arc(origin.x + jx, origin.y + jy, 3.1 * beat, 0, 6.2832);
+      ctx.fill();
+      ctx.lineWidth = 1;
+      for (i = 0; i < 3; i++) {
+        var ring = (t * 0.6 + i / 3) % 1;
+        ctx.strokeStyle = 'rgba(' + TURQ + ',' + (0.6 * (1 - ring)).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(origin.x, origin.y, 4 + ring * 34, 0, 6.2832);
+        ctx.stroke();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (!ready || !visible || !shown) return;
+      t0 = performance.now();
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    function init() {
+      ready = build();
+      if (!ready) return;
+      core.classList.add('is-live');
+      start();
+    }
+    if (img.complete && img.naturalWidth) init();
+    else img.addEventListener('load', init, { once: true });
+    stage(core, function () { shown = true; start(); }, function (v) {
       visible = v;
-      if (v && waiting) play();
+      if (v) start(); // recomeça toda vez que volta para a tela
     });
-  });
+    var again = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (ready) { ready = build(); start(); } }, 180);
+    });
+  })();
 
   /* ── Controle: assumir e devolver a conversa ────────────── */
   (function () {

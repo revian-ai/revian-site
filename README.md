@@ -36,30 +36,24 @@ off-screen and it would never start. Without JavaScript, with
 complete. `?static` forces that finished state for screenshots and printing.
 
 The product panels are HTML illustrations, not screenshots: the Clientes overview with
-the profile map, the three-question checklist beside the nine profiles, return
+the profile tiles, the month-by-month story of three clients across the nine
+profiles, the three-step flow, return
 deadlines, the segment builder, the client record, the conversations dashboard, the
-atendimento console, the agent maker, the control toggle, the Giftback card, the
-systems hub and the FAQ conversations. Clinic, people, procedures, times and counts are fictional and each panel
-says so in its caption. They send nothing and collect nothing ("Copiar mensagem"
+agent maker, the control toggle, the Giftback card, the systems hub and the FAQ
+conversations. Clinic, people, procedures, times and counts in them are fictional. They send nothing and collect nothing ("Copiar mensagem"
 writes the sample text to the clipboard). The page has no tracking, no third-party
 requests, and no testimonials.
 
-**Third-party logos.** `lp/assets/logos/` holds the vendor logos shown in the systems
-hub. They are the vendors' trademarks. A system without a file here is shown as
-text; to add one, save the file in this folder and swap the `<b>` in its `<li>` for
-an `<img>`.
+**Systems hub.** The Revian wordmark in the centre is drawn on a canvas by
+`lp/script.js`: the logo is sampled into a grid of dots, the dot of the "i" pulses,
+and each wave it sends out lights the dots it passes until the whole name shows. It
+restarts when the hub scrolls back into view. With reduced motion, without
+JavaScript or with `?static`, the plain logo is shown.
 
-| File | Source |
-|---|---|
-| `belle-software.png` | bellesoftware.com.br |
-| `clinicorp.svg` | clinicorp.com |
-| `clinica-experts.svg` | clinicaexperts.com.br; a `viewBox` was added so it scales |
-| `belasis.png` | belasis.com.br |
-| `trinks.png` | trinks.com |
-| `avec.webp` | negocios.avec.app |
-| `gendo.svg` | gendo.app |
-| `feegow.svg` | feegowclinic.com.br; icon and wordmark |
-| `clinica-nas-nuvens.svg` | clinicanasnuvens.com.br |
+**Third-party logos.** `lp/assets/logos/` holds the logos and marks shown around the
+hub. They are their owners' trademarks. A wordmark is a single `<img>`; a mark is an
+`<img class="hub-mark">` followed by the name in a `<b>`. To add a system, save its
+file in this folder and add an `<li>` to `.hub-nodes`.
 
 `lp/assets/` also holds the unmodified Liberation Sans files compressed to WOFF2, with
 their license, and the official Revian logos from Media Kit v2. The TTF fonts and
