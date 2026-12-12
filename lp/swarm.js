@@ -126,15 +126,14 @@
     return tokens;
   }
 
+  // As palavras ficam embrulhadas depois de escritas. Desembrulhar, ou pôr um
+  // elemento a mais no meio do texto, faz o navegador recalcular as quebras de
+  // linha (text-wrap: pretty e balance) e o parágrafo "pula" depois de pronto.
   function untoken(el, tokens) {
     tokens.forEach(function (t) {
-      if (t.classList.contains('sw-w')) {
-        if (t.parentNode) t.parentNode.replaceChild(document.createTextNode(t.textContent), t);
-      } else {
-        t.classList.remove('sw-a', 'on');
-      }
+      if (t.classList.contains('sw-w')) t.classList.remove('sw-last');
+      else t.classList.remove('sw-a', 'on');
     });
-    el.normalize();
   }
 
   function stream(el, done) {
@@ -145,8 +144,7 @@
     var total = ms(clamp(n * 36, 300, 1800));
     var per = Math.max(0.6, n / (total / TICK));
     var i = 0, acc = 0;
-    var dot = document.createElement('i');
-    dot.className = 'sw-dot';
+    var tip = null; // a última palavra escrita carrega o ponto pulsante (pseudo-elemento, fora do fluxo)
 
     function step() {
       if (i > 0 && i < n - 1 && Math.random() < 0.14) { setTimeout(burst, TICK * 2.4); return; }
@@ -157,10 +155,13 @@
       var k = Math.floor(acc), last = null;
       acc -= k;
       while (k-- > 0 && i < n) { last = tokens[i++]; last.classList.add('on'); }
-      if (last && last.classList.contains('sw-w') && last.parentNode) last.parentNode.insertBefore(dot, last.nextSibling);
+      if (last && last.classList.contains('sw-w')) {
+        if (tip) tip.classList.remove('sw-last');
+        tip = last;
+        tip.classList.add('sw-last');
+      }
       if (i < n) setTimeout(step, TICK);
       else setTimeout(function () {
-        if (dot.parentNode) dot.parentNode.removeChild(dot);
         untoken(el, tokens);
         if (done) done();
       }, 480);

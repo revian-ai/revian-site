@@ -128,60 +128,165 @@
     }, function (v) { visible = v; });
   })();
 
-  /* ── Três perguntas, um perfil ──────────────────────────── */
+  /* ── Mapa de perfis: cada ponto é um cliente ────────────── */
   (function () {
-    var box = $('[data-reader]');
+    var box = $('[data-rfm]');
     if (!box) return;
-    var TONE = { champions: 'green', one_time_recent: 'blue', high_value_at_risk: 'rose', middle: 'sand' };
+    var grid = $('[data-rfm-grid]', box), layer = $('[data-rfm-dots]', box), side = $('[data-rfm-side]', box);
+    var regions = {}, tone = {};
+    $$('.rg', grid).forEach(function (b) {
+      var id = b.getAttribute('data-id');
+      regions[id] = b;
+      tone[id] = (b.className.match(/rfm-[a-z]+/) || [''])[0];
+    });
+    var tabs = $$('[data-rfm-tab]', box), rows = $$('[data-rfm-facts] li', box), out = $('[data-rfm-out]', box);
+    var cell = { r: $('[data-rfm-r]', box), f: $('[data-rfm-f]', box), m: $('[data-rfm-m]', box) };
+    var text = { name: $('[data-rfm-name]', box), desc: $('[data-rfm-desc]', box), action: $('[data-rfm-action]', box), cadence: $('[data-rfm-cadence]', box), avoid: $('[data-rfm-avoid]', box) };
     var CLIENTS = [
-      { id: 'champions', name: 'Melhores clientes', r: 'Última compra há 12 dias.', f: '6 compras no último ano.', m: 'R$ 4.200 no último ano, após descontos.' },
-      { id: 'one_time_recent', name: 'Vieram uma vez, recentemente', r: 'Última compra há 9 dias.', f: '1 compra no último ano.', m: 'R$ 220 no último ano, após descontos.' },
-      { id: 'high_value_at_risk', name: 'Gastavam bem e sumiram', r: 'Última compra há 7 meses.', f: '5 compras no último ano.', m: 'R$ 3.900 no último ano, após descontos.' },
-      { id: 'middle', name: 'Esfriando', r: 'Última compra há 4 meses.', f: '2 compras no último ano.', m: 'R$ 540 no último ano, após descontos.' }
+      { who: 'MC', id: 'champions', r: 'Última compra há 12 dias.', f: '6 compras no último ano.', m: 'R$ 4.200 no último ano, após descontos.' },
+      { who: 'PM', id: 'one_time_recent', r: 'Última compra há 9 dias.', f: '1 compra no último ano.', m: 'R$ 220 no último ano, após descontos.' },
+      { who: 'CD', id: 'high_value_at_risk', r: 'Última compra há 7 meses.', f: '5 compras no último ano.', m: 'R$ 3.900 no último ano, após descontos.' },
+      { who: 'JP', id: 'middle', r: 'Última compra há 4 meses.', f: '2 compras no último ano.', m: 'R$ 540 no último ano, após descontos.' }
     ];
-    var tabs = $$('[data-reader-tab]', box), rows = $$('.checks li', box), out = $('[data-reader-out]', box);
-    var cell = { r: $('[data-reader-r]', box), f: $('[data-reader-f]', box), m: $('[data-reader-m]', box) };
-    var name = $('[data-reader-name]', box), action = $('[data-reader-action]', box);
-    var list = $$('[data-profile-list] li');
-    var run = 0, at = 0, touched = false, visible = false;
+    var COUNT = { no_purchases: 13, one_time_old: 8, middle: 11, loyal: 6, one_time_recent: 6, champions: 5, promising: 6, high_value_at_risk: 4, repeat_at_risk: 8 };
+    // para onde um cliente costuma ir quando o tempo passa ou quando volta a comprar
+    var NEXT = {
+      champions: ['middle', 'loyal'], loyal: ['middle', 'champions'], promising: ['middle', 'loyal'],
+      one_time_recent: ['middle', 'promising'], middle: ['promising', 'repeat_at_risk', 'one_time_old', 'loyal'],
+      high_value_at_risk: ['champions', 'no_purchases'], repeat_at_risk: ['loyal', 'no_purchases'],
+      one_time_old: ['one_time_recent', 'no_purchases'], no_purchases: ['one_time_recent']
+    };
+    var dots = [], stars = [], plain = [], seed = 11;
+    var run = 0, at = 0, current = 'champions', touched = false, placed = false, mapSeen = false, sideSeen = false;
+    function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function firstSentence(s) { var end = s.indexOf('. '); return end < 0 ? s : s.slice(0, end + 1); }
 
-    function firstSentence(text) {
-      var end = text.indexOf('. ');
-      return end < 0 ? text : text.slice(0, end + 1);
+    // lugar dentro do perfil: o candidato mais longe dos pontos que já estão lá
+    function spot(d, pick) {
+      var best = -1, n, k, o, near, fx, fy, dist;
+      for (n = 0; n < 12; n++) {
+        fx = pick(); fy = pick(); near = 9;
+        for (k = 0; k < dots.length; k++) {
+          o = dots[k];
+          if (o === d || o.id !== d.id) continue;
+          dist = Math.abs(o.fx - fx) + Math.abs(o.fy - fy);
+          if (dist < near) near = dist;
+        }
+        if (near > best) { best = near; d.fx = fx; d.fy = fy; }
+      }
     }
-    function result(c) {
-      out.className = 'reader-out rfm-' + TONE[c.id] + ' is-in';
-      name.textContent = c.name;
-      action.textContent = firstSentence(PROFILES[c.id][1]);
-      list.forEach(function (li) { li.classList.toggle('is-on', li.getAttribute('data-id') === c.id); });
+    function dot(id, who) {
+      var d = { el: document.createElement('i'), id: id, fx: 0.5, fy: 0.5, star: !!who, focus: false };
+      if (who) d.el.textContent = who;
+      spot(d, rand);
+      layer.appendChild(d.el);
+      dots.push(d);
+      return d;
     }
-    function show(n, instant) {
+    CLIENTS.forEach(function (c) { stars.push(dot(c.id, c.who)); });
+    Object.keys(COUNT).forEach(function (id) { for (var n = 0; n < COUNT[id]; n++) plain.push(dot(id)); });
+
+    function put(d, raw) {
+      var g = grid.getBoundingClientRect(), el = regions[d.id], r = el.getBoundingClientRect();
+      var pad = d.star ? 17 : 9;
+      var top = $('b', el).getBoundingClientRect().bottom - r.top + pad;
+      var x = raw ? g.width / 2 : r.left - g.left + pad + d.fx * Math.max(1, r.width - pad * 2);
+      var y = raw ? g.height / 2 : r.top - g.top + top + d.fy * Math.max(1, r.height - top - pad);
+      d.el.style.setProperty('--x', x.toFixed(1) + 'px');
+      d.el.style.setProperty('--y', y.toFixed(1) + 'px');
+      d.el.className = 'cd ' + (raw ? 'is-raw' : tone[d.id]) + (d.star ? ' is-star' : '') + (d.focus ? ' is-focus' : '');
+    }
+    function layout() { dots.forEach(function (d) { put(d, !placed); }); }
+
+    function fill(id) {
+      var p = PROFILES[id];
+      text.name.textContent = $('b', regions[id]).textContent;
+      text.desc.textContent = p[0];
+      text.action.textContent = firstSentence(p[1]);
+      text.cadence.textContent = p[2];
+      text.avoid.textContent = p[3];
+    }
+    function mark(id) {
+      Object.keys(regions).forEach(function (k) {
+        regions[k].classList.toggle('is-on', k === id);
+        regions[k].setAttribute('aria-pressed', String(k === id));
+      });
+    }
+    function panel(id) {
+      current = id;
+      out.className = 'reader-out ' + tone[id] + ' is-in';
+      fill(id);
+      mark(id);
+    }
+    function focus(star) { stars.forEach(function (d) { d.focus = d === star; put(d, !placed); }); }
+    // o cartão do perfil guarda a altura do maior texto, para a página não pular a cada cliente
+    function reserve() {
+      if (side.classList.contains('is-profile')) return;
+      var max = 0;
+      out.style.minHeight = '';
+      CLIENTS.forEach(function (c) { fill(c.id); max = Math.max(max, out.offsetHeight); });
+      fill(current);
+      out.style.minHeight = max + 'px';
+    }
+    function client(n, instant) {
       var id = ++run, c = CLIENTS[n];
       at = n;
+      side.classList.remove('is-profile');
       tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === n)); });
       cell.r.textContent = c.r; cell.f.textContent = c.f; cell.m.textContent = c.m;
-      if (instant) { rows.forEach(function (li) { li.classList.add('is-done'); }); result(c); return; }
+      focus(stars[n]);
+      if (instant) { rows.forEach(function (li) { li.classList.add('is-done'); }); panel(c.id); return; }
       rows.forEach(function (li) { li.classList.remove('is-done'); });
       out.classList.remove('is-in');
-      list.forEach(function (li) { li.classList.remove('is-on'); });
+      mark(null);
       rows.forEach(function (li, k) {
-        setTimeout(function () { if (id === run) li.classList.add('is-done'); }, 450 + k * 650);
+        setTimeout(function () { if (id === run) li.classList.add('is-done'); }, 400 + k * 560);
       });
-      setTimeout(function () { if (id === run) result(c); }, 450 + rows.length * 650);
+      setTimeout(function () { if (id === run) panel(c.id); }, 400 + rows.length * 560);
     }
-    tabs.forEach(function (t, k) {
-      t.addEventListener('click', function () { touched = true; show(k, reduced); });
+    function profile(id) {
+      run++;
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+      side.classList.add('is-profile');
+      focus(null);
+      panel(id);
+    }
+    tabs.forEach(function (t, n) { t.addEventListener('click', function () { touched = true; client(n, reduced); }); });
+    Object.keys(regions).forEach(function (id) {
+      regions[id].addEventListener('click', function () { touched = true; profile(id); });
     });
-    if (reduced) return;
+    var again = 0;
+    function relayout() {
+      clearTimeout(again);
+      again = setTimeout(function () { layout(); reserve(); }, 150);
+    }
+    if (window.ResizeObserver) new ResizeObserver(relayout).observe(grid);
+    else window.addEventListener('resize', relayout);
+
+    if (reduced) { placed = true; layout(); client(0, true); reserve(); return; }
     rows.forEach(function (li) { li.classList.remove('is-done'); });
     out.classList.remove('is-in');
-    list.forEach(function (li) { li.classList.remove('is-on'); });
-    stage(box, function () {
-      show(0);
+    mark(null);
+    layout();
+    reserve();
+    stage(grid, function () {
+      // os clientes saem do meio do mapa e vão cada um para o seu perfil
+      placed = true;
+      dots.forEach(function (d, n) { setTimeout(function () { put(d, false); }, 150 + n * 18); });
       setInterval(function () {
-        if (!touched && visible) show((at + 1) % CLIENTS.length);
-      }, 6200);
-    }, function (v) { visible = v; });
+        if (!mapSeen) return;
+        var d = plain[Math.floor(Math.random() * plain.length)], to = NEXT[d.id];
+        d.id = to[Math.floor(Math.random() * to.length)];
+        spot(d, Math.random);
+        put(d, false);
+      }, 1700);
+    }, function (v) { mapSeen = v; });
+    stage(side, function () {
+      setTimeout(function () { if (!touched) client(0); }, 500);
+      setInterval(function () {
+        if (!touched && sideSeen) client((at + 1) % CLIENTS.length);
+      }, 6400);
+    }, function (v) { sideSeen = v; });
   })();
 
   /* ── Criar agente: forma e cor ──────────────────────────── */
@@ -410,7 +515,7 @@
     var canvas = $('canvas', core), img = $('img', core);
     if (reduced || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
-    var MIST = '240,245,244', TURQ = '94,186,178';
+    var MIST = '255,255,255', TURQ = '94,186,178';
     var word = [], field = [], origin = { x: 0, y: 0 }, far = 1, pitch = 2.4;
     var W = 0, H = 0, t0 = 0, raf = 0, visible = false, ready = false, shown = false;
 
@@ -456,7 +561,7 @@
       if (!visible) return;
       var t = (now - t0) / 1000, speed = far / 2.6;
       var front = Math.max(0, t - 1.2) * speed; // o ponto vibra sozinho antes da primeira onda
-      var wave = t * 62, size = pitch * 0.62, i, p, a, s, push, edge;
+      var wave = t * 62, size = pitch * 0.7, i, p, a, s, push, edge;
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = 'rgb(' + MIST + ')';
       for (i = 0; i < field.length; i++) {
