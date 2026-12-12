@@ -553,7 +553,7 @@
     var canvas = $('canvas', core), img = $('img', core);
     if (reduced || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
-    var INK = '23,35,44', TURQ = '94,186,178';
+    var INK = '8,14,19', TURQ = '94,186,178';
     var word = [], field = [], origin = { x: 0, y: 0 }, far = 1, pitch = 2.4;
     var W = 0, H = 0, t0 = 0, raf = 0, visible = false, ready = false, shown = false;
 
@@ -599,7 +599,7 @@
       if (!visible) return;
       var t = (now - t0) / 1000, speed = far / 2.6;
       var front = Math.max(0, t - 1.2) * speed; // o ponto vibra sozinho antes da primeira onda
-      var wave = t * 62, size = pitch * 0.7, i, p, a, s, push, edge;
+      var wave = t * 62, size = pitch * 0.94, i, p, a, s, push, edge;
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = 'rgb(' + INK + ')';
       for (i = 0; i < field.length; i++) {
@@ -607,7 +607,7 @@
         if (p.d > front + 20) continue;
         a = Math.sin((p.d - wave) / 7);
         if (a <= 0.2) continue;
-        ctx.globalAlpha = 0.05 + a * a * 0.2;
+        ctx.globalAlpha = 0.08 + a * a * 0.3;
         ctx.fillRect(p.x - 0.5, p.y - 0.5, 1, 1);
       }
       for (i = 0; i < word.length; i++) {

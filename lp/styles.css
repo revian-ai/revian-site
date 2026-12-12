@@ -669,11 +669,9 @@ html:not(.js) .chatfaq { grid-template-columns: 1fr; }
 .sw-w:not(.on), .sw-a:not(.on) { visibility: hidden; }
 .sw-a.on { animation: sw-rise .4s var(--ease); }
 @keyframes sw-rise { from { transform: translateY(6px); } }
-/* The pulsing end-of-text dot hangs off the last written word as a pseudo-element,
-   out of flow, so it never changes where lines break. */
-.sw-last { position: relative; }
-.sw-last::after { content: ""; position: absolute; left: 100%; bottom: .12em; margin-left: .22em; width: .42em; height: .42em; border-radius: 50%; background: var(--teal); animation: pulse .7s ease-in-out infinite; }
-.is-dark .sw-last::after, .cta .sw-last::after { background: var(--turq); }
+/* The pulsing "writing" dot lives in the cursor layer, never inside the text. */
+.sw-dot { color: var(--teal); }
+.sw-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: pulse .7s ease-in-out infinite; }
 
 @media print {
   .swarm [data-sw-block], .swarm [data-sw-text] { opacity: 1 !important; }
