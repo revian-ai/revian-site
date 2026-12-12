@@ -20,9 +20,9 @@
   <link rel="preload" href="./assets/LiberationSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/LiberationSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function(d){var r=d.documentElement;r.classList.add('js');try{if(!/[?&]static\b/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window&&window.requestAnimationFrame){r.classList.add('swarm');setTimeout(function(){if(!window.__swarm)r.classList.remove('swarm')},3000)}}catch(e){}})(document)</script>
-  <link rel="stylesheet" href="./styles.css?v=10">
-  <script src="./swarm.js?v=7" defer></script>
-  <script src="./script.js?v=9" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=12">
+  <script src="./swarm.js?v=8" defer></script>
+  <script src="./script.js?v=10" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -153,76 +153,123 @@
       <h2 class="title" data-sw-text="mark">Cada cliente<br>no seu momento.</h2>
       <p class="lead" data-sw-text>Todo dia a Revian relê o histórico de compras e responde três perguntas sobre cada cliente: há quanto tempo comprou, quantas vezes e quanto. A resposta coloca a pessoa em um de nove perfis, escritos em linguagem de clínica.</p>
     </header>
-    <div class="rfm" data-rfm>
-      <div class="mock rfm-map" data-sw-block>
-        <div class="rfm-top" data-sw-atom><b>Os nove perfis, num mapa</b><span>Para a direita, mais tempo sem comprar. Para cima, mais compras e mais valor.</span></div>
-        <div class="rfm-x" aria-hidden="true" data-sw-atom><span>Comprou há pouco</span><span>Faz um tempo</span><span>Faz bastante tempo</span><span>Mais de 12 meses</span></div>
-        <div class="rfm-y" aria-hidden="true" data-sw-atom><span>Sempre, e gasta bem</span><span>Sempre</span><span>Mais de uma vez</span><span>Uma vez</span></div>
-        <div class="rfm-grid" data-rfm-grid>
-          <button type="button" class="rg rfm-green is-on" data-id="champions" style="grid-area:1 / 1 / 2 / 2" aria-pressed="true"><b>Melhores clientes</b></button>
-          <button type="button" class="rg rfm-teal" data-id="loyal" style="grid-area:2 / 1 / 3 / 2" aria-pressed="false"><b>Clientes frequentes</b></button>
-          <button type="button" class="rg rfm-violet" data-id="promising" style="grid-area:3 / 1 / 4 / 2" aria-pressed="false"><b>Clientes promissores</b></button>
-          <button type="button" class="rg rfm-blue" data-id="one_time_recent" style="grid-area:4 / 1 / 5 / 2" aria-pressed="false"><b>Vieram uma vez, recentemente</b></button>
-          <button type="button" class="rg rfm-sand" data-id="middle" style="grid-area:1 / 2 / 5 / 3" aria-pressed="false"><b>Esfriando</b></button>
-          <button type="button" class="rg rfm-rose" data-id="high_value_at_risk" style="grid-area:1 / 3 / 2 / 4" aria-pressed="false"><b>Gastavam bem e sumiram</b></button>
-          <button type="button" class="rg rfm-amber" data-id="repeat_at_risk" style="grid-area:2 / 3 / 4 / 4" aria-pressed="false"><b>Vinham sempre e sumiram</b></button>
-          <button type="button" class="rg rfm-slate" data-id="one_time_old" style="grid-area:4 / 3 / 5 / 4" aria-pressed="false"><b>Vieram uma vez e não voltaram</b></button>
-          <button type="button" class="rg rfm-non" data-id="no_purchases" style="grid-area:1 / 4 / 5 / 5" aria-pressed="false"><b>Sem compras no último ano</b></button>
-          <div class="rfm-dots" aria-hidden="true" data-rfm-dots></div>
+    <div class="mock story" data-story data-sw-block>
+      <div class="story-top" data-sw-atom>
+        <div class="reader-tabs" role="tablist" aria-label="Clientes de exemplo">
+          <button type="button" role="tab" aria-selected="true" data-story-tab="0"><span class="avatar" data-tone="t">MC</span>Marina</button>
+          <button type="button" role="tab" aria-selected="false" data-story-tab="1"><span class="avatar" data-tone="s">PM</span>Paulo</button>
+          <button type="button" role="tab" aria-selected="false" data-story-tab="2"><span class="avatar" data-tone="m">CD</span>Carla</button>
+        </div>
+        <span class="cal-key"><i></i>compra</span>
+      </div>
+      <div class="cal" aria-hidden="true" data-sw-atom>
+          <div class="cal-m rfm-blue is-buy"><span data-s="J">jan</span><i></i></div>
+          <div class="cal-m rfm-blue"><span data-s="F">fev</span><i></i></div>
+          <div class="cal-m rfm-violet is-buy"><span data-s="M">mar</span><i></i></div>
+          <div class="cal-m rfm-violet is-buy"><span data-s="A">abr</span><i></i></div>
+          <div class="cal-m rfm-teal is-buy"><span data-s="M">mai</span><i></i></div>
+          <div class="cal-m rfm-green is-buy"><span data-s="J">jun</span><i></i></div>
+          <div class="cal-m rfm-green"><span data-s="J">jul</span><i></i></div>
+          <div class="cal-m rfm-green"><span data-s="A">ago</span><i></i></div>
+          <div class="cal-m rfm-sand"><span data-s="S">set</span><i></i></div>
+          <div class="cal-m rfm-sand"><span data-s="O">out</span><i></i></div>
+          <div class="cal-m rfm-sand"><span data-s="N">nov</span><i></i></div>
+          <div class="cal-m rfm-rose is-now"><span data-s="D">dez</span><i></i></div>
+          <div class="cal-m"><span data-s="J">jan</span><i></i></div>
+          <div class="cal-m"><span data-s="F">fev</span><i></i></div>
+      </div>
+      <div class="story-steps" role="group" aria-label="Momentos do ano" data-story-steps data-sw-atom>
+          <button type="button" data-step="0"><b>1</b>Primeira compra</button>
+          <button type="button" data-step="1"><b>2</b>Voltou</button>
+          <button type="button" data-step="2"><b>3</b>Todo mês</button>
+          <button type="button" data-step="3"><b>4</b>Pacote</button>
+          <button type="button" data-step="4"><b>5</b>3 meses fora</button>
+          <button type="button" data-step="5" aria-current="step"><b>6</b>6 meses fora</button>
+      </div>
+      <div class="story-body" data-story-body>
+        <div class="story-now" aria-live="polite" data-sw-atom>
+          <span class="ctx-k" data-story-when>Dezembro</span>
+          <p class="story-what" data-story-what>Seis meses sem comprar.</p>
+          <dl class="facts">
+            <div><dt>Última compra</dt><dd data-story-r>há 6 meses</dd></div>
+            <div><dt>Compras no ano</dt><dd data-story-f>5</dd></div>
+            <div><dt>Gasto no ano</dt><dd data-story-m>R$ 4.200</dd></div>
+          </dl>
+        </div>
+        <div class="reader-out rfm-rose is-in" data-story-out data-sw-atom>
+          <span class="ctx-k">Perfil de compra hoje</span>
+          <b data-story-name>Gastavam bem e sumiram</b>
+          <p class="story-desc" data-story-desc>Estão entre os que mais gastaram, mas faz bastante tempo que não compram.</p>
+          <p><span>Como se aproximar:</span> <span data-story-action>Contato individual; perguntar como a pessoa está e entender o interesse atual.</span></p>
         </div>
       </div>
-      <div class="mock rfm-side" data-rfm-side data-sw-block>
-        <div class="reader-tabs" role="tablist" aria-label="Clientes de exemplo" data-sw-atom>
-          <button type="button" role="tab" aria-selected="true" data-rfm-tab="0"><span class="avatar" data-tone="t">MC</span>Marina</button>
-          <button type="button" role="tab" aria-selected="false" data-rfm-tab="1"><span class="avatar" data-tone="s">PM</span>Paulo</button>
-          <button type="button" role="tab" aria-selected="false" data-rfm-tab="2"><span class="avatar" data-tone="m">CD</span>Carla</button>
-          <button type="button" role="tab" aria-selected="false" data-rfm-tab="3"><span class="avatar" data-tone="t">JP</span>Júlia</button>
-        </div>
-        <ul class="checks" data-rfm-facts>
-          <li class="is-done" data-sw-atom><i class="box"><svg class="ico"><use href="#i-check"/></svg></i><div><b>Há quanto tempo comprou?</b><span data-rfm-r>Última compra há 12 dias.</span></div></li>
-          <li class="is-done" data-sw-atom><i class="box"><svg class="ico"><use href="#i-check"/></svg></i><div><b>Quantas vezes comprou?</b><span data-rfm-f>6 compras no último ano.</span></div></li>
-          <li class="is-done" data-sw-atom><i class="box"><svg class="ico"><use href="#i-check"/></svg></i><div><b>Quanto comprou?</b><span data-rfm-m>R$ 4.200 no último ano, após descontos.</span></div></li>
-        </ul>
-        <div class="reader-out rfm-green is-in" data-rfm-out data-sw-atom>
-          <span class="ctx-k">Perfil de compra</span>
-          <b data-rfm-name>Melhores clientes</b>
-          <p class="rfm-desc" data-rfm-desc>Vêm sempre, gastam bem e compraram recentemente.</p>
-          <p><span>Como se aproximar:</span> <span data-rfm-action>Agradecer a confiança, ouvir a experiência e ajudar a organizar a próxima visita.</span></p>
-          <p class="rfm-more"><span>Ritmo:</span> <span data-rfm-cadence>Uma abordagem e uma retomada após 7 dias; depois, pausar por 30 dias.</span></p>
-          <p class="rfm-more"><span>Evitar:</span> <span data-rfm-avoid>Desconto automático ou tratar quem acabou de comparecer como cliente perdido.</span></p>
-        </div>
+      <div class="legend" role="group" aria-label="Os nove perfis" data-sw-atom>
+        <span class="ctx-k">Os nove perfis</span>
+          <button type="button" class="pchip rfm-green" data-id="champions" aria-pressed="false"><i class="key"></i>Melhores clientes</button>
+          <button type="button" class="pchip rfm-teal" data-id="loyal" aria-pressed="false"><i class="key"></i>Clientes frequentes</button>
+          <button type="button" class="pchip rfm-violet" data-id="promising" aria-pressed="false"><i class="key"></i>Clientes promissores</button>
+          <button type="button" class="pchip rfm-blue" data-id="one_time_recent" aria-pressed="false"><i class="key"></i>Vieram uma vez, recentemente</button>
+          <button type="button" class="pchip rfm-sand" data-id="middle" aria-pressed="false"><i class="key"></i>Esfriando</button>
+          <button type="button" class="pchip rfm-rose is-on" data-id="high_value_at_risk" aria-pressed="true"><i class="key"></i>Gastavam bem e sumiram</button>
+          <button type="button" class="pchip rfm-amber" data-id="repeat_at_risk" aria-pressed="false"><i class="key"></i>Vinham sempre e sumiram</button>
+          <button type="button" class="pchip rfm-slate" data-id="one_time_old" aria-pressed="false"><i class="key"></i>Vieram uma vez e não voltaram</button>
+          <button type="button" class="pchip rfm-non" data-id="no_purchases" aria-pressed="false"><i class="key"></i>Sem compras no último ano</button>
       </div>
     </div>
-    <p class="caption" data-sw-text>Cada ponto é um cliente. Escolha um perfil ou um cliente para ver os detalhes; os pontos mudam de perfil conforme o tempo passa e as compras acontecem.</p>
+    <p class="caption" data-sw-text>O perfil muda sozinho conforme o tempo passa e as compras acontecem, e a forma de falar com cada cliente muda junto.</p>
   </div>
 </section>
 
-<section class="section pillars-section" data-swarm>
+<section class="section flow-section" data-swarm>
   <div class="wrap">
     <header class="head" data-sw-text>
       <h2 class="title">Conectar. Analisar. Agir.</h2>
       <p class="lead">Três passos sobre os dados que a clínica já tem.</p>
     </header>
-    <div class="pillars">
-      <a class="pillar" href="#integracoes" data-sw-block>
-        <span class="pillar-icons" aria-hidden="true"><i data-tone="d"><svg class="ico"><use href="#i-layers"/></svg></i><i data-tone="t"><svg class="ico"><use href="#i-users"/></svg></i><i data-tone="s"><svg class="ico"><use href="#i-calendar"/></svg></i></span>
-        <h3>Conectar</h3>
-        <p>A Revian se liga ao sistema de gestão que a clínica já usa e reúne clientes, vendas e agenda em um só lugar, atualizados todo dia.</p>
-        <span class="more">Ver os sistemas<svg class="ico"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="pillar" href="#clientes" data-sw-block>
-        <span class="pillar-icons" aria-hidden="true"><i data-tone="t"><svg class="ico"><use href="#i-chart"/></svg></i><i data-tone="s"><svg class="ico"><use href="#i-filter"/></svg></i><i data-tone="d"><svg class="ico"><use href="#i-clock"/></svg></i></span>
-        <h3>Analisar</h3>
-        <p>A camada de inteligência organiza a base em perfis de compra, segmentações e prazos de retorno, e mostra quem priorizar.</p>
-        <span class="more">Ver a visão geral<svg class="ico"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="pillar" href="#segmentacoes" data-sw-block>
-        <span class="pillar-icons" aria-hidden="true"><i data-tone="s"><svg class="ico"><use href="#i-megaphone"/></svg></i><i data-tone="d"><svg class="ico"><use href="#i-chat"/></svg></i><i data-tone="t"><svg class="ico"><use href="#i-whats"/></svg></i></span>
-        <h3>Agir</h3>
-        <p>Gere campanhas, personalize a mensagem de cada cliente e leve a conversa para o WhatsApp.</p>
-        <span class="more">Montar uma campanha<svg class="ico"><use href="#i-arrow"/></svg></span>
-      </a>
-    </div>
+    <ol class="flow" data-flow>
+      <li class="flow-step is-live is-done" data-sw-block>
+        <div class="flow-head"><span class="flow-n">1</span><h3>Conectar</h3></div>
+        <p>A Revian se liga ao sistema de gestão que a clínica já usa e traz clientes, vendas e agenda, atualizados todo dia.</p>
+        <div class="flow-demo">
+          <span class="ctx-k">Do sistema da clínica</span>
+          <ul class="srcs">
+            <li style="--i:0"><svg class="ico"><use href="#i-users"/></svg><span>Cadastro de clientes</span><i class="src-ok"><svg class="ico"><use href="#i-check"/></svg></i></li>
+            <li style="--i:1"><svg class="ico"><use href="#i-card"/></svg><span>Vendas</span><i class="src-ok"><svg class="ico"><use href="#i-check"/></svg></i></li>
+            <li style="--i:2"><svg class="ico"><use href="#i-calendar"/></svg><span>Agenda</span><i class="src-ok"><svg class="ico"><use href="#i-check"/></svg></i></li>
+          </ul>
+          <p class="flow-total"><b data-flow-n="2480">2.480</b>clientes em um só lugar</p>
+        </div>
+        <a class="more" href="#integracoes">Ver os sistemas<svg class="ico"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li class="flow-step is-live is-done" data-sw-block>
+        <div class="flow-head"><span class="flow-n">2</span><h3>Analisar</h3></div>
+        <p>Organiza a base em perfis de compra, segmentações e prazos de retorno, e mostra quem priorizar.</p>
+        <div class="flow-demo">
+          <span class="ctx-k">A base, separada por perfil</span>
+          <div class="split" aria-hidden="true"><i class="rfm-green" style="--w:148"></i><i class="rfm-teal" style="--w:173"></i><i class="rfm-violet" style="--w:121"></i><i class="rfm-blue" style="--w:162"></i><i class="rfm-sand" style="--w:301"></i><i class="rfm-rose" style="--w:94"></i><i class="rfm-amber" style="--w:83"></i><i class="rfm-slate" style="--w:386"></i><i class="rfm-non" style="--w:1012"></i></div>
+          <ul class="groups">
+            <li class="rfm-green" style="--i:0"><i class="key"></i><span>Melhores clientes</span><b>148</b></li>
+            <li class="rfm-sand" style="--i:1"><i class="key"></i><span>Esfriando</span><b>301</b></li>
+            <li class="rfm-rose is-pick" style="--i:2"><i class="key"></i><span>Gastavam bem e sumiram<small>Quem priorizar agora</small></span><b>94</b></li>
+          </ul>
+        </div>
+        <a class="more" href="#clientes">Ver a visão geral<svg class="ico"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li class="flow-step is-live is-done" data-sw-block>
+        <div class="flow-head"><span class="flow-n">3</span><h3>Agir</h3></div>
+        <p>Gera campanhas, personaliza a mensagem de cada cliente e leva a conversa para o WhatsApp.</p>
+        <div class="flow-demo">
+          <span class="ctx-k">Para: Gastavam bem e sumiram</span>
+          <div class="msg out flow-msg"><b>Oi, <span data-flow-name>Marina</span>!</b><span data-flow-text>Faz um tempo que você não aparece por aqui. Como você está?</span></div>
+          <div class="flow-send">
+            <span class="flow-faces" aria-hidden="true"><span class="avatar is-on" data-tone="t">MC</span><span class="avatar" data-tone="m">CD</span><span class="avatar" data-tone="s">PM</span><span class="avatar" data-tone="t">JP</span><em>+90</em></span>
+            <span class="channels is-on" aria-hidden="true"><i><svg class="ico"><use href="#i-whats"/></svg></i></span>
+          </div>
+          <p class="flow-total"><b data-flow-n="94">94</b>mensagens personalizadas</p>
+        </div>
+        <a class="more" href="#segmentacoes">Montar uma campanha<svg class="ico"><use href="#i-arrow"/></svg></a>
+      </li>
+    </ol>
   </div>
 </section>
 

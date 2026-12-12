@@ -128,165 +128,192 @@
     }, function (v) { visible = v; });
   })();
 
-  /* ── Mapa de perfis: cada ponto é um cliente ────────────── */
+  /* ── A história de um cliente, mês a mês ────────────────── */
   (function () {
-    var box = $('[data-rfm]');
+    var box = $('[data-story]');
     if (!box) return;
-    var grid = $('[data-rfm-grid]', box), layer = $('[data-rfm-dots]', box), side = $('[data-rfm-side]', box);
-    var regions = {}, tone = {};
-    $$('.rg', grid).forEach(function (b) {
-      var id = b.getAttribute('data-id');
-      regions[id] = b;
-      tone[id] = (b.className.match(/rfm-[a-z]+/) || [''])[0];
-    });
-    var tabs = $$('[data-rfm-tab]', box), rows = $$('[data-rfm-facts] li', box), out = $('[data-rfm-out]', box);
-    var cell = { r: $('[data-rfm-r]', box), f: $('[data-rfm-f]', box), m: $('[data-rfm-m]', box) };
-    var text = { name: $('[data-rfm-name]', box), desc: $('[data-rfm-desc]', box), action: $('[data-rfm-action]', box), cadence: $('[data-rfm-cadence]', box), avoid: $('[data-rfm-avoid]', box) };
+    var MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+    // at: mês (0 = janeiro) em que o momento acontece; buys: meses com compra
     var CLIENTS = [
-      { who: 'MC', id: 'champions', r: 'Última compra há 12 dias.', f: '6 compras no último ano.', m: 'R$ 4.200 no último ano, após descontos.' },
-      { who: 'PM', id: 'one_time_recent', r: 'Última compra há 9 dias.', f: '1 compra no último ano.', m: 'R$ 220 no último ano, após descontos.' },
-      { who: 'CD', id: 'high_value_at_risk', r: 'Última compra há 7 meses.', f: '5 compras no último ano.', m: 'R$ 3.900 no último ano, após descontos.' },
-      { who: 'JP', id: 'middle', r: 'Última compra há 4 meses.', f: '2 compras no último ano.', m: 'R$ 540 no último ano, após descontos.' }
+      { buys: [0, 2, 3, 4, 5], steps: [
+        { at: 0, id: 'one_time_recent', tag: 'Primeira compra', what: 'Marina faz a primeira compra na clínica.', r: 'hoje', f: '1', m: 'R$ 220' },
+        { at: 2, id: 'promising', tag: 'Voltou', what: 'Ela volta e compra de novo.', r: 'hoje', f: '2', m: 'R$ 610' },
+        { at: 4, id: 'loyal', tag: 'Todo mês', what: 'Passa a vir todo mês.', r: 'hoje', f: '4', m: 'R$ 1.380' },
+        { at: 5, id: 'champions', tag: 'Pacote', what: 'Fecha um pacote e vira uma das clientes que mais compram.', r: 'hoje', f: '5', m: 'R$ 4.200' },
+        { at: 8, id: 'middle', tag: '3 meses fora', what: 'Três meses sem aparecer.', r: 'há 3 meses', f: '5', m: 'R$ 4.200' },
+        { at: 11, id: 'high_value_at_risk', tag: '6 meses fora', what: 'Seis meses sem comprar.', r: 'há 6 meses', f: '5', m: 'R$ 4.200' }
+      ] },
+      { buys: [0], steps: [
+        { at: 0, id: 'one_time_recent', tag: 'Uma compra', what: 'Paulo compra pela primeira vez.', r: 'hoje', f: '1', m: 'R$ 220' },
+        { at: 6, id: 'one_time_old', tag: '6 meses depois', what: 'Seis meses e ele não voltou.', r: 'há 6 meses', f: '1', m: 'R$ 220' },
+        { at: 13, id: 'no_purchases', tag: 'Mais de um ano', what: 'Mais de um ano sem comprar.', r: 'há 13 meses', f: '0', m: 'R$ 0' }
+      ] },
+      { buys: [0, 1, 2, 3], steps: [
+        { at: 3, id: 'loyal', tag: 'Todo mês', what: 'Carla vem todo mês desde janeiro.', r: 'hoje', f: '4', m: 'R$ 780' },
+        { at: 6, id: 'middle', tag: '3 meses fora', what: 'Três meses sem vir.', r: 'há 3 meses', f: '4', m: 'R$ 780' },
+        { at: 10, id: 'repeat_at_risk', tag: '7 meses fora', what: 'Sete meses sem comprar.', r: 'há 7 meses', f: '4', m: 'R$ 780' }
+      ] }
     ];
-    var COUNT = { no_purchases: 13, one_time_old: 8, middle: 11, loyal: 6, one_time_recent: 6, champions: 5, promising: 6, high_value_at_risk: 4, repeat_at_risk: 8 };
-    // para onde um cliente costuma ir quando o tempo passa ou quando volta a comprar
-    var NEXT = {
-      champions: ['middle', 'loyal'], loyal: ['middle', 'champions'], promising: ['middle', 'loyal'],
-      one_time_recent: ['middle', 'promising'], middle: ['promising', 'repeat_at_risk', 'one_time_old', 'loyal'],
-      high_value_at_risk: ['champions', 'no_purchases'], repeat_at_risk: ['loyal', 'no_purchases'],
-      one_time_old: ['one_time_recent', 'no_purchases'], no_purchases: ['one_time_recent']
+    var cells = $$('.cal-m', box), tabs = $$('[data-story-tab]', box), stepsEl = $('[data-story-steps]', box);
+    var body = $('[data-story-body]', box), out = $('[data-story-out]', box), chips = $$('.pchip', box);
+    var el = {
+      when: $('[data-story-when]', box), what: $('[data-story-what]', box),
+      r: $('[data-story-r]', box), f: $('[data-story-f]', box), m: $('[data-story-m]', box),
+      name: $('[data-story-name]', box), desc: $('[data-story-desc]', box), action: $('[data-story-action]', box)
     };
-    var dots = [], stars = [], plain = [], seed = 11;
-    var run = 0, at = 0, current = 'champions', touched = false, placed = false, mapSeen = false, sideSeen = false;
-    function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    function firstSentence(s) { var end = s.indexOf('. '); return end < 0 ? s : s.slice(0, end + 1); }
-
-    // lugar dentro do perfil: o candidato mais longe dos pontos que já estão lá
-    function spot(d, pick) {
-      var best = -1, n, k, o, near, fx, fy, dist;
-      for (n = 0; n < 12; n++) {
-        fx = pick(); fy = pick(); near = 9;
-        for (k = 0; k < dots.length; k++) {
-          o = dots[k];
-          if (o === d || o.id !== d.id) continue;
-          dist = Math.abs(o.fx - fx) + Math.abs(o.fy - fy);
-          if (dist < near) near = dist;
-        }
-        if (near > best) { best = near; d.fx = fx; d.fy = fy; }
-      }
-    }
-    function dot(id, who) {
-      var d = { el: document.createElement('i'), id: id, fx: 0.5, fy: 0.5, star: !!who, focus: false };
-      if (who) d.el.textContent = who;
-      spot(d, rand);
-      layer.appendChild(d.el);
-      dots.push(d);
-      return d;
-    }
-    CLIENTS.forEach(function (c) { stars.push(dot(c.id, c.who)); });
-    Object.keys(COUNT).forEach(function (id) { for (var n = 0; n < COUNT[id]; n++) plain.push(dot(id)); });
-
-    function put(d, raw) {
-      var g = grid.getBoundingClientRect(), el = regions[d.id], r = el.getBoundingClientRect();
-      var pad = d.star ? 17 : 9;
-      var top = $('b', el).getBoundingClientRect().bottom - r.top + pad;
-      var x = raw ? g.width / 2 : r.left - g.left + pad + d.fx * Math.max(1, r.width - pad * 2);
-      var y = raw ? g.height / 2 : r.top - g.top + top + d.fy * Math.max(1, r.height - top - pad);
-      d.el.style.setProperty('--x', x.toFixed(1) + 'px');
-      d.el.style.setProperty('--y', y.toFixed(1) + 'px');
-      d.el.className = 'cd ' + (raw ? 'is-raw' : tone[d.id]) + (d.star ? ' is-star' : '') + (d.focus ? ' is-focus' : '');
-    }
-    function layout() { dots.forEach(function (d) { put(d, !placed); }); }
-
-    function fill(id) {
-      var p = PROFILES[id];
-      text.name.textContent = $('b', regions[id]).textContent;
-      text.desc.textContent = p[0];
-      text.action.textContent = firstSentence(p[1]);
-      text.cadence.textContent = p[2];
-      text.avoid.textContent = p[3];
-    }
-    function mark(id) {
-      Object.keys(regions).forEach(function (k) {
-        regions[k].classList.toggle('is-on', k === id);
-        regions[k].setAttribute('aria-pressed', String(k === id));
-      });
-    }
-    function panel(id) {
-      current = id;
-      out.className = 'reader-out ' + tone[id] + ' is-in';
-      fill(id);
-      mark(id);
-    }
-    function focus(star) { stars.forEach(function (d) { d.focus = d === star; put(d, !placed); }); }
-    // o cartão do perfil guarda a altura do maior texto, para a página não pular a cada cliente
-    function reserve() {
-      if (side.classList.contains('is-profile')) return;
-      var max = 0;
-      out.style.minHeight = '';
-      CLIENTS.forEach(function (c) { fill(c.id); max = Math.max(max, out.offsetHeight); });
-      fill(current);
-      out.style.minHeight = max + 'px';
-    }
-    function client(n, instant) {
-      var id = ++run, c = CLIENTS[n];
-      at = n;
-      side.classList.remove('is-profile');
-      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === n)); });
-      cell.r.textContent = c.r; cell.f.textContent = c.f; cell.m.textContent = c.m;
-      focus(stars[n]);
-      if (instant) { rows.forEach(function (li) { li.classList.add('is-done'); }); panel(c.id); return; }
-      rows.forEach(function (li) { li.classList.remove('is-done'); });
-      out.classList.remove('is-in');
-      mark(null);
-      rows.forEach(function (li, k) {
-        setTimeout(function () { if (id === run) li.classList.add('is-done'); }, 400 + k * 560);
-      });
-      setTimeout(function () { if (id === run) panel(c.id); }, 400 + rows.length * 560);
-    }
-    function profile(id) {
-      run++;
-      tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
-      side.classList.add('is-profile');
-      focus(null);
-      panel(id);
-    }
-    tabs.forEach(function (t, n) { t.addEventListener('click', function () { touched = true; client(n, reduced); }); });
-    Object.keys(regions).forEach(function (id) {
-      regions[id].addEventListener('click', function () { touched = true; profile(id); });
+    var tone = {}, label = {};
+    chips.forEach(function (ch) {
+      var id = ch.getAttribute('data-id');
+      tone[id] = (ch.className.match(/rfm-[a-z]+/) || [''])[0];
+      label[id] = ch.textContent.trim();
     });
-    var again = 0;
-    function relayout() {
-      clearTimeout(again);
-      again = setTimeout(function () { layout(); reserve(); }, 150);
-    }
-    if (window.ResizeObserver) new ResizeObserver(relayout).observe(grid);
-    else window.addEventListener('resize', relayout);
+    var c = -1, s = 0, touched = false, visible = false, hold = 0;
+    function firstSentence(t) { var end = t.indexOf('. '); return end < 0 ? t : t.slice(0, end + 1); }
 
-    if (reduced) { placed = true; layout(); client(0, true); reserve(); return; }
-    rows.forEach(function (li) { li.classList.remove('is-done'); });
-    out.classList.remove('is-in');
-    mark(null);
-    layout();
+    function stepper() {
+      while (stepsEl.firstChild) stepsEl.removeChild(stepsEl.firstChild);
+      CLIENTS[c].steps.forEach(function (st, k) {
+        var b = document.createElement('button'), n = document.createElement('b');
+        b.type = 'button';
+        b.setAttribute('data-step', k);
+        n.textContent = k + 1;
+        b.appendChild(n);
+        b.appendChild(document.createTextNode(st.tag));
+        stepsEl.appendChild(b);
+      });
+    }
+    function show(nc, ns, animate) {
+      var fresh = nc !== c;
+      c = nc; s = ns;
+      var cl = CLIENTS[c], st = cl.steps[s], p = PROFILES[st.id];
+      if (fresh) stepper();
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === c)); });
+      $$('button', stepsEl).forEach(function (b, k) {
+        if (k === s) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+      // cada mês fica com a cor do perfil em que o cliente estava
+      cells.forEach(function (cell, m) {
+        var id = '', k;
+        if (m <= st.at) for (k = 0; k <= s; k++) if (cl.steps[k].at <= m) id = cl.steps[k].id;
+        cell.className = 'cal-m' + (id ? ' ' + tone[id] : '') +
+          (m <= st.at && cl.buys.indexOf(m) > -1 ? ' is-buy' : '') + (m === st.at ? ' is-now' : '');
+      });
+      el.when.textContent = MONTHS[st.at % 12] + (st.at > 11 ? ' do ano seguinte' : '');
+      el.what.textContent = st.what;
+      ['r', 'f', 'm'].forEach(function (k) {
+        var node = el[k], tile = node.parentNode, changed = node.textContent !== st[k];
+        node.textContent = st[k];
+        tile.classList.remove('is-new');
+        if (animate && changed) { void tile.offsetWidth; tile.classList.add('is-new'); }
+      });
+      out.className = 'reader-out ' + tone[st.id] + ' is-in';
+      el.name.textContent = label[st.id];
+      el.desc.textContent = p[0];
+      el.action.textContent = firstSentence(p[1]);
+      chips.forEach(function (ch) {
+        var on = ch.getAttribute('data-id') === st.id;
+        ch.classList.toggle('is-on', on);
+        ch.setAttribute('aria-pressed', String(on));
+      });
+      if (animate) { body.classList.remove('is-swap'); void body.offsetWidth; body.classList.add('is-swap'); }
+    }
+    // guarda a altura do maior momento, para a página não pular quando o texto muda
+    function reserve() {
+      var kc = c, ks = s, hb = 0, hs = 0;
+      body.style.minHeight = ''; stepsEl.style.minHeight = '';
+      CLIENTS.forEach(function (cl, i) {
+        cl.steps.forEach(function (st, k) {
+          show(i, k, false);
+          hb = Math.max(hb, body.offsetHeight); hs = Math.max(hs, stepsEl.offsetHeight);
+        });
+      });
+      show(kc, ks, false);
+      body.style.minHeight = hb + 'px'; stepsEl.style.minHeight = hs + 'px';
+    }
+
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { touched = true; show(k, 0, true); }); });
+    stepsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      touched = true;
+      show(c, +b.getAttribute('data-step'), true);
+    });
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        var id = ch.getAttribute('data-id'), order = [c, (c + 1) % 3, (c + 2) % 3], i, k;
+        touched = true;
+        for (i = 0; i < order.length; i++) for (k = 0; k < CLIENTS[order[i]].steps.length; k++) {
+          if (CLIENTS[order[i]].steps[k].id === id) { show(order[i], k, true); return; }
+        }
+      });
+    });
+    var width = 0, again = 0;
+    if (window.ResizeObserver) new ResizeObserver(function (entries) {
+      var w = Math.round(entries[0].contentRect.width);
+      if (w === width) return;
+      width = w;
+      clearTimeout(again);
+      again = setTimeout(reserve, 150);
+    }).observe(box);
+
+    if (reduced) { show(0, CLIENTS[0].steps.length - 1, false); reserve(); return; }
+    show(0, 0, false);
     reserve();
-    stage(grid, function () {
-      // os clientes saem do meio do mapa e vão cada um para o seu perfil
-      placed = true;
-      dots.forEach(function (d, n) { setTimeout(function () { put(d, false); }, 150 + n * 18); });
+    stage(box, function () {
       setInterval(function () {
-        if (!mapSeen) return;
-        var d = plain[Math.floor(Math.random() * plain.length)], to = NEXT[d.id];
-        d.id = to[Math.floor(Math.random() * to.length)];
-        spot(d, Math.random);
-        put(d, false);
-      }, 1700);
-    }, function (v) { mapSeen = v; });
-    stage(side, function () {
-      setTimeout(function () { if (!touched) client(0); }, 500);
+        if (touched || !visible) return;
+        if (s < CLIENTS[c].steps.length - 1) { hold = 0; show(c, s + 1, true); }
+        else if (++hold > 1) { hold = 0; show((c + 1) % CLIENTS.length, 0, true); }
+      }, 3400);
+    }, function (v) { visible = v; });
+  })();
+
+  /* ── Conectar, analisar, agir: um passo de cada vez ─────── */
+  (function () {
+    var box = $('[data-flow]');
+    if (!box) return;
+    var steps = $$('.flow-step', box), text = $('[data-flow-text]', box), name = $('[data-flow-name]', box);
+    var faces = $$('.flow-faces .avatar', box), NAMES = ['Marina', 'Carla', 'Paulo', 'Júlia'];
+    if (reduced) return;
+    var full = text.textContent, ready = [], at = 0, busy = false, seen = false, who = 0;
+    steps.forEach(function (st) {
+      st.classList.remove('is-live', 'is-done');
+      var n = $('[data-flow-n]', st);
+      if (n) n.textContent = '0';
+    });
+    text.style.minHeight = text.offsetHeight + 'px';
+    text.textContent = '';
+
+    function type(done) {
+      var words = full.split(' '), w = 0;
+      (function tick() {
+        text.textContent = words.slice(0, ++w).join(' ');
+        if (w < words.length) setTimeout(tick, 40 + Math.random() * 50); else done();
+      })();
+    }
+    // depois de pronto, a mesma mensagem passa de cliente em cliente
+    function rotate() {
       setInterval(function () {
-        if (!touched && sideSeen) client((at + 1) % CLIENTS.length);
-      }, 6400);
-    }, function (v) { sideSeen = v; });
+        if (!seen) return;
+        who = (who + 1) % NAMES.length;
+        name.textContent = NAMES[who];
+        name.classList.remove('is-pop'); void name.offsetWidth; name.classList.add('is-pop');
+        faces.forEach(function (f, k) { f.classList.toggle('is-on', k === who); });
+      }, 2400);
+    }
+    function next() {
+      if (busy || at >= steps.length || !ready[at]) return;
+      busy = true;
+      var k = at, st = steps[k], n = $('[data-flow-n]', st);
+      function done() { st.classList.add('is-done'); busy = false; at++; next(); }
+      st.classList.add('is-live');
+      if (n) count(n, 0, +n.getAttribute('data-flow-n'), 1600);
+      if (k === 2) setTimeout(function () { type(function () { setTimeout(done, 400); rotate(); }); }, 450);
+      else setTimeout(done, 2300);
+    }
+    steps.forEach(function (st, k) {
+      stage(st, function () { ready[k] = true; next(); }, k === 2 ? function (v) { seen = v; } : null);
+    });
   })();
 
   /* ── Criar agente: forma e cor ──────────────────────────── */

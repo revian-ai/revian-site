@@ -36,7 +36,8 @@ off-screen and it would never start. Without JavaScript, with
 complete. `?static` forces that finished state for screenshots and printing.
 
 The product panels are HTML illustrations, not screenshots: the Clientes overview with
-the profile tiles, the nine-profile map where each dot is a client, return
+the profile tiles, the month-by-month story of three clients across the nine
+profiles, the three-step flow, return
 deadlines, the segment builder, the client record, the conversations dashboard, the
 agent maker, the control toggle, the Giftback card, the systems hub and the FAQ
 conversations. Clinic, people, procedures, times and counts in them are fictional. They send nothing and collect nothing ("Copiar mensagem"

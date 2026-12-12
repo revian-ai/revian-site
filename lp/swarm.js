@@ -98,11 +98,15 @@
   function tokenize(el) {
     var tokens = [];
     (function walk(node) {
+      // Num contêiner flex ou grid cada filho vira um item: o trecho de texto entra
+      // inteiro num só elemento, como o item anônimo que ele já era, e não palavra
+      // por palavra (o gap do contêiner abriria espaço entre as palavras).
+      var boxed = /flex|grid/.test(getComputedStyle(node).display);
       [].slice.call(node.childNodes).forEach(function (k) {
         if (k.nodeType === 3) {
           if (!k.nodeValue.trim()) return;
           var frag = document.createDocumentFragment();
-          k.nodeValue.split(/(\s+)/).forEach(function (part) {
+          (boxed ? [k.nodeValue] : k.nodeValue.split(/(\s+)/)).forEach(function (part) {
             if (!part) return;
             if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
             // Elemento próprio, não <span>: regras da página como ".x span { … }"
