@@ -1,5 +1,4 @@
-/* Revian /lp/: cabeçalho, menu e as ilustrações vivas do produto.
-   Tudo aqui é demonstração com dados fictícios; nada é enviado. */
+/* Revian /lp/: cabeçalho, menu e os painéis vivos da página. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -225,12 +224,11 @@
     var channels = $('.channels', box);
     $('[data-seg-campaign]', box).addEventListener('click', function () {
       channels.classList.add('is-on');
-      note.textContent = 'Escolha o canal: WhatsApp, SMS, e-mail ou push. Nesta ilustração nada é enviado.';
+      note.textContent = 'Escolha o canal: WhatsApp, SMS, e-mail ou push.';
       setTimeout(function () { channels.classList.remove('is-on'); note.textContent = noteText; }, 3600);
     });
     $('[data-seg-export]', box).addEventListener('click', function () {
       exportLabel.textContent = 'Lista exportada';
-      note.textContent = 'Nesta ilustração nenhum arquivo é gerado.';
       setTimeout(function () { exportLabel.textContent = 'Exportar lista'; note.textContent = noteText; }, 2600);
     });
 
@@ -392,77 +390,118 @@
     stage(box, function () { show(0); });
   })();
 
-  /* ── Conversas do atendimento ───────────────────────────── */
-  $$('[data-thread]').forEach(function (el) {
-    var msgs = $$('[data-msg]', el);
-    var texts = msgs.map(function (m) { return m.hasAttribute('data-type') ? m.textContent : null; });
-    var fires = msgs.map(function (m) { return m.getAttribute('data-fire'); }).filter(Boolean);
-    var host = el.closest('[data-console]') || el;
-    var loop = +el.getAttribute('data-loop') || 0;
-    var run = 0, visible = false, waiting = false;
+  /* ── Sistemas: o nome Revian nasce de uma partícula ─────── */
+  // O ponto do "i" pulsa e solta ondas. Cada onda acende os pontos por onde
+  // passa, até o nome inteiro aparecer; depois as ondas seguem correndo.
+  (function () {
+    var core = $('[data-wordmark]');
+    if (!core) return;
+    var canvas = $('canvas', core), img = $('img', core);
+    if (reduced || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var MIST = '240,245,244', TURQ = '94,186,178';
+    var word = [], field = [], origin = { x: 0, y: 0 }, far = 1, pitch = 4;
+    var W = 0, H = 0, t0 = 0, raf = 0, visible = false, ready = false;
 
-    if (reduced) {
-      msgs.forEach(function (m) { m.classList.add('is-in'); });
-      fires.forEach(function (c) { host.classList.add(c); });
-      return;
-    }
-
-    function reset() {
-      msgs.forEach(function (m, i) {
-        m.classList.remove('is-in');
-        if (texts[i] != null) m.textContent = texts[i];
-      });
-      $$('.typing', el).forEach(function (t) { t.remove(); });
-      fires.forEach(function (c) { host.classList.remove(c); });
-    }
-
-    function play() {
-      var id = ++run, i = 0;
-      waiting = false;
-      reset();
-      function later(fn, ms) { setTimeout(function () { if (id === run) fn(); }, ms); }
-      function landed(m) {
-        var c = m.getAttribute('data-fire');
-        if (c) host.classList.add(c);
-      }
-      function next() {
-        if (i >= msgs.length) {
-          if (loop) later(function () { if (visible) play(); else waiting = true; }, loop);
-          return;
+    function build() {
+      var box = core.getBoundingClientRect();
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = box.width; H = box.height;
+      if (!W || !H) return false;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // o nome é amostrado numa grade de pontos a partir do próprio logo
+      var lw = W * 0.7, lh = lw * 292 / 1040, lx = (W - lw) / 2, ly = (H - lh) / 2;
+      var off = document.createElement('canvas');
+      off.width = Math.ceil(lw); off.height = Math.ceil(lh);
+      var o = off.getContext('2d'), data;
+      try {
+        o.drawImage(img, 0, 0, off.width, off.height);
+        data = o.getImageData(0, 0, off.width, off.height).data;
+      } catch (err) { return false; }
+      pitch = W < 340 ? 3.3 : 3.8;
+      origin = { x: lx + lw * 609.5 / 1040, y: ly + lh * 57.5 / 292 }; // o ponto do "i"
+      word = []; field = []; far = 1;
+      for (var y = pitch / 2; y < H; y += pitch) {
+        for (var x = pitch / 2; x < W; x += pitch) {
+          var ix = Math.round(x - lx), iy = Math.round(y - ly), k = (iy * off.width + ix) * 4;
+          var inside = ix >= 0 && iy >= 0 && ix < off.width && iy < off.height && data[k + 3] > 120;
+          var dx = x - origin.x, dy = y - origin.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (inside) {
+            // o ponto turquesa do logo continua turquesa
+            word.push({ x: x, y: y, d: d, c: data[k + 1] > data[k] + 40 ? TURQ : MIST });
+            if (d > far) far = d;
+          } else field.push({ x: x, y: y, d: d });
         }
-        var m = msgs[i], text = texts[i];
-        i++;
-        if (text == null) {
-          later(function () { m.classList.add('is-in'); landed(m); next(); }, +m.getAttribute('data-wait') || 650);
-          return;
-        }
-        var typing = document.createElement('p');
-        typing.className = 'msg out typing is-in';
-        typing.innerHTML = '<i></i><i></i><i></i>';
-        later(function () {
-          el.insertBefore(typing, m);
-          later(function () {
-            typing.remove();
-            var words = text.split(' '), w = 0;
-            m.textContent = '';
-            m.classList.add('is-in');
-            (function tick() {
-              if (id !== run) return;
-              m.textContent = words.slice(0, ++w).join(' ');
-              if (w < words.length) setTimeout(tick, 45 + Math.random() * 55);
-              else { landed(m); later(next, 520); }
-            })();
-          }, 1050);
-        }, 420);
       }
-      next();
+      return word.length > 40;
     }
 
-    stage(el, play, function (v) {
+    function frame(now) {
+      raf = 0;
+      if (!visible) return;
+      var t = (now - t0) / 1000, speed = far / 2.4;
+      var front = Math.max(0, t - 1.1) * speed; // a partícula pulsa sozinha antes da primeira onda
+      var wave = t * 74, base = pitch * 0.34, i, p, a, r;
+      ctx.clearRect(0, 0, W, H);
+      for (i = 0; i < field.length; i++) {
+        p = field[i];
+        if (p.d > front + 26) continue;
+        a = Math.sin((p.d - wave) / 9);
+        a = a > 0 ? a * a * a : 0;
+        ctx.fillStyle = 'rgba(' + MIST + ',' + (0.05 + a * 0.2).toFixed(3) + ')';
+        ctx.fillRect(p.x - 0.7, p.y - 0.7, 1.4, 1.4);
+      }
+      for (i = 0; i < word.length; i++) {
+        p = word[i];
+        if (p.d > front) continue;
+        r = base * (1 + 1.3 * Math.exp(-(front - p.d) / 14) + 0.16 * Math.sin((p.d - wave) / 9));
+        ctx.fillStyle = 'rgb(' + p.c + ')';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, 6.2832);
+        ctx.fill();
+      }
+      // a partícula de origem e os anéis que ela solta
+      var pulse = 1 + 0.35 * Math.sin(t * 5.2);
+      ctx.fillStyle = 'rgb(' + TURQ + ')';
+      ctx.beginPath();
+      ctx.arc(origin.x, origin.y, base * 2.1 * pulse, 0, 6.2832);
+      ctx.fill();
+      for (i = 0; i < 2; i++) {
+        var ring = ((t * 0.55 + i * 0.5) % 1);
+        ctx.strokeStyle = 'rgba(' + TURQ + ',' + (0.55 * (1 - ring)).toFixed(3) + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(origin.x, origin.y, 4 + ring * 30, 0, 6.2832);
+        ctx.stroke();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    var shown = false; // só depois que o bloco foi revelado na página
+    function start() {
+      if (!ready || !visible || !shown) return;
+      t0 = performance.now();
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    function init() {
+      ready = build();
+      if (!ready) return;
+      core.classList.add('is-live');
+      start();
+    }
+    if (img.complete && img.naturalWidth) init();
+    else img.addEventListener('load', init, { once: true });
+    stage(core, function () { shown = true; start(); }, function (v) {
       visible = v;
-      if (v && waiting) play();
+      if (v) start(); // recomeça toda vez que volta para a tela
     });
-  });
+    var again = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(again);
+      again = setTimeout(function () { if (ready) { ready = build(); start(); } }, 180);
+    });
+  })();
 
   /* ── Controle: assumir e devolver a conversa ────────────── */
   (function () {

@@ -20,9 +20,9 @@
   <link rel="preload" href="./assets/LiberationSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/LiberationSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function(d){var r=d.documentElement;r.classList.add('js');try{if(!/[?&]static\b/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window&&window.requestAnimationFrame){r.classList.add('swarm');setTimeout(function(){if(!window.__swarm)r.classList.remove('swarm')},3000)}}catch(e){}})(document)</script>
-  <link rel="stylesheet" href="./styles.css?v=5">
-  <script src="./swarm.js?v=4" defer></script>
-  <script src="./script.js?v=5" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=6">
+  <script src="./swarm.js?v=5" defer></script>
+  <script src="./script.js?v=6" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -93,7 +93,6 @@
 <section class="hero" data-swarm>
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <a class="pill" href="#segmentacoes" data-sw-text>Novo: Segmentações, monte públicos em blocos<svg class="ico"><use href="#i-arrow"/></svg></a>
     <h1 class="display" data-sw-text><span>A camada de inteligência</span> <span>da sua clínica.</span></h1>
     <p class="lead" data-sw-text>A Revian lê as vendas, a agenda e as conversas da clínica e mostra quem priorizar, quando chamar de volta e o que dizer. E atende no WhatsApp quando você quiser.</p>
     <div class="hero-actions" data-sw-text>
@@ -102,7 +101,7 @@
     </div>
 
     <div class="hero-shot" id="clientes" data-sw-block>
-      <figure class="shot overview" data-overview aria-label="Ilustração da visão geral de clientes: indicadores de compras e os clientes agrupados por perfil de compra">
+      <figure class="shot overview" data-overview aria-label="Visão geral de clientes: indicadores de compras e os clientes agrupados por perfil de compra">
         <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Clientes · Clínica Aurora</span></div>
         <div class="ov-body">
           <nav class="ov-nav" aria-hidden="true">
@@ -144,7 +143,7 @@
         </div>
       </figure>
     </div>
-    <p class="caption" data-sw-text>Ilustração com números fictícios. Toque em um perfil para ver a abordagem sugerida.</p>
+    <p class="caption" data-sw-text>Toque em um perfil para ver a abordagem sugerida.</p>
   </div>
 </section>
 
@@ -156,7 +155,7 @@
     </header>
     <div class="reader-grid">
       <div class="mock reader" data-reader data-sw-block>
-        <div class="mock-head" data-sw-atom><b>Como a Revian lê um cliente</b><span class="mock-dim">Exemplo ilustrativo</span></div>
+        <div class="mock-head" data-sw-atom><b>Como a Revian lê um cliente</b></div>
         <div class="reader-tabs" role="tablist" aria-label="Clientes de exemplo" data-sw-atom>
           <button type="button" role="tab" aria-selected="true" data-reader-tab="0"><span class="avatar" data-tone="t">MC</span>Marina</button>
           <button type="button" role="tab" aria-selected="false" data-reader-tab="1"><span class="avatar" data-tone="s">PM</span>Paulo</button>
@@ -189,34 +188,34 @@
         </ul>
       </div>
     </div>
-    <p class="caption" data-sw-text>Clientes e valores fictícios. A classificação usa faixas de recência, frequência e valor dos últimos 365 dias e descreve o histórico de compras, não uma avaliação clínica.</p>
+    <p class="caption" data-sw-text>A classificação usa faixas de recência, frequência e valor dos últimos 365 dias.</p>
   </div>
 </section>
 
 <section class="section pillars-section" data-swarm>
   <div class="wrap">
     <header class="head" data-sw-text>
-      <h2 class="title">Entender. Agir. Atender.</h2>
-      <p class="lead">Três camadas sobre os dados que a clínica já tem no sistema.</p>
+      <h2 class="title">Conectar. Analisar. Agir.</h2>
+      <p class="lead">Três passos sobre os dados que a clínica já tem.</p>
     </header>
     <div class="pillars">
+      <a class="pillar" href="#integracoes" data-sw-block>
+        <span class="pillar-icons" aria-hidden="true"><i data-tone="d"><svg class="ico"><use href="#i-layers"/></svg></i><i data-tone="t"><svg class="ico"><use href="#i-users"/></svg></i><i data-tone="s"><svg class="ico"><use href="#i-calendar"/></svg></i></span>
+        <h3>Conectar</h3>
+        <p>A Revian se liga ao sistema de gestão que a clínica já usa e reúne clientes, vendas e agenda em um só lugar, atualizados todo dia.</p>
+        <span class="more">Ver os sistemas<svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
       <a class="pillar" href="#clientes" data-sw-block>
-        <span class="pillar-icons" aria-hidden="true"><i data-tone="d"><svg class="ico"><use href="#i-chart"/></svg></i><i data-tone="t"><svg class="ico"><use href="#i-users"/></svg></i><i data-tone="s"><svg class="ico"><use href="#i-layers"/></svg></i></span>
-        <h3>Entender</h3>
-        <p>Perfis de compra, grupos de comportamento e a evolução das compras, atualizados todo dia a partir do sistema da clínica.</p>
+        <span class="pillar-icons" aria-hidden="true"><i data-tone="t"><svg class="ico"><use href="#i-chart"/></svg></i><i data-tone="s"><svg class="ico"><use href="#i-filter"/></svg></i><i data-tone="d"><svg class="ico"><use href="#i-clock"/></svg></i></span>
+        <h3>Analisar</h3>
+        <p>A camada de inteligência organiza a base em perfis de compra, segmentações e prazos de retorno, e mostra quem priorizar.</p>
         <span class="more">Ver a visão geral<svg class="ico"><use href="#i-arrow"/></svg></span>
       </a>
       <a class="pillar" href="#segmentacoes" data-sw-block>
-        <span class="pillar-icons" aria-hidden="true"><i data-tone="t"><svg class="ico"><use href="#i-filter"/></svg></i><i data-tone="s"><svg class="ico"><use href="#i-clock"/></svg></i><i data-tone="d"><svg class="ico"><use href="#i-chat"/></svg></i></span>
+        <span class="pillar-icons" aria-hidden="true"><i data-tone="s"><svg class="ico"><use href="#i-megaphone"/></svg></i><i data-tone="d"><svg class="ico"><use href="#i-chat"/></svg></i><i data-tone="t"><svg class="ico"><use href="#i-whats"/></svg></i></span>
         <h3>Agir</h3>
-        <p>Segmentações em blocos, prazo de retorno por procedimento e uma mensagem sugerida para cada cliente.</p>
-        <span class="more">Montar uma segmentação<svg class="ico"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="pillar" href="#atendimento" data-sw-block>
-        <span class="pillar-icons" aria-hidden="true"><i data-tone="s"><svg class="ico"><use href="#i-chat"/></svg></i><i data-tone="d"><svg class="ico"><use href="#i-calendar"/></svg></i><i data-tone="t"><svg class="ico"><use href="#i-user"/></svg></i></span>
-        <h3>Atender</h3>
-        <p>Um agente no WhatsApp que responde, agenda e avisa a equipe do que precisa de uma pessoa.</p>
-        <span class="more">Conhecer o atendimento<svg class="ico"><use href="#i-arrow"/></svg></span>
+        <p>Gere campanhas, personalize a mensagem de cada cliente e leve a conversa para o WhatsApp.</p>
+        <span class="more">Montar uma campanha<svg class="ico"><use href="#i-arrow"/></svg></span>
       </a>
     </div>
   </div>
@@ -244,7 +243,6 @@
         </ul>
         <div class="proc-pairs"><span class="ctx-k">Aparecem juntos</span><div class="chips"><span class="chip">Limpeza de pele + Peeling</span><span class="chip">Toxina botulínica + Preenchimento</span></div></div>
       </div>
-      <p class="caption" data-sw-text>Procedimentos, prazos e contagens ilustrativos.</p>
     </div>
   </div>
 </section>
@@ -277,7 +275,6 @@
         </div>
       </div>
     </div>
-    <p class="caption" data-sw-text>Ilustração com contagens fictícias. Nada é exportado nesta página.</p>
   </div>
 </section>
 
@@ -308,7 +305,6 @@
           <div data-sw-atom><dt>Se não responder</dt><dd>Uma retomada após 7 dias; depois, pausar por 30 dias.</dd></div>
         </dl>
       </div>
-      <p class="caption" data-sw-text>Cliente e valores fictícios.</p>
     </div>
   </div>
 </section>
@@ -354,64 +350,7 @@
         </div>
       </div>
     </div>
-    <p class="caption" data-sw-text>Painel das clínicas que usam o atendimento da Revian. Números ilustrativos.</p>
-  </div>
-</section>
-
-<section class="section" id="atendimento" data-swarm>
-  <div class="wrap">
-    <header class="head" data-sw-text>
-      <h2 class="title">E um agente no WhatsApp,<br>quando você quiser.</h2>
-      <p class="lead">A Revian responde dúvidas, consulta horários e agenda com as informações e o tom da clínica, inclusive fora do expediente. O que precisa de uma pessoa vai para a equipe.</p>
-    </header>
-    <div class="hero-shot" data-sw-block>
-      <figure class="shot console" data-console aria-label="Ilustração do atendimento: a Revian responde uma cliente no WhatsApp e agenda uma avaliação">
-        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Atendimento · Clínica Aurora</span></div>
-        <div class="console-body">
-          <aside class="con-list" aria-hidden="true">
-            <p class="con-label">Conversas</p>
-            <div class="con-item is-active" data-sw-atom><span class="avatar" data-tone="t">MC</span><div><b>Marina Costa</b><span>Queria marcar uma avaliação…</span></div><em class="tag tag-live" data-con-tag>Revian</em></div>
-            <div class="con-item" data-sw-atom><span class="avatar" data-tone="s">PM</span><div><b>Paulo Menezes</b><span>Obrigado, até quinta!</span></div><em class="tag">Agendado</em></div>
-            <div class="con-item" data-sw-atom><span class="avatar" data-tone="m">CD</span><div><b>Carla Dias</b><span>Pode ser com a Dra. Helena?</span></div><em class="tag tag-team">Equipe</em></div>
-            <div class="con-item" data-sw-atom><span class="avatar" data-tone="t">JP</span><div><b>Júlia Prado</b><span>Confirmado para amanhã, 9h</span></div><em class="tag">Lembrete</em></div>
-            <div class="con-item" data-sw-atom><span class="avatar" data-tone="s">BR</span><div><b>Bianca Rocha</b><span>Qual o valor da avaliação?</span></div><em class="tag tag-live">Revian</em></div>
-          </aside>
-          <div class="con-thread">
-            <div class="con-head" data-sw-atom>
-              <span class="avatar" data-tone="t">MC</span>
-              <div><b>Marina Costa</b><span>WhatsApp · 21:47</span></div>
-              <em class="tag tag-live"><i class="pulse"></i>Revian atendendo</em>
-            </div>
-            <div class="thread" data-thread data-loop="7000">
-              <p class="msg in" data-msg>Oi! Queria marcar uma avaliação essa semana. Tem horário à tarde?</p>
-              <p class="msg out" data-msg data-type>Olá, Marina! Encontrei um horário para sua avaliação. Quarta às 15h funciona para você?</p>
-              <div class="msg-slots" data-msg data-pop><span class="chip is-pick">Qua · 15:00</span><span class="chip">Qui · 14:00</span><span class="chip">Sex · 16:30</span></div>
-              <p class="msg in" data-msg data-wait="1100">Perfeito, pode confirmar!</p>
-              <p class="msg out" data-msg data-type data-fire="is-confirmed">Prontinho! Sua avaliação está marcada para quarta, às 15h. Até lá!</p>
-            </div>
-            <div class="con-compose" data-sw-atom><span>A Revian está respondendo</span><span class="btn btn-ghost btn-sm">Assumir conversa</span></div>
-          </div>
-          <aside class="con-context" aria-hidden="true">
-            <p class="con-label">Contexto</p>
-            <div class="ctx-card" data-sw-atom>
-              <span class="avatar avatar-lg" data-tone="t">MC</span>
-              <b>Marina Costa</b>
-              <span class="dim">Cliente da clínica</span>
-              <div class="chips"><span class="chip">Prefere à tarde</span><span class="chip">Nova avaliação</span></div>
-            </div>
-            <div class="ctx-card" data-sw-atom>
-              <span class="ctx-k">Na última conversa</span>
-              <p>Marina pediu opções para a próxima semana.</p>
-            </div>
-            <div class="ctx-slot" data-sw-atom>
-              <span class="ctx-k">Agenda</span>
-              <div class="slot-row"><svg class="ico"><use href="#i-calendar"/></svg><div><b>Quarta-feira, 15h</b><span class="slot-free">Horário disponível</span><span class="slot-done">Agendamento confirmado</span></div><i class="slot-check"><svg class="ico"><use href="#i-check"/></svg></i></div>
-            </div>
-          </aside>
-        </div>
-      </figure>
-    </div>
-    <p class="caption" data-sw-text>Conversa ilustrativa. Clínica, nomes e horários são fictícios.</p>
+    <p class="caption" data-sw-text>Painel das clínicas que usam o atendimento da Revian.</p>
   </div>
 </section>
 
@@ -449,7 +388,7 @@
         </ul>
       </div>
     </div>
-    <p class="caption" data-sw-text>Ilustração da criação de agentes, para clínicas que usam o atendimento da Revian. Escolha a forma e a cor.</p>
+    <p class="caption" data-sw-text>Escolha a forma e a cor.</p>
   </div>
 </section>
 
@@ -466,7 +405,7 @@
     </div>
     <div class="split-visual">
       <div class="mock control" data-control data-sw-block>
-        <div class="mock-head" data-sw-atom><b>Atendimento acompanhado</b><span class="mock-dim">Exemplo ilustrativo</span></div>
+        <div class="mock-head" data-sw-atom><b>Atendimento acompanhado</b></div>
         <ul class="control-list">
           <li data-sw-atom><svg class="ico"><use href="#i-note"/></svg><span>Informações da clínica</span><em class="tag">Configuradas</em></li>
           <li data-sw-atom><svg class="ico"><use href="#i-shield"/></svg><span>Regras de atendimento</span><em class="tag">Ativas</em></li>
@@ -478,7 +417,7 @@
           <button type="button" class="btn btn-ghost btn-sm" data-control-btn aria-pressed="false">Assumir conversa</button>
         </div>
       </div>
-      <p class="caption" data-sw-text>Ilustração do controle de atendimento. Experimente o botão.</p>
+      <p class="caption" data-sw-text>Experimente o botão.</p>
     </div>
   </div>
 </section>
@@ -503,7 +442,7 @@
         </div>
         <p class="msg out gift-msg" data-sw-atom>Marina, obrigada pela visita! Você ganhou um Giftback para usar na próxima. Quer que eu já veja um horário?</p>
       </div>
-      <p class="caption" data-sw-text>Ilustração. Condições definidas pela clínica.</p>
+      <p class="caption" data-sw-text>Condições definidas pela clínica.</p>
     </div>
   </div>
 </section>
@@ -536,23 +475,25 @@
       <p class="lead">A Revian fica no centro e lê os dados do sistema de gestão que a clínica já tem. Nada para migrar.</p>
     </header>
     <div class="hub" data-hub data-sw-block>
-      <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="50" x2="62.36" y2="14.81"/><line x1="50" y1="50" x2="82.36" y2="28.25"/><line x1="50" y1="50" x2="90.00" y2="50.00"/><line x1="50" y1="50" x2="82.36" y2="71.75"/><line x1="50" y1="50" x2="62.36" y2="85.19"/><line x1="50" y1="50" x2="37.64" y2="85.19"/><line x1="50" y1="50" x2="17.64" y2="71.75"/><line x1="50" y1="50" x2="10.00" y2="50.00"/><line x1="50" y1="50" x2="17.64" y2="28.25"/><line x1="50" y1="50" x2="37.64" y2="14.81"/></svg>
-      <div class="hub-dots" aria-hidden="true"><i style="--x:62.36;--y:14.81;--i:0"></i><i style="--x:82.36;--y:28.25;--i:1"></i><i style="--x:90.00;--y:50.00;--i:2"></i><i style="--x:82.36;--y:71.75;--i:3"></i><i style="--x:62.36;--y:85.19;--i:4"></i><i style="--x:37.64;--y:85.19;--i:5"></i><i style="--x:17.64;--y:71.75;--i:6"></i><i style="--x:10.00;--y:50.00;--i:7"></i><i style="--x:17.64;--y:28.25;--i:8"></i><i style="--x:37.64;--y:14.81;--i:9"></i></div>
+      <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="50" x2="60.61" y2="12.33"/><line x1="50" y1="50" x2="78.99" y2="22.42"/><line x1="50" y1="50" x2="89.60" y2="39.91"/><line x1="50" y1="50" x2="89.60" y2="60.09"/><line x1="50" y1="50" x2="78.99" y2="77.58"/><line x1="50" y1="50" x2="60.61" y2="87.67"/><line x1="50" y1="50" x2="39.39" y2="87.67"/><line x1="50" y1="50" x2="21.01" y2="77.58"/><line x1="50" y1="50" x2="10.40" y2="60.09"/><line x1="50" y1="50" x2="10.40" y2="39.91"/><line x1="50" y1="50" x2="21.01" y2="22.42"/><line x1="50" y1="50" x2="39.39" y2="12.33"/></svg>
+      <div class="hub-dots" aria-hidden="true"><i style="--x:60.61;--y:12.33;--i:0"></i><i style="--x:78.99;--y:22.42;--i:1"></i><i style="--x:89.60;--y:39.91;--i:2"></i><i style="--x:89.60;--y:60.09;--i:3"></i><i style="--x:78.99;--y:77.58;--i:4"></i><i style="--x:60.61;--y:87.67;--i:5"></i><i style="--x:39.39;--y:87.67;--i:6"></i><i style="--x:21.01;--y:77.58;--i:7"></i><i style="--x:10.40;--y:60.09;--i:8"></i><i style="--x:10.40;--y:39.91;--i:9"></i><i style="--x:21.01;--y:22.42;--i:10"></i><i style="--x:39.39;--y:12.33;--i:11"></i></div>
       <ul class="hub-nodes">
-        <li class="is-live" style="--x:62.36;--y:14.81"><img src="./assets/logos/belle-software.png" alt="Belle Software" loading="lazy"><em class="tag tag-ok"><svg class="ico"><use href="#i-check"/></svg>Em uso</em></li>
-        <li style="--x:82.36;--y:28.25"><img src="./assets/logos/belasis.png" alt="Belasis" loading="lazy"></li>
-        <li style="--x:90.00;--y:50.00"><img src="./assets/logos/trinks.png" alt="Trinks" loading="lazy"></li>
-        <li class="is-live" style="--x:82.36;--y:71.75"><img src="./assets/logos/clinicorp.svg" alt="Clinicorp" loading="lazy"><em class="tag tag-ok"><svg class="ico"><use href="#i-check"/></svg>Em uso</em></li>
-        <li style="--x:62.36;--y:85.19"><img src="./assets/logos/avec.webp" alt="Avec" loading="lazy"></li>
-        <li style="--x:37.64;--y:85.19"><img src="./assets/logos/gendo.svg" alt="Gendo" loading="lazy"></li>
-        <li class="is-live" style="--x:17.64;--y:71.75"><img src="./assets/logos/clinica-experts.svg" alt="Clínica Experts" loading="lazy"><em class="tag tag-ok"><svg class="ico"><use href="#i-check"/></svg>Em uso</em></li>
-        <li style="--x:10.00;--y:50.00"><img src="./assets/logos/feegow.svg" alt="Feegow" loading="lazy"></li>
-        <li style="--x:17.64;--y:28.25"><img src="./assets/logos/clinica-nas-nuvens.svg" alt="Clínica nas Nuvens" loading="lazy"></li>
-        <li style="--x:37.64;--y:14.81"><b>GestãoDS</b></li>
+        <li style="--x:60.61;--y:12.33"><img src="./assets/logos/belle-software.png" alt="Belle Software" loading="lazy"></li>
+        <li style="--x:78.99;--y:22.42"><img class="hub-mark" src="./assets/logos/iclinic.svg" alt="" loading="lazy"><b>iClinic</b></li>
+        <li style="--x:89.60;--y:39.91"><img src="./assets/logos/trinks.png" alt="Trinks" loading="lazy"></li>
+        <li style="--x:89.60;--y:60.09"><img class="hub-mark" src="./assets/logos/clinicorp.svg?v=2" alt="" loading="lazy"><b>Clinicorp</b></li>
+        <li style="--x:78.99;--y:77.58"><img src="./assets/logos/belasis.png" alt="Belasis" loading="lazy"></li>
+        <li style="--x:60.61;--y:87.67"><img class="hub-mark" src="./assets/logos/feegow.svg?v=2" alt="" loading="lazy"><b>Feegow</b></li>
+        <li style="--x:39.39;--y:87.67"><img src="./assets/logos/gendo.svg" alt="Gendo" loading="lazy"></li>
+        <li style="--x:21.01;--y:77.58"><img class="hub-mark" src="./assets/logos/clinica-experts.svg?v=2" alt="" loading="lazy"><b>Clínica Experts</b></li>
+        <li style="--x:10.40;--y:60.09"><img src="./assets/logos/avec.webp" alt="Avec" loading="lazy"></li>
+        <li style="--x:10.40;--y:39.91"><img class="hub-mark" src="./assets/logos/amigo-tech.svg" alt="" loading="lazy"><b>Amigo Tech</b></li>
+        <li style="--x:21.01;--y:22.42"><img class="hub-mark" src="./assets/logos/doctoralia.svg" alt="" loading="lazy"><b>Doctoralia</b></li>
+        <li style="--x:39.39;--y:12.33"><img class="hub-mark" src="./assets/logos/ninsaude.svg" alt="" loading="lazy"><b>Ninsaúde</b></li>
       </ul>
-      <div class="hub-core"><img src="../logo.svg" width="1040" height="292" alt="Revian"></div>
+      <div class="hub-core" data-wordmark><canvas aria-hidden="true"></canvas><img src="../logo.svg" width="1040" height="292" alt="Revian"></div>
     </div>
-    <p class="caption" data-sw-text>Belle Software, Clinicorp e Clínica Experts já estão em uso. Os demais sistemas são avaliados caso a caso. <a class="more" href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica" target="_blank" rel="noopener">Usa outro? Fale com a gente<svg class="ico"><use href="#i-arrow"/></svg></a></p>
+    <p class="caption" data-sw-text><a class="more" href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica" target="_blank" rel="noopener">Usa outro sistema? Fale com a gente<svg class="ico"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -614,7 +555,7 @@
       <p>Inteligência para cuidar. Relacionamento para continuar.</p>
     </div>
     <nav class="footer-col" aria-label="Inteligência"><h3>Inteligência</h3><a href="#clientes">Visão geral</a><a href="#perfis">Perfis de compra</a><a href="#procedimentos">Prazos de retorno</a><a href="#segmentacoes">Segmentações</a><a href="#conversas">Painel das conversas</a></nav>
-    <nav class="footer-col" aria-label="Produto"><h3>Produto</h3><a href="#atendimento">Atendimento</a><a href="#giftback">Giftback</a><a href="#recursos">Recursos</a><a href="#integracoes">Integrações</a><a href="#perguntas">Perguntas</a></nav>
+    <nav class="footer-col" aria-label="Produto"><h3>Produto</h3><a href="#agentes">Agentes</a><a href="#giftback">Giftback</a><a href="#recursos">Recursos</a><a href="#integracoes">Integrações</a><a href="#perguntas">Perguntas</a></nav>
     <nav class="footer-col" aria-label="Contato"><h3>Vamos conversar</h3><a href="https://wa.me/5511992223817?text=Ol%C3%A1%2C%20gostaria%20saber%20mais%20sobre%20a%20Revian%20para%20minha%20cl%C3%ADnica" target="_blank" rel="noopener">Agendar uma demonstração</a><a href="mailto:pedro@revian.com.br">pedro@revian.com.br</a><a href="https://www.linkedin.com/company/revian-ai/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (abre em uma nova aba)</span></a></nav>
   </div>
   <div class="wrap footer-base">
