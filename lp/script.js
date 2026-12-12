@@ -559,35 +559,37 @@
 
     function build() {
       var box = core.getBoundingClientRect();
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      var dpr = Math.max(2, Math.min(3, window.devicePixelRatio || 1)); // nunca abaixo de 2x: partículas finas ficam nítidas
       W = box.width; H = box.height;
       if (!W || !H) return false;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // o nome é amostrado numa grade fina de partículas a partir do próprio logo
+      // O logo é desenhado com um pixel por partícula: o alfa de cada pixel diz
+      // quanto da partícula está dentro da letra, e as bordas saem lisas.
+      pitch = W < 340 ? 1.15 : 1.3;
       var lw = W * 0.7, lh = lw * 292 / 1040, lx = (W - lw) / 2, ly = (H - lh) / 2;
-      var scale = 2, off = document.createElement('canvas');
-      off.width = Math.ceil(lw * scale); off.height = Math.ceil(lh * scale);
+      var cols = Math.round(lw / pitch), rows = Math.round(lh / pitch), off = document.createElement('canvas');
+      off.width = cols; off.height = rows;
       var o = off.getContext('2d'), data;
       try {
-        o.drawImage(img, 0, 0, off.width, off.height);
-        data = o.getImageData(0, 0, off.width, off.height).data;
+        o.drawImage(img, 0, 0, cols, rows);
+        data = o.getImageData(0, 0, cols, rows).data;
       } catch (err) { return false; }
-      pitch = W < 340 ? 2.1 : 2.4;
+      var px = lw / cols, py = lh / rows, sparse = Math.max(2, Math.round(4.8 / pitch));
       origin = { x: lx + lw * 481.5 / 1040, y: ly + lh * 231.8 / 292 }; // o ponto verde do V
       word = []; field = []; far = 1;
-      var row = 0;
-      for (var y = pitch / 2; y < H; y += pitch, row++) {
-        for (var x = pitch / 2; x < W; x += pitch) {
-          var ix = Math.round((x - lx) * scale), iy = Math.round((y - ly) * scale), k = (iy * off.width + ix) * 4;
-          var inside = ix >= 0 && iy >= 0 && ix < off.width && iy < off.height && data[k + 3] > 120;
+      var c0 = -Math.ceil(lx / px), c1 = cols + Math.ceil(lx / px), r0 = -Math.ceil(ly / py), r1 = rows + Math.ceil(ly / py);
+      for (var r = r0; r < r1; r++) {
+        for (var c = c0; c < c1; c++) {
+          var x = lx + (c + 0.5) * px, y = ly + (r + 0.5) * py, k = (r * cols + c) * 4;
+          var cover = c >= 0 && r >= 0 && c < cols && r < rows ? data[k + 3] / 255 : 0;
           var dx = x - origin.x, dy = y - origin.y, d = Math.sqrt(dx * dx + dy * dy) || 0.001;
-          if (inside) {
-            word.push({ x: x, y: y, d: d, ux: dx / d, uy: dy / d, c: data[k + 1] > data[k] + 40 ? TURQ : INK });
+          if (cover > 0.06) {
+            word.push({ x: x, y: y, d: d, ux: dx / d, uy: dy / d, a: cover, c: data[k + 1] > data[k] + 40 ? TURQ : INK });
             if (d > far) far = d;
-          } else if (row % 2 === 0 && Math.round(x / pitch) % 2 === 0) {
-            field.push({ x: x, y: y, d: d }); // campo mais ralo que o nome
+          } else if (r % sparse === 0 && c % sparse === 0) {
+            field.push({ x: x, y: y, d: d }); // campo bem mais ralo que o nome
           }
         }
       }
@@ -599,7 +601,7 @@
       if (!visible) return;
       var t = (now - t0) / 1000, speed = far / 2.6;
       var front = Math.max(0, t - 1.2) * speed; // o ponto vibra sozinho antes da primeira onda
-      var wave = t * 62, size = pitch * 0.94, i, p, a, s, push, edge;
+      var wave = t * 62, size = pitch * 0.96, i, p, a, s, push, edge, ink = '';
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = 'rgb(' + INK + ')';
       for (i = 0; i < field.length; i++) {
@@ -616,8 +618,8 @@
         edge = Math.exp(-(front - p.d) / 11);            // frente da onda: a partícula chega com força
         push = Math.sin((p.d - wave) / 7) * (0.55 + edge * 1.6); // vibração radial que corre pelo nome
         s = size * (1 + edge * 0.9);
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = 'rgb(' + p.c + ')';
+        ctx.globalAlpha = p.a;
+        if (p.c !== ink) { ink = p.c; ctx.fillStyle = 'rgb(' + ink + ')'; }
         ctx.fillRect(p.x + p.ux * push - s / 2, p.y + p.uy * push - s / 2, s, s);
       }
       // o ponto de origem: vibra no lugar e solta anéis
