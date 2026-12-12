@@ -568,9 +568,9 @@ a:hover > .more .ico { transform: translateX(4px); }
 .hub-nodes img[src*="trinks"] { height: 30px; }
 .hub-nodes img[src*="avec"] { height: 38px; }
 .hub-nodes .hub-mark { height: 26px; width: 26px; }
-.hub-core { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 380px; height: 156px; margin: -78px -190px; border-radius: 30px; overflow: hidden; background: var(--ocean); box-shadow: 0 30px 60px -30px rgba(23, 35, 44, .8); }
+.hub-core { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 380px; height: 156px; margin: -78px -190px; border-radius: 30px; overflow: hidden; background: #fff; border: 1px solid var(--line-2); box-shadow: var(--shadow); }
 .hub-core canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.hub-core img { width: 68%; height: auto; filter: brightness(0) invert(1); }
+.hub-core img { width: 68%; height: auto; }
 .hub-core.is-live img { visibility: hidden; }
 .caption .more { font-size: inherit; }
 .caption .more:hover .ico { transform: translateX(4px); }

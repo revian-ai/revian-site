@@ -454,6 +454,12 @@
     }
     el.classList.add('sw-on');
     stream(el, done);
+    // data-sw-text="with": começa junto com o texto anterior, sem esperar a vez
+    while (sec.texts.length && sec.texts[0].getAttribute('data-sw-text') === 'with') together(sec.texts.shift());
+  }
+  function together(el) {
+    el.classList.add('sw-on');
+    stream(el, function () { finish(el); });
   }
 
   function enter(el) {

@@ -66,6 +66,16 @@
     } else go();
   }
 
+  // Avisa quando uma parte do bloco aparece na tela (o motor marca a parte com
+  // "on"), sem esperar o bloco inteiro terminar.
+  function appears(el, fn) {
+    var host = el.closest('[data-sw-block]'), mo;
+    function ok() { return !root.classList.contains('swarm') || !host || el.classList.contains('on') || host.classList.contains('sw-done'); }
+    if (ok() || !window.MutationObserver) { fn(); return; }
+    mo = new MutationObserver(function () { if (ok()) { mo.disconnect(); fn(); } });
+    [el, host, root].forEach(function (n) { mo.observe(n, { attributes: true, attributeFilter: ['class'] }); });
+  }
+
   /* ── Visão geral: perfis de compra ──────────────────────── */
   // Textos dos perfis como aparecem no produto.
   var PROFILES = {
@@ -420,14 +430,15 @@
       setTimeout(function () { label.textContent = 'Copiar mensagem'; }, 1800);
     });
     if (reduced) return;
+    // o campo abre vazio, já no tamanho final, e a mensagem começa a ser escrita em seguida
     text.style.minHeight = text.offsetHeight + 'px';
     text.textContent = '';
-    stage(box, function () {
+    appears($('.ficha-msg', box), function () {
       var words = full.split(' '), w = 0;
-      (function tick() {
+      setTimeout(function tick() {
         text.textContent = words.slice(0, ++w).join(' ');
         if (w < words.length) setTimeout(tick, 40 + Math.random() * 50);
-      })();
+      }, 160);
     });
   })();
 
@@ -542,7 +553,7 @@
     var canvas = $('canvas', core), img = $('img', core);
     if (reduced || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
-    var MIST = '255,255,255', TURQ = '94,186,178';
+    var INK = '23,35,44', TURQ = '94,186,178';
     var word = [], field = [], origin = { x: 0, y: 0 }, far = 1, pitch = 2.4;
     var W = 0, H = 0, t0 = 0, raf = 0, visible = false, ready = false, shown = false;
 
@@ -573,7 +584,7 @@
           var inside = ix >= 0 && iy >= 0 && ix < off.width && iy < off.height && data[k + 3] > 120;
           var dx = x - origin.x, dy = y - origin.y, d = Math.sqrt(dx * dx + dy * dy) || 0.001;
           if (inside) {
-            word.push({ x: x, y: y, d: d, ux: dx / d, uy: dy / d, c: data[k + 1] > data[k] + 40 ? TURQ : MIST });
+            word.push({ x: x, y: y, d: d, ux: dx / d, uy: dy / d, c: data[k + 1] > data[k] + 40 ? TURQ : INK });
             if (d > far) far = d;
           } else if (row % 2 === 0 && Math.round(x / pitch) % 2 === 0) {
             field.push({ x: x, y: y, d: d }); // campo mais ralo que o nome
@@ -590,13 +601,13 @@
       var front = Math.max(0, t - 1.2) * speed; // o ponto vibra sozinho antes da primeira onda
       var wave = t * 62, size = pitch * 0.7, i, p, a, s, push, edge;
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = 'rgb(' + MIST + ')';
+      ctx.fillStyle = 'rgb(' + INK + ')';
       for (i = 0; i < field.length; i++) {
         p = field[i];
         if (p.d > front + 20) continue;
         a = Math.sin((p.d - wave) / 7);
         if (a <= 0.2) continue;
-        ctx.globalAlpha = 0.04 + a * a * 0.16;
+        ctx.globalAlpha = 0.05 + a * a * 0.2;
         ctx.fillRect(p.x - 0.5, p.y - 0.5, 1, 1);
       }
       for (i = 0; i < word.length; i++) {
