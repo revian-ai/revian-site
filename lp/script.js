@@ -23,7 +23,13 @@
 
   /* ── Cabeçalho e menu ───────────────────────────────────── */
   var header = $('[data-header]');
-  function onScroll() { header.classList.toggle('is-stuck', window.scrollY > 12); }
+  var stuck = null;
+  function onScroll() {
+    var now = window.scrollY > 12;
+    if (now === stuck) return;
+    stuck = now;
+    header.classList.toggle('is-stuck', now);
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -167,6 +173,9 @@
       t.addEventListener('click', function () { touched = true; show(k, reduced); });
     });
     if (reduced) return;
+    rows.forEach(function (li) { li.classList.remove('is-done'); });
+    out.classList.remove('is-in');
+    list.forEach(function (li) { li.classList.remove('is-on'); });
     stage(box, function () {
       show(0);
       setInterval(function () {
@@ -279,9 +288,10 @@
       setTimeout(function () { label.textContent = 'Copiar mensagem'; }, 1800);
     });
     if (reduced) return;
+    text.style.minHeight = text.offsetHeight + 'px';
+    text.textContent = '';
     stage(box, function () {
       var words = full.split(' '), w = 0;
-      text.textContent = '';
       (function tick() {
         text.textContent = words.slice(0, ++w).join(' ');
         if (w < words.length) setTimeout(tick, 40 + Math.random() * 50);
@@ -390,9 +400,10 @@
     stage(box, function () { show(0); });
   })();
 
-  /* ── Sistemas: o nome Revian nasce de uma partícula ─────── */
-  // O ponto do "i" pulsa e solta ondas. Cada onda acende os pontos por onde
-  // passa, até o nome inteiro aparecer; depois as ondas seguem correndo.
+  /* ── Sistemas: o nome Revian nasce do ponto verde do V ──── */
+  // O ponto turquesa no vértice do V vibra e solta ondas. Cada onda acende as
+  // partículas por onde passa, até o nome inteiro aparecer; depois a vibração
+  // continua correndo pelo nome.
   (function () {
     var core = $('[data-wordmark]');
     if (!core) return;
@@ -400,8 +411,8 @@
     if (reduced || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
     var MIST = '240,245,244', TURQ = '94,186,178';
-    var word = [], field = [], origin = { x: 0, y: 0 }, far = 1, pitch = 4;
-    var W = 0, H = 0, t0 = 0, raf = 0, visible = false, ready = false;
+    var word = [], field = [], origin = { x: 0, y: 0 }, far = 1, pitch = 2.4;
+    var W = 0, H = 0, t0 = 0, raf = 0, visible = false, ready = false, shown = false;
 
     function build() {
       var box = core.getBoundingClientRect();
@@ -411,74 +422,78 @@
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // o nome é amostrado numa grade de pontos a partir do próprio logo
+      // o nome é amostrado numa grade fina de partículas a partir do próprio logo
       var lw = W * 0.7, lh = lw * 292 / 1040, lx = (W - lw) / 2, ly = (H - lh) / 2;
-      var off = document.createElement('canvas');
-      off.width = Math.ceil(lw); off.height = Math.ceil(lh);
+      var scale = 2, off = document.createElement('canvas');
+      off.width = Math.ceil(lw * scale); off.height = Math.ceil(lh * scale);
       var o = off.getContext('2d'), data;
       try {
         o.drawImage(img, 0, 0, off.width, off.height);
         data = o.getImageData(0, 0, off.width, off.height).data;
       } catch (err) { return false; }
-      pitch = W < 340 ? 3.3 : 3.8;
-      origin = { x: lx + lw * 609.5 / 1040, y: ly + lh * 57.5 / 292 }; // o ponto do "i"
+      pitch = W < 340 ? 2.1 : 2.4;
+      origin = { x: lx + lw * 481.5 / 1040, y: ly + lh * 231.8 / 292 }; // o ponto verde do V
       word = []; field = []; far = 1;
-      for (var y = pitch / 2; y < H; y += pitch) {
+      var row = 0;
+      for (var y = pitch / 2; y < H; y += pitch, row++) {
         for (var x = pitch / 2; x < W; x += pitch) {
-          var ix = Math.round(x - lx), iy = Math.round(y - ly), k = (iy * off.width + ix) * 4;
+          var ix = Math.round((x - lx) * scale), iy = Math.round((y - ly) * scale), k = (iy * off.width + ix) * 4;
           var inside = ix >= 0 && iy >= 0 && ix < off.width && iy < off.height && data[k + 3] > 120;
-          var dx = x - origin.x, dy = y - origin.y, d = Math.sqrt(dx * dx + dy * dy);
+          var dx = x - origin.x, dy = y - origin.y, d = Math.sqrt(dx * dx + dy * dy) || 0.001;
           if (inside) {
-            // o ponto turquesa do logo continua turquesa
-            word.push({ x: x, y: y, d: d, c: data[k + 1] > data[k] + 40 ? TURQ : MIST });
+            word.push({ x: x, y: y, d: d, ux: dx / d, uy: dy / d, c: data[k + 1] > data[k] + 40 ? TURQ : MIST });
             if (d > far) far = d;
-          } else field.push({ x: x, y: y, d: d });
+          } else if (row % 2 === 0 && Math.round(x / pitch) % 2 === 0) {
+            field.push({ x: x, y: y, d: d }); // campo mais ralo que o nome
+          }
         }
       }
-      return word.length > 40;
+      return word.length > 80;
     }
 
     function frame(now) {
       raf = 0;
       if (!visible) return;
-      var t = (now - t0) / 1000, speed = far / 2.4;
-      var front = Math.max(0, t - 1.1) * speed; // a partícula pulsa sozinha antes da primeira onda
-      var wave = t * 74, base = pitch * 0.34, i, p, a, r;
+      var t = (now - t0) / 1000, speed = far / 2.6;
+      var front = Math.max(0, t - 1.2) * speed; // o ponto vibra sozinho antes da primeira onda
+      var wave = t * 62, size = pitch * 0.62, i, p, a, s, push, edge;
       ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = 'rgb(' + MIST + ')';
       for (i = 0; i < field.length; i++) {
         p = field[i];
-        if (p.d > front + 26) continue;
-        a = Math.sin((p.d - wave) / 9);
-        a = a > 0 ? a * a * a : 0;
-        ctx.fillStyle = 'rgba(' + MIST + ',' + (0.05 + a * 0.2).toFixed(3) + ')';
-        ctx.fillRect(p.x - 0.7, p.y - 0.7, 1.4, 1.4);
+        if (p.d > front + 20) continue;
+        a = Math.sin((p.d - wave) / 7);
+        if (a <= 0.2) continue;
+        ctx.globalAlpha = 0.04 + a * a * 0.16;
+        ctx.fillRect(p.x - 0.5, p.y - 0.5, 1, 1);
       }
       for (i = 0; i < word.length; i++) {
         p = word[i];
         if (p.d > front) continue;
-        r = base * (1 + 1.3 * Math.exp(-(front - p.d) / 14) + 0.16 * Math.sin((p.d - wave) / 9));
+        edge = Math.exp(-(front - p.d) / 11);            // frente da onda: a partícula chega com força
+        push = Math.sin((p.d - wave) / 7) * (0.55 + edge * 1.6); // vibração radial que corre pelo nome
+        s = size * (1 + edge * 0.9);
+        ctx.globalAlpha = 1;
         ctx.fillStyle = 'rgb(' + p.c + ')';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, 6.2832);
-        ctx.fill();
+        ctx.fillRect(p.x + p.ux * push - s / 2, p.y + p.uy * push - s / 2, s, s);
       }
-      // a partícula de origem e os anéis que ela solta
-      var pulse = 1 + 0.35 * Math.sin(t * 5.2);
+      // o ponto de origem: vibra no lugar e solta anéis
+      var jx = Math.sin(t * 41) * 0.7, jy = Math.cos(t * 37) * 0.7, beat = 1 + 0.3 * Math.sin(t * 6.4);
+      ctx.globalAlpha = 1;
       ctx.fillStyle = 'rgb(' + TURQ + ')';
       ctx.beginPath();
-      ctx.arc(origin.x, origin.y, base * 2.1 * pulse, 0, 6.2832);
+      ctx.arc(origin.x + jx, origin.y + jy, 3.1 * beat, 0, 6.2832);
       ctx.fill();
-      for (i = 0; i < 2; i++) {
-        var ring = ((t * 0.55 + i * 0.5) % 1);
-        ctx.strokeStyle = 'rgba(' + TURQ + ',' + (0.55 * (1 - ring)).toFixed(3) + ')';
-        ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1;
+      for (i = 0; i < 3; i++) {
+        var ring = (t * 0.6 + i / 3) % 1;
+        ctx.strokeStyle = 'rgba(' + TURQ + ',' + (0.6 * (1 - ring)).toFixed(3) + ')';
         ctx.beginPath();
-        ctx.arc(origin.x, origin.y, 4 + ring * 30, 0, 6.2832);
+        ctx.arc(origin.x, origin.y, 4 + ring * 34, 0, 6.2832);
         ctx.stroke();
       }
       raf = requestAnimationFrame(frame);
     }
-    var shown = false; // só depois que o bloco foi revelado na página
     function start() {
       if (!ready || !visible || !shown) return;
       t0 = performance.now();

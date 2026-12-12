@@ -105,7 +105,9 @@
           k.nodeValue.split(/(\s+)/).forEach(function (part) {
             if (!part) return;
             if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            var s = document.createElement('span');
+            // Elemento próprio, não <span>: regras da página como ".x span { … }"
+            // pegariam as palavras e mudariam cor, tamanho ou margem só durante a escrita.
+            var s = document.createElement('sw-w');
             s.className = 'sw-w';
             s.textContent = part;
             frag.appendChild(s);
